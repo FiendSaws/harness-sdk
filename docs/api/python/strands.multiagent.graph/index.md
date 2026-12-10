@@ -411,7 +411,7 @@ def add_hook(callback: HookCallback,
              order: float = HookOrder.DEFAULT) -> None
 ```
 
-Defined in: [src/strands/multiagent/graph.py:577](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L577)
+Defined in: [src/strands/multiagent/graph.py:582](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L582)
 
 Register a hook callback with the graph.
 
@@ -431,7 +431,7 @@ def __call__(task: MultiAgentInput,
              **kwargs: Any) -> GraphResult
 ```
 
-Defined in: [src/strands/multiagent/graph.py:591](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L591)
+Defined in: [src/strands/multiagent/graph.py:596](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L596)
 
 Invoke the graph synchronously.
 
@@ -452,7 +452,7 @@ async def invoke_async(task: MultiAgentInput,
                        **kwargs: Any) -> GraphResult
 ```
 
-Defined in: [src/strands/multiagent/graph.py:614](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L614)
+Defined in: [src/strands/multiagent/graph.py:619](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L619)
 
 Invoke the graph asynchronously.
 
@@ -475,7 +475,7 @@ async def stream_async(task: MultiAgentInput,
                        **kwargs: Any) -> AsyncIterator[dict[str, Any]]
 ```
 
-Defined in: [src/strands/multiagent/graph.py:645](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L645)
+Defined in: [src/strands/multiagent/graph.py:650](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L650)
 
 Stream events during graph execution.
 
@@ -501,7 +501,7 @@ Dictionary events during graph execution, such as:
 def serialize_state() -> dict[str, Any]
 ```
 
-Defined in: [src/strands/multiagent/graph.py:1354](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L1354)
+Defined in: [src/strands/multiagent/graph.py:1367](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L1367)
 
 Serialize the current graph state to a dictionary.
 
@@ -511,7 +511,7 @@ Serialize the current graph state to a dictionary.
 def deserialize_state(payload: dict[str, Any]) -> None
 ```
 
-Defined in: [src/strands/multiagent/graph.py:1378](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L1378)
+Defined in: [src/strands/multiagent/graph.py:1391](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/multiagent/graph.py#L1391)
 
 Restore graph state from a session dict and prepare for execution.
 

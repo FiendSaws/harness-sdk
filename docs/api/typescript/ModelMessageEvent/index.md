@@ -1,4 +1,4 @@
-Defined in: [src/hooks/events.ts:637](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L637)
+Defined in: [src/hooks/events.ts:646](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L646)
 
 Event triggered when the model completes a full message. Wraps the assembled message and stop reason after model streaming finishes.
 
@@ -14,7 +14,7 @@ Event triggered when the model completes a full message. Wraps the assembled mes
 new ModelMessageEvent(data): ModelMessageEvent;
 ```
 
-Defined in: [src/hooks/events.ts:644](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L644)
+Defined in: [src/hooks/events.ts:653](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L653)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ The request this event belongs to (`undefined` outside one); pass it to [InvokeO
 readonly type: "modelMessageEvent";
 ```
 
-Defined in: [src/hooks/events.ts:638](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L638)
+Defined in: [src/hooks/events.ts:647](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L647)
 
 ---
 
@@ -64,7 +64,7 @@ Defined in: [src/hooks/events.ts:638](https://github.com/strands-agents/harness-
 readonly agent: LocalAgent;
 ```
 
-Defined in: [src/hooks/events.ts:639](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L639)
+Defined in: [src/hooks/events.ts:648](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L648)
 
 ---
 
@@ -74,7 +74,7 @@ Defined in: [src/hooks/events.ts:639](https://github.com/strands-agents/harness-
 readonly message: Message;
 ```
 
-Defined in: [src/hooks/events.ts:640](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L640)
+Defined in: [src/hooks/events.ts:649](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L649)
 
 ---
 
@@ -84,7 +84,7 @@ Defined in: [src/hooks/events.ts:640](https://github.com/strands-agents/harness-
 readonly stopReason: StopReason;
 ```
 
-Defined in: [src/hooks/events.ts:641](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L641)
+Defined in: [src/hooks/events.ts:650](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L650)
 
 ---
 
@@ -94,7 +94,7 @@ Defined in: [src/hooks/events.ts:641](https://github.com/strands-agents/harness-
 readonly invocationState: InvocationState;
 ```
 
-Defined in: [src/hooks/events.ts:642](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L642)
+Defined in: [src/hooks/events.ts:651](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L651)
 
 ## Methods
 
@@ -104,7 +104,7 @@ Defined in: [src/hooks/events.ts:642](https://github.com/strands-agents/harness-
 toJSON(): Pick<ModelMessageEvent, "type" | "message" | "stopReason">;
 ```
 
-Defined in: [src/hooks/events.ts:663](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L663)
+Defined in: [src/hooks/events.ts:672](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L672)
 
 Serializes for wire transport, excluding the agent reference and invocationState. Called automatically by JSON.stringify().
 

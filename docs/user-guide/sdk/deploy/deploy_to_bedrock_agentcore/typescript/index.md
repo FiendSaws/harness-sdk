@@ -506,7 +506,7 @@ Wait a minute for the runtime to reach “READY” status.
 
 ```bash
 aws bedrock-agentcore-control get-agent-runtime \
-  --agent-runtime-id my-agent-service-XXXXXXXXXX \
+  --agent-runtime-id my_agent_service-XXXXXXXXXX \
   --region ${AWS_REGION} \
   --query 'status' \
   --output text
@@ -545,7 +545,7 @@ const input = {
   runtimeSessionId: 'test-session-' + Date.now() + '-' + Math.random().toString(36).substring(7),
   // Replace with your actual runtime ARN
   agentRuntimeArn:
-    'arn:aws:bedrock-agentcore:ap-southeast-2:YOUR_ACCOUNT_ID:runtime/my-agent-service-XXXXXXXXXX',
+    'arn:aws:bedrock-agentcore:ap-southeast-2:YOUR_ACCOUNT_ID:runtime/my_agent_service-XXXXXXXXXX',
   qualifier: 'DEFAULT',
   payload: new TextEncoder().encode(input_text),
 }
@@ -615,7 +615,7 @@ docker push ${ACCOUNTID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}:latest
 
 ```bash
 aws bedrock-agentcore-control update-agent-runtime \
-  --agent-runtime-id "my-agent-service-XXXXXXXXXX" \
+  --agent-runtime-id "my_agent_service-XXXXXXXXXX" \
   --agent-runtime-artifact "{\"containerConfiguration\": {\"containerUri\": \"${ACCOUNTID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}:latest\"}}" \
   --role-arn "${ROLE_ARN}" \
   --network-configuration "{\"networkMode\": \"PUBLIC\"}" \
@@ -696,7 +696,7 @@ aws ecr get-login-password --region ${AWS_REGION} | \
 **Check CloudWatch logs**
 
 ```bash
-aws logs tail /aws/bedrock-agentcore/runtimes/my-agent-service-XXXXXXXXXX-DEFAULT \
+aws logs tail /aws/bedrock-agentcore/runtimes/my_agent_service-XXXXXXXXXX-DEFAULT \
   --region ${AWS_REGION} \
   --since 5m \
   --follow
@@ -711,7 +711,7 @@ Amazon Bedrock AgentCore provides built-in observability through CloudWatch.
 ### View Recent Logs
 
 ```bash
-aws logs tail /aws/bedrock-agentcore/runtimes/my-agent-service-XXXXXXXXXX-DEFAULT \
+aws logs tail /aws/bedrock-agentcore/runtimes/my_agent_service-XXXXXXXXXX-DEFAULT \
   --region ${AWS_REGION} \
   --since 1h
 ```
@@ -730,6 +730,7 @@ aws logs tail /aws/bedrock-agentcore/runtimes/my-agent-service-XXXXXXXXXX-DEFAUL
 
 - [Deploying Strands Agents to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/index.md) (4 shared tags)
 - [Python Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/python/index.md) (4 shared tags)
+- [Rust Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/rust/index.md) (4 shared tags)
 - [AgentCore evaluations](/docs/user-guide/evals-sdk/how-to/agentcore_evaluation_dashboard/index.md) (3 shared tags)
 - [Deploying Strands Agents SDK Agents to Amazon EC2](/docs/user-guide/sdk/deploy/deploy_to_amazon_ec2/index.md) (2 shared tags)
 - [Deploying Strands Agents SDK Agents to Amazon EKS](/docs/user-guide/sdk/deploy/deploy_to_amazon_eks/index.md) (2 shared tags)
@@ -737,4 +738,3 @@ aws logs tail /aws/bedrock-agentcore/runtimes/my-agent-service-XXXXXXXXXX-DEFAUL
 - [Deploying Strands Agents SDK Agents to AWS Fargate](/docs/user-guide/sdk/deploy/deploy_to_aws_fargate/index.md) (2 shared tags)
 - [Deploying Strands Agents SDK Agents to AWS Lambda](/docs/user-guide/sdk/deploy/deploy_to_aws_lambda/index.md) (2 shared tags)
 - [Guardrails](/docs/user-guide/sdk/safety-security/guardrails/index.md) (2 shared tags)
-- [Bedrock Nova Sonic](/docs/user-guide/sdk/bidi/models/bedrock/index.md) (2 shared tags)

@@ -106,7 +106,8 @@ Most invocations return a result with a stop reason that tells your application 
 -   `end_turn``endTurn``StopReason::EndTurn` or `stop_sequence``stopSequence``StopReason::StopSequence`: return the completed result.
 -   `limit_turns``limitTurns``StopReason::LimitTurns`, `limit_total_tokens``limitTotalTokens``StopReason::LimitTotalTokens`, `limit_output_tokens``limitOutputTokens``StopReason::LimitOutputTokens`, or `limit_structured_output_attempts``limitStructuredOutputAttempts``StopReason::LimitStructuredOutputAttempts` : report budget exhaustion or reinvoke with a higher limit.
 -   `cancelled``cancelled``StopReason::Cancelled`: treat the result as a caller- or application-initiated stop. The incomplete assembled model message is omitted from the result and history. Streamed deltas already delivered to your consumer remain visible.
--   `content_filtered``contentFiltered``StopReason::ContentFiltered` or `guardrail_intervened``guardrailIntervened``StopReason::GuardrailIntervened`: apply your application’s policy rather than retrying blindly.
+-   `content_filtered``contentFiltered``StopReason::ContentFiltered` or `refusal``refusal``StopReason::Refusal`: a safety filter stopped the model response. Apply your application’s policy rather than retrying blindly. The partial model message stays in `result.message``result.lastMessage``result.last_message()`. History stores a placeholder message with the same tracking ID instead, so later requests do not send the partial output again.
+-   `guardrail_intervened``guardrailIntervened``StopReason::GuardrailIntervened`: apply your application’s policy rather than retrying blindly.
 -   `interrupt``interrupt``StopReason::Interrupt`: collect the requested human input and resume the agent. See [Interrupts](/docs/user-guide/sdk/interrupts/index.md).
 
 The limit reasons signal graceful budget exhaustion, not failure. Content filtering and guardrail intervention both terminate the loop and should be handled deliberately rather than retried blindly.
@@ -285,14 +286,14 @@ Two mechanisms give you more control:
 
 ### Handle a truncated model response
 
-When a single model response exceeds the provider’s per-call output cap, the loop cannot continue from a partial message. This is distinct from the graceful `limit_*` stop reasons: the loop raises `MaxTokensReachedException``MaxTokensError``MaxTokensError` rather than returning a result.
+When a single model response exceeds the provider’s per-call output cap, the loop stops. This is distinct from the graceful `limit_*` stop reasons: the loop raises `MaxTokensReachedException``MaxTokensError``MaxTokensError` rather than returning a result.
 
 (( tab "Python" ))
 The SDK adds the recovered partial message to conversation history before raising `MaxTokensReachedException`. Reduce the next request, raise the provider’s output cap, or split the task into smaller steps, then invoke the same agent again to continue from that history.
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-The raised `MaxTokensError` exposes the incomplete message through `partialMessage`, but the SDK does not add it to conversation history. Inspect it for diagnostics, then reduce the input, raise the provider’s output cap, or start a smaller follow-up task.
+The SDK adds the truncated message to conversation history, with its tool uses replaced by text, before raising `MaxTokensError`. Invoke the same agent again to continue, or reduce the input, raise the provider’s output cap, or split the task into smaller steps. The raw response stays available on `partialMessage`.
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))

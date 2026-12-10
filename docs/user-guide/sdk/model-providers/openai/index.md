@@ -163,7 +163,7 @@ The `client_args` configure the underlying OpenAI client. For a complete list of
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-The `clientConfig` configures the underlying OpenAI client. For a complete list of available options, please refer to the [OpenAI TypeScript documentation](https://github.com/openai/openai-node).
+The `clientConfig` configures the underlying OpenAI client. For a complete list of available options, please refer to the [OpenAI TypeScript documentation](https://github.com/openai/openai-node). To reuse a client you built yourself, pass it as `client` instead; combining it with `apiKey` or `clientConfig` throws an error.
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
@@ -396,6 +396,85 @@ async fn main() -> strands::Result<()> {
 (( /tab "Rust" ))
 
 For schema patterns, error handling, and per-invocation overrides, see [Structured Output](/docs/user-guide/sdk/agents/structured-output/index.md).
+
+### Image detail
+
+OpenAI vision models process an image at the resolution its `detail` level sets: `low`, `high`, or `auto`. Set `detail` on an image block to trade image fidelity for fewer input tokens. When `detail` is not set, OpenAI processes the image at `auto`.
+
+(( tab "Python" ))
+```python
+from strands import Agent
+from strands.models.openai import OpenAIModel
+
+model = OpenAIModel(
+    client_args={
+        "api_key": "<KEY>",
+    },
+    model_id="gpt-4o",
+)
+
+agent = Agent(model=model)
+
+with open("path/to/car.jpg", "rb") as fp:
+    image_bytes = fp.read()
+
+response = agent([
+    {"text": "What color is this car?"},
+    {"image": {"format": "jpeg", "source": {"bytes": image_bytes}, "detail": "low"}},
+])
+```
+
+`OpenAIResponsesModel`, `LiteLLMModel`, `SageMakerAIModel`, `LlamaCppModel`, and the bidi `OpenAIRealtimeModel` and `OpenAILiveModel` send `detail` too. Other providers ignore it.
+(( /tab "Python" ))
+
+(( tab "TypeScript" ))
+```typescript
+import { Agent, ImageBlock, TextBlock } from '@strands-agents/sdk'
+import { OpenAIModel } from '@strands-agents/sdk/models/openai'
+
+const model = new OpenAIModel({
+  api: 'chat',
+  apiKey: process.env.OPENAI_API_KEY || '<KEY>',
+  modelId: 'gpt-4o',
+})
+
+const agent = new Agent({ model })
+
+const result = await agent.invoke([
+  new TextBlock('What color is this car?'),
+  new ImageBlock({ format: 'jpeg', source: { bytes: imageBytes }, detail: 'low' }),
+])
+```
+
+When `detail` is not set, the TypeScript SDK sends no `detail` and OpenAI uses its default, `auto`. `OpenAIModel` sends `detail` with both `api: 'chat'` and `api: 'responses'`, including for images in tool results. Other providers ignore it.
+(( /tab "TypeScript" ))
+
+(( tab "Rust" ))
+```rust
+use strands::models::openai::{OpenAIApi, OpenAIModel};
+use strands::{Agent, ContentBlock, ImageBlock, ImageDetail, ImageFormat, ImageSource};
+
+#[tokio::main]
+async fn main() -> strands::Result<()> {
+    let model = OpenAIModel::builder()
+        .api(OpenAIApi::Chat)
+        .model_id("gpt-4o")
+        .api_key("<KEY>")
+        .build()?;
+    let mut agent = Agent::builder().model(model).build()?;
+
+    let image_bytes = std::fs::read("path/to/car.jpg")?;
+    let image = ImageBlock::new(ImageFormat::Jpeg, ImageSource::Bytes(image_bytes))
+        .with_detail(ImageDetail::Low);
+    agent
+        .invoke(vec![ContentBlock::text("What color is this car?"), image.into()])
+        .await?;
+    Ok(())
+}
+```
+
+When `detail` is not set, `OpenAIModel` sends no detail and OpenAI uses its default (`auto`). `OpenAIModel` sends `detail` with both the Chat Completions and the Responses API; other providers ignore it.
+(( /tab "Rust" ))
 
 ### Custom client
 

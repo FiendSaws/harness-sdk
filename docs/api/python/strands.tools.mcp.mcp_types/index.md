@@ -44,6 +44,7 @@ Used with the `MCPClient` `auth` parameter, or the `auth` key of a server entry 
 -   `client_id` - The OAuth client ID.
 -   `client_secret` - The OAuth client secret.
 -   `scopes` - OAuth scopes to request, joined with spaces. Advisory only: if the server advertises its own scopes (via the `WWW-Authenticate` header or its protected-resource / authorization-server metadata), the server’s list is used instead and this value is ignored.
+-   `issuer` - The issuer URL of the authorization server the credentials belong to. When set, the credentials are only sent to that authorization server; when omitted, they go to whichever one the MCP server advertises. Requires `mcp` 1.30.0 or later on the 1.x line, or 2.2.0 or later.
 
 ## MCPToolResult
 
@@ -51,7 +52,7 @@ Used with the `MCPClient` `auth` parameter, or the `auth` key of a server entry 
 class MCPToolResult(ToolResult)
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_types.py:92](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_types.py#L92)
+Defined in: [src/strands/tools/mcp/mcp\_types.py:98](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_types.py#L98)
 
 Result of an MCP tool execution.
 

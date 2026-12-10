@@ -182,7 +182,7 @@ Each store carries its own identity and behavior:
 | --- | --- |
 | `name` | Unique identifier, used to target the store from tools and the programmatic API. |
 | `description` | Human-readable summary, surfaced in the memory tool descriptions so the model knows what each store holds. |
-| `max_search_results``maxSearchResults``max_search_results` | Default result cap per search when a caller does not pass one. The manager falls back to `3` if neither is set. |
+| `max_search_results``maxSearchResults``max_search_results` | Default result cap per search when a caller does not pass one, such as a `search_memory` call that omits it. The manager falls back to `3` if neither is set. Injection always passes its own limit, so this default does not apply there; see `max_entries``maxEntries``max_entries`. |
 | `writable` | Whether the store accepts writes. |
 
 The manager attaches each store’s `name` to its results, so the model and your code can tell which store produced each entry and target follow-up queries.
@@ -396,7 +396,7 @@ fn main() -> strands::Result<()> {
 (( /tab "Rust" ))
 
 -   `trigger` accepts `'userTurn'``'userTurn'``InjectionTrigger::UserTurn` (the default, inject only on a fresh user ask), `'everyTurn'``'everyTurn'``InjectionTrigger::EveryTurn` (inject before every model call, for autonomous agents), or a predicate over the injection context. The predicate receives that context and returns whether to inject on the current call. Create one with `trigger=predicate``trigger: predicate``InjectionTrigger::predicate(predicate)`.
--   `max_entries``maxEntries``max_entries` caps how many entries are retrieved and injected.
+-   `max_entries``maxEntries``max_entries` caps how many entries are retrieved and injected. Injection asks each store for up to this many entries, in place of the store’s `max_search_results``maxSearchResults``max_search_results`, then keeps the first `max_entries``maxEntries``max_entries` of the combined results.
 -   `query` overrides the adaptive default with your own query logic. Return an empty value to skip injection for this call.
 -   `format` renders the retrieved entries. The default emits an escaped `<memory>` block; a custom formatter that emits markup owns its own escaping.
 
@@ -674,13 +674,15 @@ When to call it differs by SDK:
 (( tab "Python" ))
 Whether you need to flush manually depends on how you call the agent:
 
--   **`agent(...)`** (the synchronous call) runs each invocation in its own event loop. Closing that loop would cancel in-flight background saves, so this path awaits a flush after every invocation. Writes already persist by the time the call returns, and you never flush manually.
+-   **`agent(...)`** (the synchronous call) runs each invocation in its own event loop. Closing that loop would cancel in-flight background saves, so this path awaits a flush after every invocation. Writes already persist by the time the call returns, and you never flush manually. Other synchronous calls, such as direct tool calls and synchronous `Graph` and `Swarm` calls, also wait for in-flight memory writes before they return. They do not force a save, so extraction stays on its trigger cadence.
 -   **`agent.invoke_async(...)`** and **`agent.stream_async(...)`** share your own long-lived event loop and do not flush. Extraction stays on its trigger cadence, so flush yourself at a shutdown boundary before the loop closes:
 
 ```python
 # After driving the agent with invoke_async / stream_async, before the loop closes.
 await memory_manager.flush()
 ```
+
+The flush also awaits `add_memory` writes made with `wait_for_writes=False`, so an accepted write is not dropped when the loop closes.
 
 `await agent.shutdown_async()` (or the synchronous `agent.shutdown()`) does the same flush through the agent, and scoping the agent with `async with agent:` runs that shutdown when the block exits, including on a thrown error:
 
@@ -700,6 +702,8 @@ process.on('beforeExit', async () => {
   await memoryManager.flush()
 })
 ```
+
+The flush also awaits `add_memory` writes made with `waitForWrites: false`, so an accepted write is not dropped at shutdown.
 
 `await agent.shutdown()` does the same flush through the agent, and binding the agent with `await using` runs that shutdown when the scope exits, including on a thrown error:
 

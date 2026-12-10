@@ -1,4 +1,4 @@
-Defined in: [src/hooks/events.ts:349](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L349)
+Defined in: [src/hooks/events.ts:358](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L358)
 
 Event triggered after a tool execution completes. Fired after tool execution finishes, whether successful or failed. Uses reverse callback ordering for proper cleanup semantics.
 
@@ -16,7 +16,7 @@ Hook callbacks can mutate [result](#result) to rewrite the tool result before it
 new AfterToolCallEvent(data): AfterToolCallEvent;
 ```
 
-Defined in: [src/hooks/events.ts:370](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L370)
+Defined in: [src/hooks/events.ts:379](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L379)
 
 #### Parameters
 
@@ -56,7 +56,7 @@ The request this event belongs to (`undefined` outside one); pass it to [InvokeO
 readonly type: "afterToolCallEvent";
 ```
 
-Defined in: [src/hooks/events.ts:350](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L350)
+Defined in: [src/hooks/events.ts:359](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L359)
 
 ---
 
@@ -66,7 +66,7 @@ Defined in: [src/hooks/events.ts:350](https://github.com/strands-agents/harness-
 readonly agent: LocalAgent;
 ```
 
-Defined in: [src/hooks/events.ts:351](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L351)
+Defined in: [src/hooks/events.ts:360](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L360)
 
 ---
 
@@ -76,7 +76,7 @@ Defined in: [src/hooks/events.ts:351](https://github.com/strands-agents/harness-
 readonly toolUse: ToolUseData;
 ```
 
-Defined in: [src/hooks/events.ts:352](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L352)
+Defined in: [src/hooks/events.ts:361](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L361)
 
 ---
 
@@ -86,7 +86,7 @@ Defined in: [src/hooks/events.ts:352](https://github.com/strands-agents/harness-
 readonly tool: Tool;
 ```
 
-Defined in: [src/hooks/events.ts:353](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L353)
+Defined in: [src/hooks/events.ts:362](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L362)
 
 ---
 
@@ -96,7 +96,7 @@ Defined in: [src/hooks/events.ts:353](https://github.com/strands-agents/harness-
 result: ToolResultBlock;
 ```
 
-Defined in: [src/hooks/events.ts:359](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L359)
+Defined in: [src/hooks/events.ts:368](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L368)
 
 The tool result. Can be replaced by hook callbacks to transform the result before it enters the conversation history.
 
@@ -108,7 +108,7 @@ The tool result. Can be replaced by hook callbacks to transform the result befor
 readonly error?: Error;
 ```
 
-Defined in: [src/hooks/events.ts:361](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L361)
+Defined in: [src/hooks/events.ts:370](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L370)
 
 ---
 
@@ -118,7 +118,7 @@ Defined in: [src/hooks/events.ts:361](https://github.com/strands-agents/harness-
 readonly invocationState: InvocationState;
 ```
 
-Defined in: [src/hooks/events.ts:362](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L362)
+Defined in: [src/hooks/events.ts:371](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L371)
 
 ---
 
@@ -128,7 +128,7 @@ Defined in: [src/hooks/events.ts:362](https://github.com/strands-agents/harness-
 retry?: boolean;
 ```
 
-Defined in: [src/hooks/events.ts:368](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L368)
+Defined in: [src/hooks/events.ts:377](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L377)
 
 Optional flag that can be set by hook callbacks to request a retry of the tool call. When set to true, the agent will re-execute the tool.
 
@@ -144,7 +144,7 @@ toJSON(): Pick<AfterToolCallEvent, "toolUse" | "type" | "result"> & {
 };
 ```
 
-Defined in: [src/hooks/events.ts:400](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L400)
+Defined in: [src/hooks/events.ts:409](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L409)
 
 Serializes for wire transport, excluding the agent reference, tool instance, invocationState, and mutable retry flag. Converts Error to an extensible object for safe wire serialization. Called automatically by JSON.stringify().
 

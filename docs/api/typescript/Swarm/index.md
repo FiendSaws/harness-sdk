@@ -1,4 +1,4 @@
-Defined in: [src/multiagent/swarm.ts:138](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L138)
+Defined in: [src/multiagent/swarm.ts:139](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L139)
 
 Swarm multi-agent orchestration pattern.
 
@@ -37,7 +37,7 @@ const result = await swarm.invoke('Explain quantum computing')
 new Swarm(options): Swarm;
 ```
 
-Defined in: [src/multiagent/swarm.ts:156](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L156)
+Defined in: [src/multiagent/swarm.ts:157](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L157)
 
 #### Parameters
 
@@ -57,7 +57,7 @@ Defined in: [src/multiagent/swarm.ts:156](https://github.com/strands-agents/harn
 readonly id: string;
 ```
 
-Defined in: [src/multiagent/swarm.ts:139](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L139)
+Defined in: [src/multiagent/swarm.ts:140](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L140)
 
 Unique identifier for this orchestrator.
 
@@ -73,7 +73,7 @@ Unique identifier for this orchestrator.
 readonly nodes: ReadonlyMap<string, AgentNode>;
 ```
 
-Defined in: [src/multiagent/swarm.ts:140](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L140)
+Defined in: [src/multiagent/swarm.ts:141](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L141)
 
 ---
 
@@ -83,7 +83,7 @@ Defined in: [src/multiagent/swarm.ts:140](https://github.com/strands-agents/harn
 readonly config: Required<SwarmConfig>;
 ```
 
-Defined in: [src/multiagent/swarm.ts:141](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L141)
+Defined in: [src/multiagent/swarm.ts:142](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L142)
 
 ---
 
@@ -93,7 +93,7 @@ Defined in: [src/multiagent/swarm.ts:141](https://github.com/strands-agents/harn
 readonly start: AgentNode;
 ```
 
-Defined in: [src/multiagent/swarm.ts:145](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L145)
+Defined in: [src/multiagent/swarm.ts:146](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L146)
 
 ---
 
@@ -103,7 +103,7 @@ Defined in: [src/multiagent/swarm.ts:145](https://github.com/strands-agents/harn
 readonly sessionManager?: SessionManager;
 ```
 
-Defined in: [src/multiagent/swarm.ts:146](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L146)
+Defined in: [src/multiagent/swarm.ts:147](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L147)
 
 ## Methods
 
@@ -113,7 +113,7 @@ Defined in: [src/multiagent/swarm.ts:146](https://github.com/strands-agents/harn
 initialize(): Promise<void>;
 ```
 
-Defined in: [src/multiagent/swarm.ts:197](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L197)
+Defined in: [src/multiagent/swarm.ts:198](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L198)
 
 Initialize the swarm. Invokes the MultiAgentInitializedEvent callback. Called automatically on first invocation.
 
@@ -129,7 +129,7 @@ Initialize the swarm. Invokes the MultiAgentInitializedEvent callback. Called au
 addHook<T>(eventType, callback): HookCleanup;
 ```
 
-Defined in: [src/multiagent/swarm.ts:211](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L211)
+Defined in: [src/multiagent/swarm.ts:212](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L212)
 
 Register a hook callback for a specific swarm event type.
 
@@ -164,7 +164,7 @@ Cleanup function that removes the callback when invoked
 invoke(input, options?): Promise<MultiAgentResult>;
 ```
 
-Defined in: [src/multiagent/swarm.ts:222](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L222)
+Defined in: [src/multiagent/swarm.ts:223](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L223)
 
 Invoke swarm and return final result (consumes stream).
 
@@ -193,7 +193,7 @@ Promise resolving to the final MultiAgentResult
 stream(input, options?): AsyncGenerator<MultiAgentStreamEvent, MultiAgentResult, undefined>;
 ```
 
-Defined in: [src/multiagent/swarm.ts:239](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L239)
+Defined in: [src/multiagent/swarm.ts:240](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/multiagent/swarm.ts#L240)
 
 Stream swarm execution, yielding events as agents execute. Invokes hook callbacks for each event before yielding.
 

@@ -1,5 +1,17 @@
 The `ContextOffloader` plugin prevents large tool results from consuming your agent’s context window. When a tool returns a result that exceeds a configurable token threshold, the plugin stores each content block individually in an external storage backend and replaces it in the conversation with a truncated preview plus per-block references. Each offloaded result includes inline guidance telling the agent to use its available tools to selectively access the data it needs.
 
+(( tab "Python" ))
+Deprecated
+
+`ContextOffloader` is deprecated and is removed in v2.0.0. Pass `context_manager={"strategies": ["large_tool_offloading"]}` to the agent instead, or a `ContextManager` built from `Offload.truncate` strategies. See [Migrating to the strategy API](/docs/user-guide/sdk/context-management/index.md#migrating-to-the-strategy-api).
+(( /tab "Python" ))
+
+(( tab "TypeScript" ))
+Deprecated
+
+`ContextOffloader` is deprecated and is removed in v2.0.0. Pass `contextManager: { strategies: ["largeToolOffloading"] }` to the agent instead, or a `ContextManager` built from `Offload.truncate` strategies. See [Migrating to the strategy API](/docs/user-guide/sdk/context-management/index.md#migrating-to-the-strategy-api).
+(( /tab "TypeScript" ))
+
 ## The Problem
 
 Tools like file readers, API clients, and database queries can return results that are tens or hundreds of thousands of characters long. When these large results enter the conversation, they crowd out other context and can exceed the model’s token limits.

@@ -1,4 +1,4 @@
-Defined in: [src/errors.ts:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L250)
+Defined in: [src/errors.ts:252](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L252)
 
 Thrown when the model fails to produce structured output. This occurs when the LLM refuses to use the structured output tool even after being forced via toolChoice.
 
@@ -14,7 +14,7 @@ Thrown when the model fails to produce structured output. This occurs when the L
 new StructuredOutputError(message): StructuredOutputError;
 ```
 
-Defined in: [src/errors.ts:251](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L251)
+Defined in: [src/errors.ts:253](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L253)
 
 #### Parameters
 

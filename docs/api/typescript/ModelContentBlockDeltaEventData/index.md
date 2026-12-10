@@ -1,4 +1,4 @@
-Defined in: [src/models/streaming.ts:123](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L123)
+Defined in: [src/models/streaming.ts:124](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L124)
 
 Data for a content block delta event.
 
@@ -10,7 +10,7 @@ Data for a content block delta event.
 type: "modelContentBlockDeltaEvent";
 ```
 
-Defined in: [src/models/streaming.ts:127](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L127)
+Defined in: [src/models/streaming.ts:128](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L128)
 
 Discriminator for content block delta events.
 
@@ -22,6 +22,6 @@ Discriminator for content block delta events.
 delta: ContentBlockDelta;
 ```
 
-Defined in: [src/models/streaming.ts:132](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L132)
+Defined in: [src/models/streaming.ts:133](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L133)
 
 The incremental content update.

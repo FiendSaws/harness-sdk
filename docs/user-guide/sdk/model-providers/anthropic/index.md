@@ -103,7 +103,7 @@ The `client_args` configure the underlying Anthropic client. For a complete list
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-The `clientConfig` configures the underlying Anthropic client. You can also pass a pre-configured `client` instance directly (see [Custom Client](#custom-client)). For a complete list of available options, please refer to the [Anthropic TypeScript SDK docs](https://platform.claude.com/docs/en/api/sdks/typescript).
+The `clientConfig` configures the underlying Anthropic client. You can pass a pre-configured `client` instance instead (see [Custom Client](#custom-client)); combining it with `apiKey` or `clientConfig` throws an error. For a complete list of available options, please refer to the [Anthropic TypeScript SDK docs](https://platform.claude.com/docs/en/api/sdks/typescript).
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
@@ -635,8 +635,8 @@ agent = Agent(
     model=model,
     context_manager={
         "strategies": [
-            Offload.summarize("tool_results").when(threshold=2000),
-            Offload.summarize("*").when(utilization=0.85, preserve_recent=4),
+            Offload.summarize("tool_results").when(block_threshold=2000),
+            Offload.summarize("*").when(context_utilization=0.85, preserve_recent=4),
         ],
     },
 )

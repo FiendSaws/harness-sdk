@@ -205,7 +205,7 @@ client = boto3.client('bedrock-agentcore-control', region_name="us-east-1")
 
 # Call the CreateAgentRuntime operation
 response = client.create_agent_runtime(
-    agentRuntimeName='hello-strands',
+    agentRuntimeName='hello_strands',
     agentRuntimeArtifact={
         'containerConfiguration': {
             # Your ECR image Uri
@@ -685,6 +685,7 @@ For more supported headers details, please check [Bedrock AgentCore Runtime Obse
 ## Related pages
 
 - [Deploying Strands Agents to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/index.md) (4 shared tags)
+- [Rust Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/rust/index.md) (4 shared tags)
 - [TypeScript Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/typescript/index.md) (4 shared tags)
 - [AgentCore evaluations](/docs/user-guide/evals-sdk/how-to/agentcore_evaluation_dashboard/index.md) (3 shared tags)
 - [Deploying Strands Agents SDK Agents to Amazon EC2](/docs/user-guide/sdk/deploy/deploy_to_amazon_ec2/index.md) (2 shared tags)
@@ -693,4 +694,3 @@ For more supported headers details, please check [Bedrock AgentCore Runtime Obse
 - [Deploying Strands Agents SDK Agents to AWS Fargate](/docs/user-guide/sdk/deploy/deploy_to_aws_fargate/index.md) (2 shared tags)
 - [Deploying Strands Agents SDK Agents to AWS Lambda](/docs/user-guide/sdk/deploy/deploy_to_aws_lambda/index.md) (2 shared tags)
 - [Guardrails](/docs/user-guide/sdk/safety-security/guardrails/index.md) (2 shared tags)
-- [Bedrock Nova Sonic](/docs/user-guide/sdk/bidi/models/bedrock/index.md) (2 shared tags)

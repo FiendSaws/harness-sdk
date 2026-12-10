@@ -1,10 +1,10 @@
 An `[egress.<name>]` table in `box.toml` binds a credential to a set of destinations. The box’s egress gateway adds the credential to each request to those destinations. Policy decides whether each request goes out.
 
-Audience: an operator with a working box from [getting started](/docs/user-guide/box/core/quickstart/index.md) who gives the agent a credential for a service. For how the gateway decides and forwards each request, read [how Box controls outbound traffic](https://github.com/strands-agents/box/blob/76af03dab327a022700d0b649ce7d935ba8acc12/docs/design/egress.md).
+Audience: an operator with a working box from [getting started](/docs/user-guide/box/core/quickstart/index.md) who gives the agent a credential for a service. For how the gateway decides and forwards each request, read [how Box controls outbound traffic](https://github.com/strands-agents/box/blob/60531cbf555bbcf936fa2637c6d92b3fc57010b4/docs/design/egress.md).
 
 A tool or local MCP server with `network.contain_egress = false` can connect directly, outside gateway policy. On Linux, this includes IPv4 access to reachable private networks, loopback services, and instance metadata endpoints. See [server network settings](/docs/user-guide/box/guides/add-an-mcp-server/index.md#network).
 
-Such a program connects as it would on the host. Box sets no proxy variable and no CA file for it, so it uses its own defaults and verifies the real server’s certificate. Its table’s `env` may set `HTTPS_PROXY`, `SSL_CERT_FILE`, `GIT_SSL_CAINFO` and the other proxy and CA names, for a company proxy or CA bundle; add a `read_file` entry for a file it names. On macOS, the program may ask the system’s certificate services (`trustd` and `SecurityServer`), and keychain files stay unreadable. On Linux, if the default bundle is a link outside `/etc/ssl`, such as into `/etc/pki`, add a `read` entry for it. The startup report shows a `native trust:` line for the program. See [a native-egress process keeps its own proxy and trust settings](https://github.com/strands-agents/box/blob/76af03dab327a022700d0b649ce7d935ba8acc12/docs/design/decisions.md#a-native-egress-process-keeps-its-own-proxy-and-trust-settings).
+Such a program connects as it would on the host. Box sets no proxy variable and no CA file for it, so it uses its own defaults and verifies the real server’s certificate. Its table’s `env` may set `HTTPS_PROXY`, `SSL_CERT_FILE`, `GIT_SSL_CAINFO` and the other proxy and CA names, for a company proxy or CA bundle; add a `read_file` entry for a file it names. On macOS, the program may ask the system’s certificate services (`trustd` and `SecurityServer`), and keychain files stay unreadable. On Linux, if the default bundle is a link outside `/etc/ssl`, such as into `/etc/pki`, add a `read` entry for it. The startup report shows a `native trust:` line for the program. See [a native-egress process keeps its own proxy and trust settings](https://github.com/strands-agents/box/blob/60531cbf555bbcf936fa2637c6d92b3fc57010b4/docs/design/decisions.md#a-native-egress-process-keeps-its-own-proxy-and-trust-settings).
 
 ## Example
 
@@ -22,7 +22,7 @@ secret.ref   = "aws://my-profile"
 
 `box run` reads `GITHUB_TOKEN` from its own environment. The agent gets a placeholder in `GITHUB_TOKEN`, and sends it as it would send the token. The gateway replaces the placeholder with the real token on each request to `api.github.com`.
 
-> **Every process in the box can use every route.** The agent, each tool, each stdio MCP server, and the Shell that runs the agent’s commands get the same placeholders, and the gateway adds the real credential to a request from any of them. The gateway can’t tell which process sent a request, so no setting limits a route to one process. To keep a credential away from a tool or a server, run it in a separate box. [The box is the credential boundary](https://github.com/strands-agents/box/blob/76af03dab327a022700d0b649ce7d935ba8acc12/docs/design/decisions.md#the-box-is-the-credential-boundary) explains why.
+> **Every process in the box can use every route.** The agent, each tool, each stdio MCP server, and the Shell that runs the agent’s commands get the same placeholders, and the gateway adds the real credential to a request from any of them. The gateway can’t tell which process sent a request, so no setting limits a route to one process. To keep a credential away from a tool or a server, run it in a separate box. [The box is the credential boundary](https://github.com/strands-agents/box/blob/60531cbf555bbcf936fa2637c6d92b3fc57010b4/docs/design/decisions.md#the-box-is-the-credential-boundary) explains why.
 
 To let the requests out, permit them in `policy.dw`:
 
@@ -294,7 +294,7 @@ A request the gateway refuses while the box runs gets an HTTP 403 with the heade
 | `request authority rejected` | The request inside a `CONNECT` named a different host. |
 | `response blocked by egress control` | The server sent a compressed response to a credentialed request. |
 
-A request inside a `CONNECT` that the gateway can’t read gets an HTTP 400 with the same header. The body says why, such as `response limit exceeded: body length exceeds limit 16777216` for a body over the request limit, or `intercept error: malformed Connection header`. Nothing reaches the server.
+A request inside a `CONNECT` that the gateway can’t read gets an HTTP 400 with the same header. The body says why, such as `intercept error: request body length exceeds limit 16777216` for a body over the request limit, or `intercept error: malformed Connection header`. Nothing reaches the server.
 
 A request the gateway doesn’t refuse but can’t complete gets an HTTP 502 with the header `x-strands-box-egress: failed`. The body says why, for example:
 
@@ -307,7 +307,7 @@ A request the gateway doesn’t refuse but can’t complete gets an HTTP 502 wit
 
 Except for `effect interceptor unavailable`, policy permitted the request, so it may have reached the server. The box also prints the reason on stderr, naming the backend when the destination re-routes to one: `strands-box: warning[B0501]: egress request to <host>:<port> failed: <reason>`.
 
-A 502 with no `x-strands-box-egress` header answers a `CONNECT`, or a plain `http://` request, that the gateway couldn’t resolve or connect to. Any other 502 without the header comes from the server.
+A 502 with no `x-strands-box-egress` header answers a `CONNECT`, or a plain `http://` request, that the gateway couldn’t resolve or connect to. Any other 502 without the header comes from the server. When the host doesn’t resolve, the record is the permit, because policy permitted the host, and the box prints the resolver’s error on stderr: `strands-box: warning[B0501]: egress request to <host>:<port> failed: upstream connect failed: resolving <host>: <reason>`.
 
 A WebSocket needs `wss://`, so it rides a `CONNECT`. The handshake is decided as [`websocket:connect`](/docs/user-guide/box/reference/policy-actions/index.md#network), and the gateway adds the credential to it and redacts the credential in the `101`, as for any request. After the `101`, the gateway copies bytes both ways, unchanged, and asks policy nothing more. It doesn’t redact a credential in a WebSocket message. The handshake can be refused:
 
@@ -328,5 +328,5 @@ Without forced termination, Box waits for active upstream exchanges and other wo
 
 ## See also
 
--   [How Box controls outbound traffic](https://github.com/strands-agents/box/blob/76af03dab327a022700d0b649ce7d935ba8acc12/docs/design/egress.md): routing, the connect and request decisions, and how the gateway adds a credential.
+-   [How Box controls outbound traffic](https://github.com/strands-agents/box/blob/60531cbf555bbcf936fa2637c6d92b3fc57010b4/docs/design/egress.md): routing, the connect and request decisions, and how the gateway adds a credential.
 -   [The `[mcp.<name>]` table](/docs/user-guide/box/guides/add-an-mcp-server/index.md): a credential for an http MCP server.

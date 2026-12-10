@@ -1,4 +1,4 @@
-Defined in: [src/models/model.ts:201](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L201)
+Defined in: [src/models/model.ts:280](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L280)
 
 Base configuration interface for all model providers.
 
@@ -16,7 +16,7 @@ This interface defines the common configuration properties that all model provid
 modelId?: string;
 ```
 
-Defined in: [src/models/model.ts:206](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L206)
+Defined in: [src/models/model.ts:285](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L285)
 
 The model identifier. This typically specifies which model to use from the provider’s catalog.
 
@@ -28,7 +28,7 @@ The model identifier. This typically specifies which model to use from the provi
 maxTokens?: number;
 ```
 
-Defined in: [src/models/model.ts:213](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L213)
+Defined in: [src/models/model.ts:292](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L292)
 
 Maximum number of tokens to generate in the response.
 
@@ -44,7 +44,7 @@ Provider-specific documentation for exact behavior
 temperature?: number;
 ```
 
-Defined in: [src/models/model.ts:220](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L220)
+Defined in: [src/models/model.ts:299](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L299)
 
 Controls randomness in generation.
 
@@ -60,7 +60,7 @@ Provider-specific documentation for valid range
 topP?: number;
 ```
 
-Defined in: [src/models/model.ts:227](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L227)
+Defined in: [src/models/model.ts:306](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L306)
 
 Controls diversity via nucleus sampling.
 
@@ -76,7 +76,7 @@ Provider-specific documentation for details
 contextWindowLimit?: number;
 ```
 
-Defined in: [src/models/model.ts:237](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L237)
+Defined in: [src/models/model.ts:316](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L316)
 
 Maximum context window size in tokens for the model.
 
@@ -90,6 +90,6 @@ The same fact as `modelInfo.limits.contextWindow`; setting it here is shorthand 
 modelInfo?: ModelInfo;
 ```
 
-Defined in: [src/models/model.ts:245](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L245)
+Defined in: [src/models/model.ts:324](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L324)
 
 Overrides for what the SDK knows about the model. Fields set here win over the shared model info and the provider; `capabilities.stateful` changes how the agent loop sends history, so set it only for a provider that keeps state server-side. `updateConfig({ modelInfo })` replaces the previous override entirely, it does not merge into it.

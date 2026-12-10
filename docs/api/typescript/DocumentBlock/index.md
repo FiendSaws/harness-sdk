@@ -1,4 +1,4 @@
-Defined in: [src/types/media.ts:527](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L527)
+Defined in: [src/types/media.ts:551](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L551)
 
 Document content block.
 
@@ -15,7 +15,7 @@ Document content block.
 new DocumentBlock(data): DocumentBlock;
 ```
 
-Defined in: [src/types/media.ts:558](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L558)
+Defined in: [src/types/media.ts:582](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L582)
 
 #### Parameters
 
@@ -35,7 +35,7 @@ Defined in: [src/types/media.ts:558](https://github.com/strands-agents/harness-s
 readonly type: "documentBlock";
 ```
 
-Defined in: [src/types/media.ts:531](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L531)
+Defined in: [src/types/media.ts:555](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L555)
 
 Discriminator for document content.
 
@@ -47,7 +47,7 @@ Discriminator for document content.
 readonly name: string;
 ```
 
-Defined in: [src/types/media.ts:536](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L536)
+Defined in: [src/types/media.ts:560](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L560)
 
 Document name.
 
@@ -60,10 +60,21 @@ Document name.
 ### format
 
 ```ts
-readonly format: DocumentFormat;
+readonly format:
+  | "pdf"
+  | "csv"
+  | "doc"
+  | "docx"
+  | "xls"
+  | "xlsx"
+  | "html"
+  | "txt"
+  | "md"
+  | "json"
+  | "xml";
 ```
 
-Defined in: [src/types/media.ts:541](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L541)
+Defined in: [src/types/media.ts:565](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L565)
 
 Document format.
 
@@ -79,7 +90,7 @@ Document format.
 readonly source: DocumentSource;
 ```
 
-Defined in: [src/types/media.ts:546](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L546)
+Defined in: [src/types/media.ts:570](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L570)
 
 Document source.
 
@@ -97,7 +108,7 @@ readonly citations?: {
 };
 ```
 
-Defined in: [src/types/media.ts:551](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L551)
+Defined in: [src/types/media.ts:575](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L575)
 
 Citation configuration.
 
@@ -119,7 +130,7 @@ enabled: boolean;
 readonly context?: string;
 ```
 
-Defined in: [src/types/media.ts:556](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L556)
+Defined in: [src/types/media.ts:580](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L580)
 
 Context information for the document.
 
@@ -135,7 +146,17 @@ Context information for the document.
 toJSON(): {
   document: {
      name: string;
-     format: DocumentFormat;
+     format:   | "pdf"
+        | "csv"
+        | "doc"
+        | "docx"
+        | "xls"
+        | "xlsx"
+        | "html"
+        | "txt"
+        | "md"
+        | "json"
+        | "xml";
      source:   | {
         bytes: string;
       }
@@ -162,7 +183,7 @@ toJSON(): {
 };
 ```
 
-Defined in: [src/types/media.ts:603](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L603)
+Defined in: [src/types/media.ts:627](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L627)
 
 Serializes the DocumentBlock to a JSON-compatible ContentBlockData object. Called automatically by JSON.stringify(). Uint8Array bytes are encoded as base64 string.
 
@@ -172,7 +193,17 @@ Serializes the DocumentBlock to a JSON-compatible ContentBlockData object. Calle
 {
   document: {
      name: string;
-     format: DocumentFormat;
+     format:   | "pdf"
+        | "csv"
+        | "doc"
+        | "docx"
+        | "xls"
+        | "xlsx"
+        | "html"
+        | "txt"
+        | "md"
+        | "json"
+        | "xml";
      source:   | {
         bytes: string;
       }
@@ -201,13 +232,13 @@ Serializes the DocumentBlock to a JSON-compatible ContentBlockData object. Calle
 
 | Name | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `document` | { `name`: `string`; `format`: [`DocumentFormat`](/docs/api/typescript/DocumentFormat/index.md); `source`: | { `bytes`: `string`; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; }; `citations?`: { `enabled`: `boolean`; }; `context?`: `string`; } | \- | [src/types/media.ts:603](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L603) |
-| `document.name` | `string` | Document name. | [src/types/media.ts:501](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L501) |
-| `document.format` | [`DocumentFormat`](/docs/api/typescript/DocumentFormat/index.md) | Document format. | [src/types/media.ts:506](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L506) |
-| `document.source` | | { `bytes`: `string`; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | Document source. | [src/types/media.ts:511](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L511) |
-| `document.citations?` | { `enabled`: `boolean`; } | Citation configuration. | [src/types/media.ts:516](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L516) |
-| `document.citations.enabled` | `boolean` | \- | [src/types/media.ts:516](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L516) |
-| `document.context?` | `string` | Context information for the document. | [src/types/media.ts:521](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L521) |
+| `document` | { `name`: `string`; `format`: | `"pdf"` | `"csv"` | `"doc"` | `"docx"` | `"xls"` | `"xlsx"` | `"html"` | `"txt"` | `"md"` | `"json"` | `"xml"`; `source`: | { `bytes`: `string`; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; }; `citations?`: { `enabled`: `boolean`; }; `context?`: `string`; } | \- | [src/types/media.ts:627](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L627) |
+| `document.name` | `string` | Document name. | [src/types/media.ts:525](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L525) |
+| `document.format` | | `"pdf"` | `"csv"` | `"doc"` | `"docx"` | `"xls"` | `"xlsx"` | `"html"` | `"txt"` | `"md"` | `"json"` | `"xml"` | Document format. | [src/types/media.ts:530](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L530) |
+| `document.source` | | { `bytes`: `string`; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | Document source. | [src/types/media.ts:535](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L535) |
+| `document.citations?` | { `enabled`: `boolean`; } | Citation configuration. | [src/types/media.ts:540](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L540) |
+| `document.citations.enabled` | `boolean` | \- | [src/types/media.ts:540](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L540) |
+| `document.context?` | `string` | Context information for the document. | [src/types/media.ts:545](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L545) |
 
 #### Implementation of
 
@@ -221,7 +252,7 @@ Serializes the DocumentBlock to a JSON-compatible ContentBlockData object. Calle
 static fromJSON(data): DocumentBlock;
 ```
 
-Defined in: [src/types/media.ts:632](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L632)
+Defined in: [src/types/media.ts:656](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L656)
 
 Creates a DocumentBlock instance from its wrapped data format. Base64-encoded bytes are decoded back to Uint8Array.
 
@@ -229,10 +260,10 @@ Creates a DocumentBlock instance from its wrapped data format. Base64-encoded by
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | { `document`: { `name`: `string`; `format`: [`DocumentFormat`](/docs/api/typescript/DocumentFormat/index.md); `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; }; `citations?`: { `enabled`: `boolean`; }; `context?`: `string`; }; } | Wrapped DocumentBlockData to deserialize (accepts both string and Uint8Array for bytes) |
-| `data.document` | { `name`: `string`; `format`: [`DocumentFormat`](/docs/api/typescript/DocumentFormat/index.md); `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; }; `citations?`: { `enabled`: `boolean`; }; `context?`: `string`; } | \- |
+| `data` | { `document`: { `name`: `string`; `format`: | `"pdf"` | `"csv"` | `"doc"` | `"docx"` | `"xls"` | `"xlsx"` | `"html"` | `"txt"` | `"md"` | `"json"` | `"xml"`; `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; }; `citations?`: { `enabled`: `boolean`; }; `context?`: `string`; }; } | Wrapped DocumentBlockData to deserialize (accepts both string and Uint8Array for bytes) |
+| `data.document` | { `name`: `string`; `format`: | `"pdf"` | `"csv"` | `"doc"` | `"docx"` | `"xls"` | `"xlsx"` | `"html"` | `"txt"` | `"md"` | `"json"` | `"xml"`; `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; }; `citations?`: { `enabled`: `boolean`; }; `context?`: `string`; } | \- |
 | `data.document.name` | `string` | Document name. |
-| `data.document.format` | [`DocumentFormat`](/docs/api/typescript/DocumentFormat/index.md) | Document format. |
+| `data.document.format` | | `"pdf"` | `"csv"` | `"doc"` | `"docx"` | `"xls"` | `"xlsx"` | `"html"` | `"txt"` | `"md"` | `"json"` | `"xml"` | Document format. |
 | `data.document.source` | | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `text`: `string`; } | { `content`: { `text`: `string`; }\[\]; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | Document source. |
 | `data.document.citations?` | { `enabled`: `boolean`; } | Citation configuration. |
 | `data.document.citations.enabled` | `boolean` | \- |

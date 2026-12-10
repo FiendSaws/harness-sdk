@@ -103,15 +103,15 @@ agent.set_system_prompt(Some(format!(
 Strands harness exports the pieces its factory composes, so you can reuse them without building the whole agent:
 
 (( tab "Python" ))
-`HARNESS_CONTRACT` contains the model-neutral behavioral contract. `build_system_prompt` combines it with your instructions and request-scoped context. `resolve_memory` and `resolve_interventions` expose the harness’s memory and intervention builders.
+`HARNESS_CONTRACT` contains the model-neutral behavioral contract. `build_system_prompt` combines it with your instructions and any context that is fixed for the conversation. `resolve_memory` and `resolve_interventions` expose the harness’s memory and intervention builders.
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-`HARNESS_CONTRACT` contains the model-neutral behavioral contract. `buildSystemPrompt` combines it with your instructions and request-scoped context.
+`HARNESS_CONTRACT` contains the model-neutral behavioral contract. `buildSystemPrompt` combines it with your instructions and any context that is fixed for the conversation.
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
-`HARNESS_CONTRACT` contains the model-neutral behavioral contract. `build_system_prompt` combines it with your instructions and request-scoped context.
+`HARNESS_CONTRACT` contains the model-neutral behavioral contract. `build_system_prompt` combines it with your instructions and any context that is fixed for the conversation.
 (( /tab "Rust" ))
 
 If you build an agent from Strands Harness SDK building blocks directly, you can still borrow Strands harness’s tuned prompt:

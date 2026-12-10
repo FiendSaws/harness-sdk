@@ -6,7 +6,7 @@ Utilities for collecting and reporting performance metrics in the SDK.
 class Trace()
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:22](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L22)
+Defined in: [src/strands/telemetry/metrics.py:23](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L23)
 
 A trace representing a single operation or step in the execution flow.
 
@@ -21,7 +21,7 @@ def __init__(name: str,
              message: Message | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:25](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L25)
+Defined in: [src/strands/telemetry/metrics.py:26](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L26)
 
 Initialize a new trace.
 
@@ -40,7 +40,7 @@ Initialize a new trace.
 def end(end_time: float | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:55](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L55)
+Defined in: [src/strands/telemetry/metrics.py:56](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L56)
 
 Mark the trace as complete with the given or current timestamp.
 
@@ -54,7 +54,7 @@ Mark the trace as complete with the given or current timestamp.
 def add_child(child: "Trace") -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:64](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L64)
+Defined in: [src/strands/telemetry/metrics.py:65](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L65)
 
 Add a child trace to this trace.
 
@@ -68,7 +68,7 @@ Add a child trace to this trace.
 def duration() -> float | None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:72](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L72)
+Defined in: [src/strands/telemetry/metrics.py:73](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L73)
 
 Calculate the duration of this trace.
 
@@ -82,7 +82,7 @@ The duration in seconds, or None if the trace hasn’t ended yet.
 def add_message(message: Message) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:80](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L80)
+Defined in: [src/strands/telemetry/metrics.py:81](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L81)
 
 Add a message to the trace.
 
@@ -96,7 +96,7 @@ Add a message to the trace.
 def to_dict() -> dict[str, Any]
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:88](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L88)
+Defined in: [src/strands/telemetry/metrics.py:89](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L89)
 
 Convert the trace to a dictionary representation.
 
@@ -111,7 +111,7 @@ A dictionary containing all trace information, suitable for serialization.
 class ToolMetrics()
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:109](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L109)
+Defined in: [src/strands/telemetry/metrics.py:110](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L110)
 
 Metrics for a specific tool’s usage.
 
@@ -133,7 +133,7 @@ def add_call(tool: ToolUse,
              attributes: dict[str, Any] | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:126](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L126)
+Defined in: [src/strands/telemetry/metrics.py:127](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L127)
 
 Record a new tool call with its outcome.
 
@@ -152,7 +152,7 @@ Record a new tool call with its outcome.
 class EventLoopCycleMetric()
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:157](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L157)
+Defined in: [src/strands/telemetry/metrics.py:158](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L158)
 
 Aggregated metrics for a single event loop cycle.
 
@@ -168,7 +168,7 @@ Aggregated metrics for a single event loop cycle.
 class AgentInvocation()
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:170](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L170)
+Defined in: [src/strands/telemetry/metrics.py:171](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L171)
 
 Metrics for a single agent invocation.
 
@@ -186,7 +186,7 @@ AgentInvocation contains all the event loop cycles and accumulated token usage f
 class EventLoopMetrics()
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:207](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L207)
+Defined in: [src/strands/telemetry/metrics.py:208](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L208)
 
 Aggregated metrics for an event loop’s execution.
 
@@ -207,7 +207,7 @@ Aggregated metrics for an event loop’s execution.
 def latest_context_size() -> int | None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L229)
+Defined in: [src/strands/telemetry/metrics.py:230](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L230)
 
 Most recent context size from the last LLM call.
 
@@ -224,7 +224,7 @@ The total prompt the model processed on the most recent cycle, including cached 
 def projected_context_size() -> int | None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:245](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L245)
+Defined in: [src/strands/telemetry/metrics.py:246](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L246)
 
 Projected context size for the next model call.
 
@@ -241,7 +241,7 @@ The projected token count, or None if no data is available.
 def latest_agent_invocation() -> AgentInvocation | None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:269](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L269)
+Defined in: [src/strands/telemetry/metrics.py:270](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L270)
 
 Get the most recent agent invocation.
 
@@ -255,7 +255,7 @@ The most recent AgentInvocation, or None if no invocations exist.
 def start_cycle(attributes: dict[str, Any]) -> tuple[float, Trace]
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:277](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L277)
+Defined in: [src/strands/telemetry/metrics.py:278](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L278)
 
 Start a new event loop cycle and create a trace for it.
 
@@ -275,7 +275,7 @@ def end_cycle(start_time: float,
               attributes: dict[str, Any] | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:305](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L305)
+Defined in: [src/strands/telemetry/metrics.py:306](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L306)
 
 End the current event loop cycle and record its duration.
 
@@ -295,7 +295,7 @@ def add_tool_usage(tool: ToolUse,
                    message: Message | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:320](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L320)
+Defined in: [src/strands/telemetry/metrics.py:321](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L321)
 
 Record metrics for a tool invocation.
 
@@ -313,7 +313,7 @@ Record metrics for a tool invocation.
 def update_usage(usage: Usage) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:380](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L380)
+Defined in: [src/strands/telemetry/metrics.py:381](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L381)
 
 Update the accumulated token usage with new usage data.
 
@@ -327,7 +327,7 @@ Update the accumulated token usage with new usage data.
 def reset_usage_metrics() -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:403](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L403)
+Defined in: [src/strands/telemetry/metrics.py:404](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L404)
 
 Start a new agent invocation by creating a new AgentInvocation.
 
@@ -339,7 +339,7 @@ This should be called at the start of a new request to begin tracking a new agen
 def update_metrics(metrics: Metrics) -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:411](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L411)
+Defined in: [src/strands/telemetry/metrics.py:412](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L412)
 
 Update the accumulated performance metrics with new metrics data.
 
@@ -353,7 +353,7 @@ Update the accumulated performance metrics with new metrics data.
 def get_summary() -> dict[str, Any]
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:422](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L422)
+Defined in: [src/strands/telemetry/metrics.py:423](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L423)
 
 Generate a comprehensive summary of all collected metrics.
 
@@ -368,7 +368,7 @@ def metrics_to_string(event_loop_metrics: EventLoopMetrics,
                       allowed_names: set[str] | None = None) -> str
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:561](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L561)
+Defined in: [src/strands/telemetry/metrics.py:562](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L562)
 
 Convert event loop metrics to a human-readable string representation.
 
@@ -387,7 +387,7 @@ A formatted string representation of the metrics.
 class MetricsClient()
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:574](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L574)
+Defined in: [src/strands/telemetry/metrics.py:575](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L575)
 
 Singleton client for managing OpenTelemetry metrics instruments.
 
@@ -401,7 +401,7 @@ This class uses a thread-safe double-checked locking pattern to ensure safe conc
 def __new__(cls) -> "MetricsClient"
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:602](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L602)
+Defined in: [src/strands/telemetry/metrics.py:603](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L603)
 
 Create or return the singleton instance of MetricsClient.
 
@@ -417,7 +417,7 @@ The single MetricsClient instance.
 def __init__() -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:617](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L617)
+Defined in: [src/strands/telemetry/metrics.py:618](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L618)
 
 Initialize the MetricsClient.
 
@@ -429,6 +429,6 @@ This method only runs once due to the singleton pattern. Sets up the OpenTelemet
 def create_instruments() -> None
 ```
 
-Defined in: [src/strands/telemetry/metrics.py:637](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L637)
+Defined in: [src/strands/telemetry/metrics.py:647](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/metrics.py#L647)
 
 Create and initialize all OpenTelemetry metric instruments.

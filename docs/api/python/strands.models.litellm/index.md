@@ -267,6 +267,11 @@ Stream conversation with the LiteLLM model.
 
 Formatted message chunks from the model.
 
+**Raises**:
+
+-   `ContextWindowOverflowException` - If the input exceeds the model’s context window.
+-   `ModelThrottledException` - If the provider rate limits the request.
+
 #### structured\_output
 
 ```python
@@ -278,7 +283,7 @@ async def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/litellm.py:596](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/litellm.py#L596)
+Defined in: [src/strands/models/litellm.py:603](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/litellm.py#L603)
 
 Get structured output from the model.
 
@@ -294,3 +299,8 @@ Some models do not support native structured output via response\_format. In cas
 **Yields**:
 
 Model events with the last being the structured output.
+
+**Raises**:
+
+-   `ContextWindowOverflowException` - If the input exceeds the model’s context window.
+-   `ModelThrottledException` - If the provider rate limits the request.

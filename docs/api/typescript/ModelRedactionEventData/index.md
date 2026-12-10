@@ -1,4 +1,4 @@
-Defined in: [src/models/streaming.ts:324](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L324)
+Defined in: [src/models/streaming.ts:341](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L341)
 
 Data for a redact event. Emitted when guardrails block content and redaction is enabled.
 
@@ -10,7 +10,7 @@ Data for a redact event. Emitted when guardrails block content and redaction is 
 type: "modelRedactionEvent";
 ```
 
-Defined in: [src/models/streaming.ts:328](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L328)
+Defined in: [src/models/streaming.ts:345](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L345)
 
 Discriminator for redact events.
 
@@ -22,7 +22,7 @@ Discriminator for redact events.
 inputRedaction?: RedactInputContent;
 ```
 
-Defined in: [src/models/streaming.ts:333](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L333)
+Defined in: [src/models/streaming.ts:350](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L350)
 
 Input redaction information (when input is blocked).
 
@@ -34,6 +34,6 @@ Input redaction information (when input is blocked).
 outputRedaction?: RedactOutputContent;
 ```
 
-Defined in: [src/models/streaming.ts:338](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L338)
+Defined in: [src/models/streaming.ts:355](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L355)
 
 Output redaction information (when output is blocked).

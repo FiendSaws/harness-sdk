@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:235](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L235)
+Defined in: [src/mcp/client.ts:238](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L238)
 
 Options for MCP tool invocation.
 
@@ -10,7 +10,7 @@ Options for MCP tool invocation.
 signal?: AbortSignal;
 ```
 
-Defined in: [src/mcp/client.ts:237](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L237)
+Defined in: [src/mcp/client.ts:240](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L240)
 
 AbortSignal to cancel the in-flight request.
 
@@ -22,7 +22,7 @@ AbortSignal to cancel the in-flight request.
 timeoutMs?: number;
 ```
 
-Defined in: [src/mcp/client.ts:239](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L239)
+Defined in: [src/mcp/client.ts:242](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L242)
 
 Overall time limit in milliseconds for this call. Overrides `tasksConfig.pollTimeout` when tasks are configured.
 
@@ -34,6 +34,6 @@ Overall time limit in milliseconds for this call. Overrides `tasksConfig.pollTim
 progressCallback?: McpProgressCallback;
 ```
 
-Defined in: [src/mcp/client.ts:242](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L242)
+Defined in: [src/mcp/client.ts:245](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L245)
 
 Callback for progress notifications during this call. Takes precedence over the client’s callback.

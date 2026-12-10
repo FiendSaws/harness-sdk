@@ -14,21 +14,21 @@ As conversations grow, your agent’s context window fills with messages, tool r
 
 The SDK ships context management that works out of the box. Pick a mode and the SDK wires up an ordered strategy pipeline with tuned defaults.
 
-Existing context-management options remain available while you evaluate the `ContextManager` strategy API:
+The older context-management options still work, but their status differs by SDK:
 
 (( tab "Python" ))
-You can continue using [conversation managers](/docs/user-guide/sdk/agents/conversation-management/index.md) and [ContextOffloader](/docs/user-guide/sdk/plugins/context-offloader/index.md).
+[Conversation managers](/docs/user-guide/sdk/agents/conversation-management/index.md) and [ContextOffloader](/docs/user-guide/sdk/plugins/context-offloader/index.md) are deprecated and are removed in v2.0.0.
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-You can continue using [conversation managers](/docs/user-guide/sdk/agents/conversation-management/index.md) and [ContextOffloader](/docs/user-guide/sdk/plugins/context-offloader/index.md).
+[Conversation managers](/docs/user-guide/sdk/agents/conversation-management/index.md) and [ContextOffloader](/docs/user-guide/sdk/plugins/context-offloader/index.md) are deprecated and are removed in v2.0.0.
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
 You can continue using [conversation managers](/docs/user-guide/sdk/agents/conversation-management/index.md).
 (( /tab "Rust" ))
 
-See [Migrating to the strategy API](#migrating-to-the-strategy-api) for optional migration examples.
+See [Migrating to the strategy API](#migrating-to-the-strategy-api) for the mapping from each existing option.
 
 ## Quickstart
 
@@ -152,28 +152,27 @@ Pass one of these `archive``archive``storage` values in your context manager con
 
 ## Migrating to the strategy API
 
-Use the matching migration path as a starting point:
-
 (( tab "Python" ))
-This covers `SummarizingConversationManager`, `ContextOffloader`, and the `conversation_manager` setting.
+Conversation managers, the `conversation_manager` parameter, and `ContextOffloader` are deprecated and are removed in v2.0.0. Migrate to `context_manager` before then. Constructing a conversation manager raises no warning, but passing one to `conversation_manager` raises a `DeprecationWarning`.
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-This covers `SummarizingConversationManager`, `ContextOffloader`, and the `conversationManager` setting.
+Conversation managers, the `conversationManager` parameter, and `ContextOffloader` are deprecated and are removed in v2.0.0. Migrate to `contextManager` before then. Passing a conversation manager to `conversationManager`, or constructing a `ContextOffloader`, logs a warning once per process.
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
-This covers the summarizing and sliding-window conversation managers and `ContextManagerStrategy::Auto`.
+Conversation managers remain supported. Migrating to `context_manager` is optional.
 (( /tab "Rust" ))
 
-Review the strategy conditions and preservation settings for your workload because the strategy API does not map one-to-one to every existing option.
+Use the matching migration path as a starting point:
 
 (( tab "Python" ))
 | Before | After |
 | --- | --- |
-| `SummarizingConversationManager(...)` | `Offload.summarize("*").when(utilization=0.85, preserve_recent=4)` |
-| `ContextOffloader(max_result_tokens=2500, preview_tokens=500)` | `Offload.truncate("tool_results", {"preview_tokens": 500}).when(threshold=2500)` |
+| `SummarizingConversationManager(...)` | `Offload.summarize("*").when(context_utilization=0.85, preserve_recent=4)` |
+| `ContextOffloader(max_result_tokens=2500, preview_tokens=500)` | `Offload.truncate("tool_results", {"preview_tokens": 500}).when(block_threshold=2500)` |
 | `SlidingWindowConversationManager(...)` | No exact equivalent. Use `Offload.drop` or `Offload.truncate` with utilization and preservation conditions. |
+| `NullConversationManager()` | `context_manager=False` |
 | `context_manager="auto"` | Unchanged |
 (( /tab "Python" ))
 
@@ -183,6 +182,7 @@ Review the strategy conditions and preservation settings for your workload becau
 | `new SummarizingConversationManager(...)` | `Offload.summarize("*").when({ contextUtilization: "85%", preserveRecent: 4 })` |
 | `new ContextOffloader({ maxResultTokens: 2500, previewTokens: 500 })` | `Offload.truncate("toolResults", { previewTokens: 500 }).when({ blockThreshold: 2500 })` |
 | `new SlidingWindowConversationManager(...)` | No exact equivalent. Use `Offload.drop` or `Offload.truncate` with utilization and preservation conditions. |
+| `new NullConversationManager()` | `contextManager: false` |
 | `contextManager: "auto"` | Unchanged |
 (( /tab "TypeScript" ))
 
@@ -192,6 +192,34 @@ Review the strategy conditions and preservation settings for your workload becau
 | `SummarizingConversationManager::new(...)` | `Offload::summarize(OffloadTarget::All, ...)` |
 | `SlidingWindowConversationManager::new(...)` | No exact equivalent. Use `Offload::drop` or `Offload::truncate`. |
 | `ContextManagerStrategy::Auto` | Unchanged |
+(( /tab "Rust" ))
+
+Review the strategy conditions and preservation settings for your workload because the strategy API does not map one-to-one to every existing option.
+
+### Migrating a session that already has data
+
+Switching context management on does not rewrite anything already on disk, and sessions you have not switched over keep working. Cut over at a session boundary, because some saved state does not carry across the switch.
+
+**Offloaded content.** `ContextOffloader` scopes its storage under `offloader`, while the context manager reads its archive from a per-session namespace with different keys. A session resumed after the switch keeps previews whose references the archive cannot resolve, so the agent can no longer retrieve the original content. Start a new session rather than resuming one that holds offloaded results.
+
+**Saved conversation-manager state.**
+
+(( tab "Python" ))
+Setting `context_manager` replaces the conversation manager with a no-op one. A saved session records which class wrote its conversation-manager state, so resuming a session saved under a sliding-window or summarizing manager raises:
+
+```text
+ValueError: Invalid conversation manager state.
+```
+
+Session snapshots always capture that field, so there is no supported way to strip it from a saved session. Let those sessions finish under their current configuration and use a new session ID once you switch.
+(( /tab "Python" ))
+
+(( tab "TypeScript" ))
+Conversation managers hold no state in the session, so switching to `contextManager` does not invalidate a saved session.
+(( /tab "TypeScript" ))
+
+(( tab "Rust" ))
+Conversation managers hold no state in the session, so switching to `context_manager` does not invalidate a saved session.
 (( /tab "Rust" ))
 
 ### Migrating from the experimental module

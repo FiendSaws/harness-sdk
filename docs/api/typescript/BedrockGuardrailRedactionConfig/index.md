@@ -1,4 +1,4 @@
-Defined in: [src/models/bedrock.ts:203](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L203)
+Defined in: [src/models/bedrock.ts:270](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L270)
 
 Redaction configuration for Bedrock guardrails. Controls whether and how blocked content is replaced.
 
@@ -10,7 +10,7 @@ Redaction configuration for Bedrock guardrails. Controls whether and how blocked
 input?: boolean;
 ```
 
-Defined in: [src/models/bedrock.ts:205](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L205)
+Defined in: [src/models/bedrock.ts:272](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L272)
 
 Redact input when blocked.
 
@@ -28,7 +28,7 @@ true
 inputMessage?: string;
 ```
 
-Defined in: [src/models/bedrock.ts:208](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L208)
+Defined in: [src/models/bedrock.ts:275](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L275)
 
 Replacement message for redacted input.
 
@@ -46,7 +46,7 @@ Replacement message for redacted input.
 output?: boolean;
 ```
 
-Defined in: [src/models/bedrock.ts:211](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L211)
+Defined in: [src/models/bedrock.ts:278](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L278)
 
 Redact output when blocked.
 
@@ -64,7 +64,7 @@ false
 outputMessage?: string;
 ```
 
-Defined in: [src/models/bedrock.ts:214](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L214)
+Defined in: [src/models/bedrock.ts:281](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L281)
 
 Replacement message for redacted output.
 

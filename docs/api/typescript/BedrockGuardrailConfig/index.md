@@ -1,4 +1,4 @@
-Defined in: [src/models/bedrock.ts:222](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L222)
+Defined in: [src/models/bedrock.ts:289](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L289)
 
 Configuration for Bedrock guardrails.
 
@@ -14,7 +14,7 @@ Configuration for Bedrock guardrails.
 guardrailIdentifier: string;
 ```
 
-Defined in: [src/models/bedrock.ts:224](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L224)
+Defined in: [src/models/bedrock.ts:291](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L291)
 
 Guardrail identifier
 
@@ -26,7 +26,7 @@ Guardrail identifier
 guardrailVersion: string;
 ```
 
-Defined in: [src/models/bedrock.ts:227](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L227)
+Defined in: [src/models/bedrock.ts:294](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L294)
 
 Guardrail version (e.g., “1”, “DRAFT”)
 
@@ -38,7 +38,7 @@ Guardrail version (e.g., “1”, “DRAFT”)
 trace?: "enabled" | "disabled" | "enabled_full";
 ```
 
-Defined in: [src/models/bedrock.ts:230](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L230)
+Defined in: [src/models/bedrock.ts:297](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L297)
 
 Trace mode for evaluation.
 
@@ -56,7 +56,7 @@ Trace mode for evaluation.
 streamProcessingMode?: "sync" | "async";
 ```
 
-Defined in: [src/models/bedrock.ts:233](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L233)
+Defined in: [src/models/bedrock.ts:300](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L300)
 
 Stream processing mode
 
@@ -68,7 +68,7 @@ Stream processing mode
 redaction?: BedrockGuardrailRedactionConfig;
 ```
 
-Defined in: [src/models/bedrock.ts:236](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L236)
+Defined in: [src/models/bedrock.ts:303](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L303)
 
 Redaction behavior when content is blocked
 
@@ -80,7 +80,7 @@ Redaction behavior when content is blocked
 guardLatestUserMessage?: boolean;
 ```
 
-Defined in: [src/models/bedrock.ts:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L250)
+Defined in: [src/models/bedrock.ts:317](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L317)
 
 Only evaluate the latest user message with guardrails. When true, wraps the latest user message’s text/image content in guardContent blocks. This can improve performance and reduce costs in multi-turn conversations.
 

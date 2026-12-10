@@ -8,7 +8,7 @@ Google Gemini model provider.
 class GeminiModel(Model)
 ```
 
-Defined in: [src/strands/models/gemini.py:87](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L87)
+Defined in: [src/strands/models/gemini.py:100](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L100)
 
 Google Gemini model provider implementation.
 
@@ -20,7 +20,7 @@ Google Gemini model provider implementation.
 class GeminiConfig(BaseModelConfig)
 ```
 
-Defined in: [src/strands/models/gemini.py:93](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L93)
+Defined in: [src/strands/models/gemini.py:106](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L106)
 
 Configuration options for Gemini models.
 
@@ -40,7 +40,7 @@ def __init__(*,
              **model_config: Unpack[GeminiConfig]) -> None
 ```
 
-Defined in: [src/strands/models/gemini.py:118](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L118)
+Defined in: [src/strands/models/gemini.py:131](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L131)
 
 Initialize provider instance.
 
@@ -65,7 +65,7 @@ Initialize provider instance.
 def update_config(**model_config: Unpack[GeminiConfig]) -> None
 ```
 
-Defined in: [src/strands/models/gemini.py:160](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L160)
+Defined in: [src/strands/models/gemini.py:173](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L173)
 
 Update the Gemini model configuration with the provided arguments.
 
@@ -81,7 +81,7 @@ Update the Gemini model configuration with the provided arguments.
 def model_info() -> ModelInfo
 ```
 
-Defined in: [src/strands/models/gemini.py:174](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L174)
+Defined in: [src/strands/models/gemini.py:187](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L187)
 
 Reports server-side summary as off and Gemini-signed reasoning as taken back.
 
@@ -94,7 +94,7 @@ The Gemini API has no server-side summary, including for Claude models served th
 def get_config() -> GeminiConfig
 ```
 
-Defined in: [src/strands/models/gemini.py:186](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L186)
+Defined in: [src/strands/models/gemini.py:199](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L199)
 
 Get the Gemini model configuration.
 
@@ -113,7 +113,7 @@ async def count_tokens(
         system_prompt_content: list[SystemContentBlock] | None = None) -> int
 ```
 
-Defined in: [src/strands/models/gemini.py:648](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L648)
+Defined in: [src/strands/models/gemini.py:674](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L674)
 
 Count tokens using Gemini’s native count\_tokens API.
 
@@ -141,7 +141,7 @@ async def stream(messages: Messages,
                  **kwargs: Any) -> AsyncGenerator[StreamEvent, None]
 ```
 
-Defined in: [src/strands/models/gemini.py:709](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L709)
+Defined in: [src/strands/models/gemini.py:735](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L735)
 
 Stream conversation with the Gemini model.
 
@@ -172,7 +172,7 @@ async def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/gemini.py:826](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L826)
+Defined in: [src/strands/models/gemini.py:847](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/gemini.py#L847)
 
 Get structured output from the model using Gemini’s native structured output.
 

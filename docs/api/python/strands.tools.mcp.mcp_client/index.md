@@ -8,7 +8,7 @@ This module provides the MCPClient class which handles connections to MCP server
 class ToolFilters(TypedDict)
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:157](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L157)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:159](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L159)
 
 Filters for controlling which MCP tools are loaded and available.
 
@@ -23,7 +23,7 @@ Tools are filtered in this order:
 class MCPServerConfig(TypedDict)
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:176](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L176)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:178](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L178)
 
 Schema for a single MCP server entry in a load\_servers config.
 
@@ -39,7 +39,7 @@ Provide either ‘command’ (stdio) or ‘url’ (streamable-http/sse), not bot
 class MCPClient(ToolProvider)
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:257](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L257)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:261](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L261)
 
 Represents a connection to a Model Context Protocol (MCP) server.
 
@@ -58,7 +58,7 @@ def load_servers(cls,
                  prefix_with_server_name: bool = False) -> "list[MCPClient]"
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:270](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L270)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:274](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L274)
 
 Create MCPClient instances from an `mcpServers` JSON config (file path or mapping).
 
@@ -81,6 +81,7 @@ One MCPClient per enabled server, ready to pass to `Agent(tools=...)`.
 -   `FileNotFoundError` - If the config file does not exist.
 -   `json.JSONDecodeError` - If the config file contains invalid JSON.
 -   `ValueError` - If the overall config shape is invalid or a server entry is not a mapping. These are malformed-config errors and always raise, regardless of `continue_on_error`. A failure building an individual server (e.g. a missing env var) also raises unless `continue_on_error` applies to that server, in which case it is skipped.
+-   `Warning` - If a warnings filter turns a warning raised while building a server into an error, regardless of `continue_on_error`.
 
 #### \_\_init\_\_
 
@@ -105,7 +106,7 @@ def __init__(transport_callable: Callable[[], MCPTransport] | None = None,
              auto_reconnect: bool = False) -> None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:345](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L345)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:352](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L352)
 
 Initialize a new MCP Server connection.
 
@@ -131,7 +132,7 @@ Initialize a new MCP Server connection.
 
 **Raises**:
 
--   `ValueError` - If neither or both of `transport_callable` and `url` are provided, if `headers`, `auth`, or `auth_provider` is provided without `url`, if both `auth` and `auth_provider` are provided, if `url` is not an http:// or https:// URL, or if `auth` is missing required keys or a value has the wrong type.
+-   `ValueError` - If neither or both of `transport_callable` and `url` are provided, if `headers`, `auth`, or `auth_provider` is provided without `url`, if both `auth` and `auth_provider` are provided, if `url` is not an http:// or https:// URL, if `auth` is missing required keys or a value has the wrong type, or if `auth` sets an `issuer` that the installed `mcp` cannot enforce.
 
 #### \_\_enter\_\_
 
@@ -139,7 +140,7 @@ Initialize a new MCP Server connection.
 def __enter__() -> "MCPClient"
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:488](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L488)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:496](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L496)
 
 Context manager entry point which initializes the MCP server connection.
 
@@ -153,7 +154,7 @@ def __exit__(exc_type: type[BaseException] | None,
              exc_tb: TracebackType | None) -> None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:496](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L496)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:504](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L504)
 
 Context manager exit point that cleans up resources.
 
@@ -163,7 +164,7 @@ Context manager exit point that cleans up resources.
 def start() -> "MCPClient"
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:505](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L505)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:513](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L513)
 
 Starts the background thread and waits for initialization.
 
@@ -184,7 +185,7 @@ This method starts the background thread that manages the MCP connection and blo
 def client_name() -> str | None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:553](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L553)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:561](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L561)
 
 The `application_name` reported to the server, or `None` when unset (see `__init__`).
 
@@ -197,7 +198,7 @@ Defaults to the config key for `load_servers` clients.
 def continue_on_error() -> bool
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:561](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L561)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:569](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L569)
 
 Whether a connection failure is swallowed instead of raised (see `__init__`).
 
@@ -208,7 +209,7 @@ Whether a connection failure is swallowed instead of raised (see `__init__`).
 def connection_failed() -> bool
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:566](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L566)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:574](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L574)
 
 Whether a `continue_on_error` connection attempt has failed and not yet been reset.
 
@@ -221,7 +222,7 @@ Sticky within a connection lifecycle: stays True until teardown (removing the la
 def on_tools_changed() -> ToolsChanged | None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:576](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L576)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:584](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L584)
 
 The registered tools-changed callback, if any (see `__init__`).
 
@@ -232,7 +233,7 @@ The registered tools-changed callback, if any (see `__init__`).
 def on_tools_changed(callback: ToolsChanged | None) -> None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:581](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L581)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:589](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L589)
 
 Register or remove the tools-changed callback.
 
@@ -244,7 +245,7 @@ On a connection that negotiated MCP 2026-07-28, the `subscriptions/listen` strea
 async def load_tools(**kwargs: Any) -> Sequence[AgentTool]
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:594](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L594)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:602](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L602)
 
 Load and return tools from the MCP server.
 
@@ -264,7 +265,7 @@ List of AgentTool instances from the MCP server. Empty when the connection fails
 def add_consumer(consumer_id: Any, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:672](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L672)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:680](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L680)
 
 Add a consumer to this tool provider.
 
@@ -276,7 +277,7 @@ Synchronous to prevent GC deadlocks when called from Agent finalizers.
 def remove_consumer(consumer_id: Any, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:680](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L680)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:688](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L688)
 
 Remove a consumer from this tool provider.
 
@@ -291,7 +292,7 @@ def stop(exc_type: type[BaseException] | None, exc_val: BaseException | None,
          exc_tb: TracebackType | None) -> None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:707](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L707)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:715](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L715)
 
 Signals the background thread to stop and waits for it to complete, ensuring proper cleanup of all resources.
 
@@ -328,7 +329,7 @@ def list_tools_sync(
 ) -> PaginatedList[MCPAgentTool]
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:808](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L808)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:816](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L816)
 
 Synchronously retrieves the list of available tools from the MCP server.
 
@@ -351,7 +352,7 @@ def list_prompts_sync(
         pagination_token: str | None = None) -> ListPromptsResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:865](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L865)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:873](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L873)
 
 Synchronously retrieves the list of available prompts from the MCP server.
 
@@ -371,7 +372,7 @@ This method calls the asynchronous list\_prompts method on the MCP session and r
 def get_prompt_sync(prompt_id: str, args: dict[str, Any]) -> GetPromptResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:893](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L893)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:901](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L901)
 
 Synchronously retrieves a prompt from the MCP server.
 
@@ -391,7 +392,7 @@ def list_resources_sync(
         pagination_token: str | None = None) -> ListResourcesResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:916](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L916)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:924](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L924)
 
 Synchronously retrieves the list of available resources from the MCP server.
 
@@ -411,7 +412,7 @@ This method calls the asynchronous list\_resources method on the MCP session and
 def read_resource_sync(uri: AnyUrl | str) -> ReadResourceResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:942](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L942)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:950](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L950)
 
 Synchronously reads a resource from the MCP server.
 
@@ -430,7 +431,7 @@ def list_resource_templates_sync(
         pagination_token: str | None = None) -> ListResourceTemplatesResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:966](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L966)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:974](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L974)
 
 Synchronously retrieves the list of available resource templates from the MCP server.
 
@@ -458,7 +459,7 @@ def call_tool_sync(
         cancel_signal: threading.Event | None = None) -> MCPToolResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1103](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1103)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1111](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1111)
 
 Synchronously calls a tool on the MCP server.
 
@@ -496,7 +497,7 @@ async def call_tool_async(
         cancel_signal: threading.Event | None = None) -> MCPToolResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1196](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1196)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1204](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1204)
 
 Asynchronously calls a tool on the MCP server.
 
@@ -532,7 +533,7 @@ def submit_tool_sync(
 ) -> MCPCallToolResult | MCPCreateTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1290](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1290)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1298](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1298)
 
 Submit a tool call once and return its direct result or SEP-2663 task handle.
 
@@ -567,7 +568,7 @@ async def submit_tool_async(
 ) -> MCPCallToolResult | MCPCreateTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1331](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1331)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1339](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1339)
 
 Asynchronously submit a tool call once without polling a returned task.
 
@@ -596,7 +597,7 @@ def get_task_sync(
         read_timeout_seconds: timedelta | None = None) -> MCPGetTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1371](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1371)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1379](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1379)
 
 Synchronously retrieve the current state of a SEP-2663 task.
 
@@ -623,7 +624,7 @@ async def get_task_async(
         read_timeout_seconds: timedelta | None = None) -> MCPGetTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1392](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1392)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1400](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1400)
 
 Asynchronously retrieve the current state of a SEP-2663 task.
 
@@ -651,7 +652,7 @@ def update_task_sync(
         read_timeout_seconds: timedelta | None = None) -> MCPUpdateTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1415](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1415)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1423](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1423)
 
 Synchronously supply responses to a task’s outstanding input requests.
 
@@ -681,7 +682,7 @@ async def update_task_async(
         read_timeout_seconds: timedelta | None = None) -> MCPUpdateTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1447](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1447)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1455](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1455)
 
 Asynchronously supply responses to a task’s outstanding input requests.
 
@@ -710,7 +711,7 @@ def cancel_task_sync(
         read_timeout_seconds: timedelta | None = None) -> MCPCancelTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1479](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1479)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1487](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1487)
 
 Synchronously request cooperative cancellation of a SEP-2663 task.
 
@@ -737,7 +738,7 @@ async def cancel_task_async(
         read_timeout_seconds: timedelta | None = None) -> MCPCancelTaskResult
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1500](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1500)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1508](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1508)
 
 Asynchronously request cooperative cancellation of a SEP-2663 task.
 
@@ -764,7 +765,7 @@ def map_mcp_content_to_tool_result_content(
 ) -> ToolResultContent | None
 ```
 
-Defined in: [src/strands/tools/mcp/mcp\_client.py:1915](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1915)
+Defined in: [src/strands/tools/mcp/mcp\_client.py:1923](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_client.py#L1923)
 
 Maps MCP content types to tool result content types.
 

@@ -17,7 +17,7 @@ Adapter that turns any `Model` into a `DecisionModel`.
 **Example**:
 
 ```python
-decision = LLMDecisionModel(model=BedrockModel())
+decision = LLMDecisionModel(model=BedrockModel(strict_tools=True))
 result = await decision.ask(
     "The fruit is an apple",
     \{
@@ -48,7 +48,7 @@ Create an LLM-backed decision model.
 
 **Arguments**:
 
--   `model` - Underlying vended model. Defaults to a zero-config `BedrockModel`.
+-   `model` - Underlying vended model, forced to return the answers as its only possible response. Defaults to a `BedrockModel` with strict tool use enabled so answers conform to the schema. When passing your own model, enable your provider’s strict mode (e.g. `strict_tools=True` on `BedrockModel`).
 -   `system_prompt` - System prompt used to frame the decision for the model. The SDK appends mandatory output and prompt-injection rules that the prompt cannot override. Defaults to a generic decision framing.
 
 **Raises**:

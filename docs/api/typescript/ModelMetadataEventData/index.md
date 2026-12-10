@@ -1,4 +1,4 @@
-Defined in: [src/models/streaming.ts:231](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L231)
+Defined in: [src/models/streaming.ts:248](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L248)
 
 Data for a metadata event.
 
@@ -10,7 +10,7 @@ Data for a metadata event.
 type: "modelMetadataEvent";
 ```
 
-Defined in: [src/models/streaming.ts:235](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L235)
+Defined in: [src/models/streaming.ts:252](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L252)
 
 Discriminator for metadata events.
 
@@ -22,7 +22,7 @@ Discriminator for metadata events.
 usage?: Usage;
 ```
 
-Defined in: [src/models/streaming.ts:240](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L240)
+Defined in: [src/models/streaming.ts:257](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L257)
 
 Token usage information.
 
@@ -34,7 +34,7 @@ Token usage information.
 metrics?: Metrics;
 ```
 
-Defined in: [src/models/streaming.ts:245](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L245)
+Defined in: [src/models/streaming.ts:262](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L262)
 
 Performance metrics.
 
@@ -46,6 +46,6 @@ Performance metrics.
 trace?: unknown;
 ```
 
-Defined in: [src/models/streaming.ts:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L250)
+Defined in: [src/models/streaming.ts:267](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L267)
 
 Trace information for observability.

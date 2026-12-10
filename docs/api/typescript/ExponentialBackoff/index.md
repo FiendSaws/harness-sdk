@@ -1,4 +1,4 @@
-Defined in: [src/retry/backoff-strategy.ts:132](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L132)
+Defined in: [src/retry/backoff-strategy.ts:177](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L177)
 
 Exponential backoff: delay grows as `baseMs * multiplier^(attempt-1)`, capped at `maxMs`, then jittered.
 
@@ -14,17 +14,21 @@ Exponential backoff: delay grows as `baseMs * multiplier^(attempt-1)`, capped at
 new ExponentialBackoff(opts?): ExponentialBackoff;
 ```
 
-Defined in: [src/retry/backoff-strategy.ts:138](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L138)
+Defined in: [src/retry/backoff-strategy.ts:188](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L188)
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `opts?` | [`ExponentialBackoffOptions`](/docs/api/typescript/ExponentialBackoffOptions/index.md) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `opts?` | [`ExponentialBackoffOptions`](/docs/api/typescript/ExponentialBackoffOptions/index.md) | Delay configuration. |
 
 #### Returns
 
 `ExponentialBackoff`
+
+#### Throws
+
+Error when `jitter` is not a supported mode, `baseMs` or `multiplier` is negative or not finite, or `maxMs` is negative or NaN.
 
 ## Methods
 
@@ -34,7 +38,7 @@ Defined in: [src/retry/backoff-strategy.ts:138](https://github.com/strands-agent
 nextDelay(ctx): number;
 ```
 
-Defined in: [src/retry/backoff-strategy.ts:145](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L145)
+Defined in: [src/retry/backoff-strategy.ts:204](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L204)
 
 Returns the delay in milliseconds before the next attempt.
 

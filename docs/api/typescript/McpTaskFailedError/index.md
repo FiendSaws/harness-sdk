@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:217](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L217)
+Defined in: [src/mcp/client.ts:220](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L220)
 
 Error thrown when a server reports a task as failed.
 
@@ -14,7 +14,7 @@ Error thrown when a server reports a task as failed.
 new McpTaskFailedError(statusMessage?, details?): McpTaskFailedError;
 ```
 
-Defined in: [src/mcp/client.ts:225](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L225)
+Defined in: [src/mcp/client.ts:228](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L228)
 
 #### Parameters
 
@@ -41,7 +41,7 @@ Defined in: [src/mcp/client.ts:225](https://github.com/strands-agents/harness-sd
 readonly statusMessage: string;
 ```
 
-Defined in: [src/mcp/client.ts:219](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L219)
+Defined in: [src/mcp/client.ts:222](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L222)
 
 Optional server-provided context for the failure.
 
@@ -53,7 +53,7 @@ Optional server-provided context for the failure.
 readonly code: number;
 ```
 
-Defined in: [src/mcp/client.ts:221](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L221)
+Defined in: [src/mcp/client.ts:224](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L224)
 
 JSON-RPC error code reported by a failed SEP-2663 task.
 
@@ -65,6 +65,6 @@ JSON-RPC error code reported by a failed SEP-2663 task.
 readonly data: unknown;
 ```
 
-Defined in: [src/mcp/client.ts:223](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L223)
+Defined in: [src/mcp/client.ts:226](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L226)
 
 Sender-defined error details reported by a failed SEP-2663 task.

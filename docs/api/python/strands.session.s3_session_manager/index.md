@@ -3,12 +3,19 @@ S3-based session manager for cloud storage.
 ## S3SessionManager
 
 ```python
+@deprecated(
+    "S3SessionManager is deprecated and will be removed in v2.0.0. "
+    "Use SnapshotSessionManager with an S3Storage backend instead. See the migration guide: "
+    "https://strandsagents.com/docs/user-guide/sdk/agents/migrate-repository-sessions/"
+)
 class S3SessionManager(RepositorySessionManager, SessionRepository)
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:31](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L31)
+Defined in: [src/strands/session/s3\_session\_manager.py:39](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L39)
 
 S3-based session manager for cloud storage.
+
+Deprecated: This class will be removed in v2.0.0. Use :class:`~strands.session.snapshot_session_manager.SnapshotSessionManager` with an `S3Storage` backend instead. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/agents/migrate-repository-sessions/) for migration steps.
 
 Creates the following filesystem structure for the session storage:
 
@@ -37,7 +44,7 @@ def __init__(session_id: str,
              **kwargs: Any)
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:48](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L48)
+Defined in: [src/strands/session/s3\_session\_manager.py:62](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L62)
 
 Initialize S3SessionManager with S3 storage.
 
@@ -58,7 +65,7 @@ Initialize S3SessionManager with S3 storage.
 def create_session(session: Session, **kwargs: Any) -> Session
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:166](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L166)
+Defined in: [src/strands/session/s3\_session\_manager.py:180](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L180)
 
 Create a new session in S3.
 
@@ -68,7 +75,7 @@ Create a new session in S3.
 def read_session(session_id: str, **kwargs: Any) -> Session | None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:183](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L183)
+Defined in: [src/strands/session/s3\_session\_manager.py:197](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L197)
 
 Read session data from S3.
 
@@ -78,7 +85,7 @@ Read session data from S3.
 def delete_session(session_id: str, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:191](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L191)
+Defined in: [src/strands/session/s3\_session\_manager.py:205](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L205)
 
 Delete session and all associated data from S3.
 
@@ -89,7 +96,7 @@ def create_agent(session_id: str, session_agent: SessionAgent,
                  **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:214](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L214)
+Defined in: [src/strands/session/s3\_session\_manager.py:228](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L228)
 
 Create a new agent in S3.
 
@@ -100,7 +107,7 @@ def read_agent(session_id: str, agent_id: str,
                **kwargs: Any) -> SessionAgent | None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:221](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L221)
+Defined in: [src/strands/session/s3\_session\_manager.py:235](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L235)
 
 Read agent data from S3.
 
@@ -111,7 +118,7 @@ def update_agent(session_id: str, session_agent: SessionAgent,
                  **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L229)
+Defined in: [src/strands/session/s3\_session\_manager.py:243](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L243)
 
 Update agent data in S3.
 
@@ -122,7 +129,7 @@ def create_message(session_id: str, agent_id: str,
                    session_message: SessionMessage, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:241](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L241)
+Defined in: [src/strands/session/s3\_session\_manager.py:255](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L255)
 
 Create a new message in S3.
 
@@ -133,7 +140,7 @@ def read_message(session_id: str, agent_id: str, message_id: int,
                  **kwargs: Any) -> SessionMessage | None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:248](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L248)
+Defined in: [src/strands/session/s3\_session\_manager.py:262](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L262)
 
 Read message data from S3.
 
@@ -144,7 +151,7 @@ def update_message(session_id: str, agent_id: str,
                    session_message: SessionMessage, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:256](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L256)
+Defined in: [src/strands/session/s3\_session\_manager.py:270](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L270)
 
 Update message data in S3.
 
@@ -158,7 +165,7 @@ def list_messages(session_id: str,
                   **kwargs: Any) -> list[SessionMessage]
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:268](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L268)
+Defined in: [src/strands/session/s3\_session\_manager.py:282](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L282)
 
 List messages for an agent with pagination from S3.
 
@@ -185,7 +192,7 @@ def create_multi_agent(session_id: str, multi_agent: "MultiAgentBase",
                        **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:359](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L359)
+Defined in: [src/strands/session/s3\_session\_manager.py:373](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L373)
 
 Create a new multiagent state in S3.
 
@@ -196,7 +203,7 @@ def read_multi_agent(session_id: str, multi_agent_id: str,
                      **kwargs: Any) -> dict[str, Any] | None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:366](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L366)
+Defined in: [src/strands/session/s3\_session\_manager.py:380](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L380)
 
 Read multi-agent state from S3.
 
@@ -207,6 +214,6 @@ def update_multi_agent(session_id: str, multi_agent: "MultiAgentBase",
                        **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/s3\_session\_manager.py:371](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L371)
+Defined in: [src/strands/session/s3\_session\_manager.py:385](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/s3_session_manager.py#L385)
 
 Update multi-agent state in S3.

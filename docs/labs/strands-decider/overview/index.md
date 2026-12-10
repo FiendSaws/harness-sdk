@@ -1,4 +1,4 @@
-![Strands Decider](https://raw.githubusercontent.com/strands-labs/strands-decider/3890a80ce2bb631f7ac0f7be75409f1029aeacc1/docs/assets/strands-decider-logo.png)
+![Strands Decider](https://raw.githubusercontent.com/strands-labs/strands-decider/29e2fc3a576b1857b71127ec99c4acf48a6929f4/docs/assets/strands-decider-logo.png)
 
 Strands Decider is a System One model built by the Strands Agents team at AWS. It’s a small, fast decision model you can drop into your agentic applications today.
 

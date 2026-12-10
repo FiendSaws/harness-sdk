@@ -1,4 +1,4 @@
-Defined in: [src/context-manager/context-manager.ts:86](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L86)
+Defined in: [src/context-manager/context-manager.ts:88](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L88)
 
 Manages context reduction for an agent’s conversation.
 
@@ -18,7 +18,7 @@ Configured through the Agent’s `contextManager` parameter — pass a preset st
 new ContextManager(config?): ContextManager;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:101](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L101)
+Defined in: [src/context-manager/context-manager.ts:103](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L103)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Error when the strategies hold more than one `Offload.defer` strategy, the `defe
 readonly name: "strands:context-manager" = 'strands:context-manager';
 ```
 
-Defined in: [src/context-manager/context-manager.ts:87](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L87)
+Defined in: [src/context-manager/context-manager.ts:89](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L89)
 
 A stable string identifier for the plugin. Used for logging, duplicate detection, and plugin management.
 
@@ -62,7 +62,7 @@ For strands-vended plugins, names should be prefixed with `strands:`.
 get archive(): Archive;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:224](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L224)
+Defined in: [src/context-manager/context-manager.ts:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L229)
 
 The L1 archive instance, if archive is enabled and the agent has been initialized.
 
@@ -82,7 +82,7 @@ The archive, or undefined if archive is disabled or initAgent has not run
 get archiveIsDurable(): boolean;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:234](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L234)
+Defined in: [src/context-manager/context-manager.ts:239](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L239)
 
 Whether the archive is backed by durable storage that survives process restarts. When true, archive data does not need to be embedded in session snapshots.
 
@@ -102,7 +102,7 @@ true if the archive storage is not ephemeral
 get stash(): Archive;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:242](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L242)
+Defined in: [src/context-manager/context-manager.ts:247](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L247)
 
 ##### Deprecated
 
@@ -124,7 +124,7 @@ The archive, or undefined if archive is disabled or initAgent has not run
 get stashIsDurable(): boolean;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L250)
+Defined in: [src/context-manager/context-manager.ts:255](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L255)
 
 ##### Deprecated
 
@@ -144,7 +144,7 @@ true if the archive storage is not ephemeral
 static from(strategy): ContextManager;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:120](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L120)
+Defined in: [src/context-manager/context-manager.ts:122](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L122)
 
 Resolves a `ContextManagerStrategy` value into a `ContextManager` instance.
 
@@ -168,7 +168,7 @@ The instance as-is; a new ContextManager for preset strings and configs; undefin
 getTools(): Tool[];
 ```
 
-Defined in: [src/context-manager/context-manager.ts:134](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L134)
+Defined in: [src/context-manager/context-manager.ts:136](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L136)
 
 Returns tools provided by this plugin for auto-registration. Called after [initAgent](/docs/api/typescript/Plugin/index.md#initagent) resolves; may depend on state set there.
 
@@ -190,7 +190,7 @@ Array of tools to register with the agent
 initAgent(agent): Promise<void>;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:156](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L156)
+Defined in: [src/context-manager/context-manager.ts:158](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L158)
 
 Initialize the plugin with the agent instance.
 

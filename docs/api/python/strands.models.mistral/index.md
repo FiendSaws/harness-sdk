@@ -165,7 +165,7 @@ async def stream(messages: Messages,
                  **kwargs: Any) -> AsyncGenerator[StreamEvent, None]
 ```
 
-Defined in: [src/strands/models/mistral.py:531](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/mistral.py#L531)
+Defined in: [src/strands/models/mistral.py:533](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/mistral.py#L533)
 
 Stream conversation with the Mistral model.
 
@@ -198,7 +198,7 @@ async def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/mistral.py:639](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/mistral.py#L639)
+Defined in: [src/strands/models/mistral.py:641](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/mistral.py#L641)
 
 Get structured output from the model.
 

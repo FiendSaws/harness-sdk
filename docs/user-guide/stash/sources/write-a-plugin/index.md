@@ -143,7 +143,7 @@ See the [plugin protocol](/docs/user-guide/stash/reference/plugin-protocol/index
 
 After `initialize`, the functions run at the same time, on up to 8 threads. Keep the state safe for more than one thread.
 
-[`examples/notes.py`](https://github.com/strands-agents/stash/blob/d2de98fba4345284281092560f797ddce5f58e86/integrations/plugin-sdk/python/examples/notes.py) serves a folder of Markdown files with `list`, `get`, `search`, and `ingest`.
+[`examples/notes.py`](https://github.com/strands-agents/stash/blob/4605dd9e2a94579f1f2a9de9be42dda605176921/integrations/plugin-sdk/python/examples/notes.py) serves a folder of Markdown files with `list`, `get`, `search`, and `ingest`.
 
 ## Publish the plugin
 

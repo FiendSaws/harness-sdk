@@ -1,4 +1,4 @@
-Defined in: [src/retry/backoff-strategy.ts:68](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L68)
+Defined in: [src/retry/backoff-strategy.ts:89](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L89)
 
 Constant backoff: returns the same delay for every retry.
 
@@ -14,17 +14,21 @@ Constant backoff: returns the same delay for every retry.
 new ConstantBackoff(opts?): ConstantBackoff;
 ```
 
-Defined in: [src/retry/backoff-strategy.ts:71](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L71)
+Defined in: [src/retry/backoff-strategy.ts:96](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L96)
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `opts?` | [`ConstantBackoffOptions`](/docs/api/typescript/ConstantBackoffOptions/index.md) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `opts?` | [`ConstantBackoffOptions`](/docs/api/typescript/ConstantBackoffOptions/index.md) | Delay configuration. |
 
 #### Returns
 
 `ConstantBackoff`
+
+#### Throws
+
+Error when `delayMs` is negative or not finite.
 
 ## Methods
 
@@ -34,7 +38,7 @@ Defined in: [src/retry/backoff-strategy.ts:71](https://github.com/strands-agents
 nextDelay(ctx): number;
 ```
 
-Defined in: [src/retry/backoff-strategy.ts:75](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L75)
+Defined in: [src/retry/backoff-strategy.ts:102](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L102)
 
 Returns the delay in milliseconds before the next attempt.
 

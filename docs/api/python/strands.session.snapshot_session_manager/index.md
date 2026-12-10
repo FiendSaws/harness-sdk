@@ -17,7 +17,7 @@ Controls how often an Agent’s `snapshot_latest` is saved automatically.
 -   `"message"`: after every message added, plus the invocation save above (most durable, highest I/O).
 -   `"trigger"`: only when `snapshot_trigger` fires (or manually via `save_snapshot`).
 
-Guardrail redactions are flushed immediately under every strategy, including `"trigger"`, so pre-redaction content never sits at rest. This diverges from the TypeScript SDK, which does not flush redactions under `"trigger"`; see :meth:`SnapshotSessionManager.redact_latest_message`.
+Guardrail redactions are flushed to `snapshot_latest` immediately under every strategy, including `"trigger"`. Immutable snapshots are not rewritten. This diverges from the TypeScript SDK, which does not flush redactions under `"trigger"`; see :meth:`SnapshotSessionManager.redact_latest_message`.
 
 #### BidiAgentSaveLatestStrategy
 
@@ -180,7 +180,9 @@ Defined in: [src/strands/session/snapshot\_session\_manager.py:443](https://gith
 
 Persist immediately after a guardrail redaction, under every strategy.
 
-The Agent has already applied the redaction to the last user message before calling this, so re-capturing the agent flushes pre-redaction content out of the persisted latest snapshot. This flush happens regardless of `save_latest_on` (including `"trigger"`) because the Agent invokes this method directly, not through a hook the manager could decline to register — so pre-redaction content never sits at rest. This diverges from the TypeScript SDK, which gates redaction persistence behind an `AfterModelCall` hook it skips under `"trigger"` and therefore does not flush there.
+The Agent has already applied the redaction to the last user message before calling this, so re-capturing the agent replaces the original message in `snapshot_latest`. Only `snapshot_latest` is rewritten: an immutable snapshot keeps what it held when it was written. A checkpoint taken before a model call saw the message holds the original. That happens when a hook calls `save_snapshot` on `BeforeModelCallEvent`, or when `snapshot_trigger` checkpoints an invocation that stopped early (model error, turn limit after a tool result) and `agent()` then continues from it. Other copies of the message, such as context-manager archive entries, are not rewritten.
+
+This flush happens regardless of `save_latest_on` (including `"trigger"`) because the Agent invokes this method directly, not through a hook the manager could decline to register. This diverges from the TypeScript SDK, which gates redaction persistence behind an `AfterModelCall` hook it skips under `"trigger"` and therefore does not flush there.
 
 **Arguments**:
 
@@ -194,7 +196,7 @@ The Agent has already applied the redaction to the last user message before call
 def append_message(message: Message, agent: LocalAgent, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/snapshot\_session\_manager.py:461](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L461)
+Defined in: [src/strands/session/snapshot\_session\_manager.py:467](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L467)
 
 No-op — snapshots capture the whole agent.
 
@@ -215,7 +217,7 @@ async def list_snapshot_ids(agent: LocalAgent,
                             start_after: str | None = None) -> list[str]
 ```
 
-Defined in: [src/strands/session/snapshot\_session\_manager.py:475](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L475)
+Defined in: [src/strands/session/snapshot\_session\_manager.py:481](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L481)
 
 List immutable snapshot ids for an agent, oldest first.
 
@@ -241,7 +243,7 @@ async def restore_snapshot(agent: LocalAgent,
                            snapshot_id: str | None = None) -> bool
 ```
 
-Defined in: [src/strands/session/snapshot\_session\_manager.py:509](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L509)
+Defined in: [src/strands/session/snapshot\_session\_manager.py:515](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L515)
 
 Restore an agent from a stored snapshot.
 
@@ -265,7 +267,7 @@ True if the snapshot existed and was restored, False otherwise.
 async def save_snapshot(agent: LocalAgent, *, is_latest: bool) -> str | None
 ```
 
-Defined in: [src/strands/session/snapshot\_session\_manager.py:526](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L526)
+Defined in: [src/strands/session/snapshot\_session\_manager.py:532](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L532)
 
 Save a snapshot of the agent’s current state on demand.
 
@@ -286,6 +288,6 @@ The new immutable snapshot id, ready to pass to :meth:`restore_snapshot`, or `No
 async def delete_session() -> None
 ```
 
-Defined in: [src/strands/session/snapshot\_session\_manager.py:550](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L550)
+Defined in: [src/strands/session/snapshot\_session\_manager.py:556](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/snapshot_session_manager.py#L556)
 
 Delete all snapshots and archive data for this session.

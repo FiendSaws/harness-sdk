@@ -1,4 +1,4 @@
-Defined in: [src/errors.ts:123](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L123)
+Defined in: [src/errors.ts:125](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L125)
 
 Error thrown when a model provider returns a throttling or rate limit error.
 
@@ -16,7 +16,7 @@ This error indicates that the model API has rate limited the request. Users can 
 new ModelThrottledError(message, options?): ModelThrottledError;
 ```
 
-Defined in: [src/errors.ts:130](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L130)
+Defined in: [src/errors.ts:132](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L132)
 
 Creates a new ModelThrottledError.
 

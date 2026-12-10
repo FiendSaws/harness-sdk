@@ -1,6 +1,4 @@
-Output event types for bidirectional streaming.
-
-Defines the provider-agnostic events produced by bidirectional models and `BidiAgent`: connection lifecycle (start, restart, warning, stop), response start and stop, audio, text, reasoning, and transcript streams (start, delta, stop, and the completed block), barge-in, token usage, and tool-use groups. Also defines the `AudioChannel`, `AudioFormat`, and `Role` literals and the `BidiOutputEvent` union.
+Type definitions for bidirectional streaming.
 
 #### AudioChannel
 
@@ -1107,10 +1105,6 @@ Why the connection was closed.
 
 Union of different bidi output event types.
 
-Agent-related type definitions for bidirectional streaming.
-
-This module defines the types used for BidiAgent.
-
 #### BidiAgentInput
 
 User input accepted by `BidiAgent.send()` and returned by input streams.
@@ -1123,8 +1117,6 @@ Supported forms:
 -   Grouped content: a nonempty list of strings, text/image blocks, or their dictionary forms.
 
 A list forms one user message and preserves block order. Send audio deltas individually, outside these lists.
-
-Media input types for bidirectional streaming.
 
 ## AudioDelta
 
@@ -1153,10 +1145,6 @@ def to_dict() -> _AudioDeltaData
 Defined in: [src/strands/bidi/types/media.py:28](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/types/media.py#L28)
 
 Return the dictionary form of this delta.
-
-Protocols for bidirectional input and output streams.
-
-The protocols separate input and output concerns into independent callables with lifecycle methods managed by `BidiAgent.run()`.
 
 ## InputStream
 
@@ -1251,8 +1239,6 @@ Process output events from the agent.
 **Arguments**:
 
 -   `event` - Output event from the agent (audio, text, tool calls, etc.)
-
-Content-related type definitions for bidirectional streaming.
 
 #### BidiUserContentBlock
 

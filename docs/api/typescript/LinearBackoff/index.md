@@ -1,4 +1,4 @@
-Defined in: [src/retry/backoff-strategy.ts:96](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L96)
+Defined in: [src/retry/backoff-strategy.ts:126](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L126)
 
 Linear backoff: delay grows as `baseMs * attempt`, capped at `maxMs`, then jittered.
 
@@ -14,17 +14,21 @@ Linear backoff: delay grows as `baseMs * attempt`, capped at `maxMs`, then jitte
 new LinearBackoff(opts?): LinearBackoff;
 ```
 
-Defined in: [src/retry/backoff-strategy.ts:101](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L101)
+Defined in: [src/retry/backoff-strategy.ts:136](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L136)
 
 #### Parameters
 
-| Parameter | Type |
-| --- | --- |
-| `opts?` | [`LinearBackoffOptions`](/docs/api/typescript/LinearBackoffOptions/index.md) |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `opts?` | [`LinearBackoffOptions`](/docs/api/typescript/LinearBackoffOptions/index.md) | Delay configuration. |
 
 #### Returns
 
 `LinearBackoff`
+
+#### Throws
+
+Error when `jitter` is not a supported mode, `baseMs` is negative or not finite, or `maxMs` is negative or NaN.
 
 ## Methods
 
@@ -34,7 +38,7 @@ Defined in: [src/retry/backoff-strategy.ts:101](https://github.com/strands-agent
 nextDelay(ctx): number;
 ```
 
-Defined in: [src/retry/backoff-strategy.ts:107](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L107)
+Defined in: [src/retry/backoff-strategy.ts:149](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts#L149)
 
 Returns the delay in milliseconds before the next attempt.
 

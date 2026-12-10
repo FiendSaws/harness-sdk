@@ -176,9 +176,7 @@ from strands.models import BedrockModel
 
 bedrock_model = BedrockModel(
     model_id="global.anthropic.claude-sonnet-5",
-    additional_request_fields={
-        "thinking": {"type": "enabled", "budget_tokens": 4096}
-    },
+    additional_request_fields={"output_config": {"effort": "high"}},
 )
 agent = Agent(model=bedrock_model)
 ```
@@ -190,16 +188,26 @@ import { Agent, BedrockModel } from '@strands-agents/sdk'
 
 const bedrockModel = new BedrockModel({
   modelId: 'global.anthropic.claude-sonnet-5',
-  additionalRequestFields: {
-    thinking: { type: 'enabled', budget_tokens: 4096 },
-  },
+  additionalRequestFields: { output_config: { effort: 'high' } },
 })
 const agent = new Agent({ model: bedrockModel })
 ```
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
-Configure reasoning on the provider model before passing it to the agent. The harness-level `Effort` mapping applies only to model strings.
+```rust
+use serde_json::json;
+use strands::{Agent, models::bedrock::BedrockModel};
+
+let _agent = Agent::builder()
+    .model(
+        BedrockModel::builder()
+            .model_id("global.anthropic.claude-sonnet-5")
+            .additional_request_fields(json!({ "output_config": { "effort": "high" } }))
+            .build(),
+    )
+    .build()?;
+```
 (( /tab "Rust" ))
 (( /tab "SDK" ))
 

@@ -7,7 +7,7 @@ type ConversationManagerReduceOptions = {
 };
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:28](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L28)
+Defined in: [src/conversation-manager/conversation-manager.ts:36](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L36)
 
 Options passed to [ConversationManager.reduce](/docs/api/typescript/ConversationManager/index.md#reduce).
 
@@ -23,7 +23,7 @@ When `error` is undefined, this is a proactive compression call — best-effort 
 agent: LocalAgent;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:32](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L32)
+Defined in: [src/conversation-manager/conversation-manager.ts:40](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L40)
 
 The agent instance. Mutate `agent.messages` in place to reduce history.
 
@@ -35,7 +35,7 @@ The agent instance. Mutate `agent.messages` in place to reduce history.
 model: Model;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:39](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L39)
+Defined in: [src/conversation-manager/conversation-manager.ts:47](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L47)
 
 The model of the call that triggered the reduction (the routed model under a `ModelRouter`). Use it to size the reduction (`countTokens`, `estimateUtilization`); managers that reduce via a model call should resolve their own, typically `agent.auxModel`.
 
@@ -47,7 +47,7 @@ The model of the call that triggered the reduction (the routed model under a `Mo
 error?: ContextWindowOverflowError;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:51](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L51)
+Defined in: [src/conversation-manager/conversation-manager.ts:59](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L59)
 
 The [ContextWindowOverflowError](/docs/api/typescript/ContextWindowOverflowError/index.md) that triggered this call, or `undefined` for proactive compression calls.
 
@@ -63,6 +63,6 @@ When undefined, `reduce` is best-effort — errors are swallowed and the model c
 readonly invocationContext?: InvocationContext;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:54](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L54)
+Defined in: [src/conversation-manager/conversation-manager.ts:62](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L62)
 
 The request this reduction runs for, if any; a nested call that joins it adds to the request’s usage, but the request’s limits don’t apply.

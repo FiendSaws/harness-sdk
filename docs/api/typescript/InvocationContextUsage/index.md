@@ -26,7 +26,7 @@ Turns taken in this context, including its nested calls.
 inputTokens: number;
 ```
 
-Defined in: [src/models/streaming.ts:512](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L512)
+Defined in: [src/models/streaming.ts:529](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L529)
 
 Number of input tokens, as the model provider counts them (may or may not include cached tokens).
 
@@ -42,7 +42,7 @@ Number of input tokens, as the model provider counts them (may or may not includ
 outputTokens: number;
 ```
 
-Defined in: [src/models/streaming.ts:517](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L517)
+Defined in: [src/models/streaming.ts:534](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L534)
 
 Number of tokens in the output (completion).
 
@@ -58,7 +58,7 @@ Number of tokens in the output (completion).
 totalTokens: number;
 ```
 
-Defined in: [src/models/streaming.ts:522](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L522)
+Defined in: [src/models/streaming.ts:539](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L539)
 
 Total number of tokens processed, including any cached input tokens.
 
@@ -74,7 +74,7 @@ Total number of tokens processed, including any cached input tokens.
 cacheReadInputTokens?: number;
 ```
 
-Defined in: [src/models/streaming.ts:528](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L528)
+Defined in: [src/models/streaming.ts:545](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L545)
 
 Number of input tokens read from cache. This can reduce latency and cost.
 
@@ -90,7 +90,7 @@ Number of input tokens read from cache. This can reduce latency and cost.
 cacheWriteInputTokens?: number;
 ```
 
-Defined in: [src/models/streaming.ts:534](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L534)
+Defined in: [src/models/streaming.ts:551](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L551)
 
 Number of input tokens written to cache. These tokens can be reused in future requests.
 

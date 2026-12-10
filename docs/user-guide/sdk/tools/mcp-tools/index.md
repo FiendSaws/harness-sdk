@@ -24,6 +24,9 @@ agent("What is AWS Lambda?")
 
 (( tab "TypeScript" ))
 ```typescript
+import { Agent, McpClient } from '@strands-agents/sdk'
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
+
 // Create MCP client with stdio transport
 const mcpClient = new McpClient({
   transport: new StdioClientTransport({
@@ -208,6 +211,7 @@ clients = MCPClient.load_servers(
                 "auth": {
                     "client_id": "${OAUTH_CLIENT_ID}",
                     "client_secret": "${OAUTH_CLIENT_SECRET}",
+                    "issuer": "https://auth.example.com",
                     "scopes": ["mcp:tools"],
                 },
             },
@@ -259,6 +263,7 @@ const clients = await McpClient.loadServers(
       auth: {
         clientId: '${OAUTH_CLIENT_ID}',
         clientSecret: '${OAUTH_CLIENT_SECRET}',
+        issuer: 'https://auth.example.com',
         scopes: ['mcp:tools'],
       },
     },

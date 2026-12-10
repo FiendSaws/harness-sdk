@@ -6,7 +6,7 @@ Amazon S3 storage implementation.
 class S3Storage()
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:20](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L20)
+Defined in: [src/strands/storage/s3\_storage.py:23](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L23)
 
 Persists bytes as objects in an Amazon S3 bucket.
 
@@ -30,10 +30,11 @@ def __init__(bucket: str,
              region_name: str | None = None,
              boto_session: Any = None,
              boto_client_config: Any = None,
-             search_strategy: SearchStrategy[S3Storage] | None = None) -> None
+             search_strategy: SearchStrategy[S3Storage] | None = None,
+             put_object_kwargs: dict[str, Any] | None = None) -> None
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:35](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L35)
+Defined in: [src/strands/storage/s3\_storage.py:38](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L38)
 
 Initialize S3 storage.
 
@@ -45,10 +46,11 @@ Initialize S3 storage.
 -   `boto_session` - Pre-configured boto3 session. Cannot combine with region\_name.
 -   `boto_client_config` - Botocore Config object for the S3 client.
 -   `search_strategy` - Optional search strategy. When set, `write()` automatically indexes entries and `search()` delegates to the strategy instead of the default keyword scan. Use `S3VectorSearchStrategy` for natural-language search via S3 Vectors; `delete()` then removes the matching vector.
+-   `put_object_kwargs` - Extra parameters passed to every S3 `put_object` call, using boto3’s names (e.g. `\{"ServerSideEncryption": "aws:kms", "SSEKMSKeyId": "..."}`). Applies to writes only; read, list and delete requests are unchanged.
 
 **Raises**:
 
--   `StorageError` - If both region\_name and boto\_session are provided.
+-   `StorageError` - If both region\_name and boto\_session are provided, or put\_object\_kwargs sets Bucket, Key, Body, ContentType, or an SSE-C parameter.
 
 #### region\_name
 
@@ -57,7 +59,7 @@ Initialize S3 storage.
 def region_name() -> str | None
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:77](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L77)
+Defined in: [src/strands/storage/s3\_storage.py:94](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L94)
 
 The configured region: `region_name`, else the `boto_session`’s region.
 
@@ -70,7 +72,7 @@ The configured region: `region_name`, else the `boto_session`’s region.
 def boto_session() -> Any
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:90](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L90)
+Defined in: [src/strands/storage/s3\_storage.py:107](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L107)
 
 The configured `boto_session`, or `None` when none was given.
 
@@ -81,7 +83,7 @@ The configured `boto_session`, or `None` when none was given.
 def prefix() -> str
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:95](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L95)
+Defined in: [src/strands/storage/s3\_storage.py:112](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L112)
 
 The normalized key prefix (ending in `/`), or `""` when none was configured.
 
@@ -91,7 +93,7 @@ The normalized key prefix (ending in `/`), or `""` when none was configured.
 async def write(key: str, data: bytes) -> None
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:99](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L99)
+Defined in: [src/strands/storage/s3\_storage.py:116](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L116)
 
 Store data as an S3 object.
 
@@ -110,7 +112,7 @@ Store data as an S3 object.
 async def read(key: str) -> bytes | None
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:125](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L125)
+Defined in: [src/strands/storage/s3\_storage.py:144](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L144)
 
 Read an S3 object.
 
@@ -132,7 +134,7 @@ The object contents as bytes, or None if the key does not exist.
 async def delete(key: str) -> None
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:152](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L152)
+Defined in: [src/strands/storage/s3\_storage.py:171](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L171)
 
 Delete an S3 object. No-op if the key does not exist.
 
@@ -150,7 +152,7 @@ Delete an S3 object. No-op if the key does not exist.
 async def list(query: str = "") -> builtins.list[str]
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:180](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L180)
+Defined in: [src/strands/storage/s3\_storage.py:199](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L199)
 
 List S3 objects matching the given prefix.
 
@@ -174,7 +176,7 @@ Matching keys sorted ascending, with the storage-level prefix stripped.
 async def search(query: str) -> builtins.list[StorageSearchResult]
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:231](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L231)
+Defined in: [src/strands/storage/s3\_storage.py:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L250)
 
 Search stored content using the configured strategy.
 
@@ -198,11 +200,11 @@ All matches with relevance scores, ranked best-first.
 def namespace(prefix: str) -> S3Storage
 ```
 
-Defined in: [src/strands/storage/s3\_storage.py:256](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L256)
+Defined in: [src/strands/storage/s3\_storage.py:275](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/s3_storage.py#L275)
 
 Return an `S3Storage` scoped to `prefix` within this storage’s bucket and prefix.
 
-The scoped instance shares this instance’s S3 client and search strategy. Unlike a generic `_NamespacedStorage` wrapper, its `search()` only lists and reads objects under the prefix and scores keys without it, rather than scanning the whole bucket.
+The scoped instance shares this instance’s S3 client, search strategy and put\_object\_kwargs. Unlike a generic `_NamespacedStorage` wrapper, its `search()` only lists and reads objects under the prefix and scores keys without it, rather than scanning the whole bucket.
 
 The shared search strategy receives the scoped instance and keys relative to the prefix. A strategy that keeps its own index must not key it by those relative keys alone; see `SearchStrategy.index`.
 

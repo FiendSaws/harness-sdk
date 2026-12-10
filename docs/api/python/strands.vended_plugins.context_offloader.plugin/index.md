@@ -1,5 +1,7 @@
 ContextOffloader plugin for managing large tool outputs.
 
+.. deprecated:: `ContextOffloader` will be removed in v2.0.0. Use the Agent’s `context_manager` parameter with `Offload.truncate` strategies instead. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/%60migrating%60-to-the-strategy-api).
+
 This module provides the ContextOffloader plugin that intercepts oversized tool results, persists each content block to a storage backend, and replaces the in-context result with a truncated preview and per-block references.
 
 **Example**:
@@ -44,7 +46,7 @@ agent = Agent(plugins=[
 class LineRange(TypedDict)
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:137](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L137)
+Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:142](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L142)
 
 A span of lines to retrieve (1-indexed, inclusive).
 
@@ -54,7 +56,7 @@ A span of lines to retrieve (1-indexed, inclusive).
 class ShouldOffload(Protocol)
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:157](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L157)
+Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:162](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L162)
 
 Callback protocol for deciding whether a tool result should be offloaded.
 
@@ -65,7 +67,7 @@ def __call__(tool_name: str, token_count: int,
              **kwargs: Any) -> bool | Awaitable[bool]
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:160](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L160)
+Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:165](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L165)
 
 Return True to offload, False to keep the result in context. May be sync or async.
 
@@ -78,12 +80,20 @@ Return True to offload, False to keep the result in context. May be sync or asyn
 ## ContextOffloader
 
 ```python
+@deprecated(
+    "ContextOffloader is deprecated and will be removed in v2.0.0. Pass "
+    'context_manager=\{"strategies": ["large_tool_offloading"]} to the Agent, or a ContextManager '
+    "built from Offload.truncate strategies. See the migration guide: "
+    "https://strandsagents.com/docs/user-guide/sdk/context-management/#migrating-to-the-strategy-api"
+)
 class ContextOffloader(Plugin)
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:172](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L172)
+Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:183](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L183)
 
 Plugin that offloads oversized tool results to reduce context consumption.
+
+Deprecated: This plugin will be removed in v2.0.0. Pass `context_manager=\{"strategies": ["large_tool_offloading"]}` to the Agent, or build a `ContextManager` from `Offload.truncate` strategies. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/%60migrating%60-to-the-strategy-api) for migration steps.
 
 When a tool result exceeds the configured token threshold, this plugin stores each content block individually to a storage backend and replaces the in-context result with a truncated text preview plus per-block references.
 
@@ -141,7 +151,7 @@ def __init__(storage: Storage | _LegacyStorage | None = None,
              evict_after_cycles: int | None = 20) -> None
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L229)
+Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:246](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L246)
 
 Initialize the ContextOffloader plugin.
 
@@ -164,7 +174,7 @@ Initialize the ContextOffloader plugin.
 def init_agent(agent: Agent) -> None
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:320](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L320)
+Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:337](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L337)
 
 Conditionally register the retrieval tool and bind storage.
 
@@ -182,7 +192,7 @@ async def retrieve_offloaded_content(
         context_lines: int | None = None) -> dict | str
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:375](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L375)
+Defined in: [src/strands/vended\_plugins/context\_offloader/plugin.py:392](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/plugin.py#L392)
 
 Retrieve offloaded content by reference.
 

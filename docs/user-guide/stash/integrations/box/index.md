@@ -1,6 +1,6 @@
 [Strands Box](https://strandsagents.com/box/) lets you run an agent in a contained sandbox, where you control which files, network hosts, and commands it can reach. This page tells how to give an agent running in a box access to a Stash mount.
 
-![Stash with Strands Box. The agent and its hooks run in the box sandbox. They reach Stash only by running the stash command, and the Box policy checks each command. Other commands stop there. The Stash daemon runs outside the box, holds the credentials, and calls the sources. The daemon writes the mount point, and the box grants the agent read access to it.](https://raw.githubusercontent.com/strands-agents/stash/d2de98fba4345284281092560f797ddce5f58e86/docs/user/images/stash-in-a-box.svg)
+![Stash with Strands Box. The agent and its hooks run in the box sandbox. They reach Stash only by running the stash command, and the Box policy checks each command. Other commands stop there. The Stash daemon runs outside the box, holds the credentials, and calls the sources. The daemon writes the mount point, and the box grants the agent read access to it.](https://raw.githubusercontent.com/strands-agents/stash/4605dd9e2a94579f1f2a9de9be42dda605176921/docs/user/images/stash-in-a-box.svg)
 
 ## Before you start
 
@@ -34,12 +34,12 @@ This guide uses `--no-mcp`, which attaches in [CLI mode](/docs/user-guide/stash/
 
 A Box profile sets which agent runs in a box, its model provider, and the tools it can use. See the [Box quickstart](https://strandsagents.com/docs/user-guide/box/quickstart/) to learn more. The profile needs a tool pack that lets the agent and its hooks run the `stash` CLI in the box. The Stash daemon stays on your machine, outside the box, and the tool connects to it.
 
-The [example `stash` pack](https://github.com/strands-agents/stash/blob/d2de98fba4345284281092560f797ddce5f58e86/examples/agentcore-runtime/strands-sdk-box/box/packs/stash/pack.toml) does this. To install it as one of your own packs, download it into your Box packs folder:
+The [example `stash` pack](https://github.com/strands-agents/stash/blob/4605dd9e2a94579f1f2a9de9be42dda605176921/examples/agentcore-runtime/strands-sdk-box/box/packs/stash/pack.toml) does this. To install it as one of your own packs, download it into your Box packs folder:
 
 ```bash
 mkdir -p ~/.strands/box/packs/stash
 curl -fsSL -o ~/.strands/box/packs/stash/pack.toml \
-  https://raw.githubusercontent.com/strands-agents/stash/d2de98fba4345284281092560f797ddce5f58e86/examples/agentcore-runtime/strands-sdk-box/box/packs/stash/pack.toml
+  https://raw.githubusercontent.com/strands-agents/stash/4605dd9e2a94579f1f2a9de9be42dda605176921/examples/agentcore-runtime/strands-sdk-box/box/packs/stash/pack.toml
 ```
 
 Then make a profile with the pack. This example uses Amazon Bedrock as the model provider:
@@ -102,7 +102,7 @@ The policy permits `stash search`, `status`, `tool list`, `tool call`, `note sav
 
 ## Run in AgentCore Runtime
 
-The [Strands SDK in a Box sample](https://github.com/strands-agents/stash/blob/d2de98fba4345284281092560f797ddce5f58e86/examples/agentcore-runtime/strands-sdk-box/README.md) runs a Python Strands agent in a box on AgentCore Runtime. A trusted handler serves the mount outside the box. The box policy limits the agent to `stash search` and the hooks on one mount.
+The [Strands SDK in a Box sample](https://github.com/strands-agents/stash/blob/4605dd9e2a94579f1f2a9de9be42dda605176921/examples/agentcore-runtime/strands-sdk-box/README.md) runs a Python Strands agent in a box on AgentCore Runtime. A trusted handler serves the mount outside the box. The box policy limits the agent to `stash search` and the hooks on one mount.
 
 ## Troubleshoot
 

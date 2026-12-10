@@ -222,7 +222,8 @@ The Strands version keeps `run_case(case_id, prompt)``runCase(caseId, prompt)` i
 ```python
 from strands import Agent, tool
 from strands.multiagent import GraphBuilder
-from strands.session import FileSessionManager
+from strands.session import SnapshotSessionManager
+from strands.storage import LocalFileStorage
 
 @tool
 def fetch_case_record(case_id: str) -> str:
@@ -269,7 +270,7 @@ def run_case(case_id: str, prompt: str):
 
     # case_id is the session id: an interrupted graph resumes from it on the next call
     builder.set_session_manager(
-        FileSessionManager(session_id=case_id, storage_dir="./cases/")
+        SnapshotSessionManager(session_id=case_id, storage=LocalFileStorage("./cases/"))
     )
     # The task text is what the model sees, so the case id is prefixed onto it.
     return builder.build()(f"Case {case_id}: {prompt}")
@@ -387,11 +388,11 @@ In the migrated example above, we attached a session manager directly to the gra
 (( tab "Python" ))
 ```python
 builder.set_session_manager(
-    FileSessionManager(session_id=case_id, storage_dir="./cases/")
+    SnapshotSessionManager(session_id=case_id, storage=LocalFileStorage("./cases/"))
 )
 ```
 
-Attach a `FileSessionManager`, `S3SessionManager` or `SnapshotSessionManager` (with a `storage` argument) to the graph with `set_session_manager`. An agent inside the graph must **not** carry its own session manager; `add_node` raises `ValueError` if it does.
+Attach a `SnapshotSessionManager` to the graph with `set_session_manager`. Use `LocalFileStorage` for local runs or `S3Storage` for shared storage. An agent inside the graph must **not** carry its own session manager; `add_node` raises `ValueError` if it does.
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))

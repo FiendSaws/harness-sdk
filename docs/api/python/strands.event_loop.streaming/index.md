@@ -178,7 +178,7 @@ Processes the response stream from the API, constructing the final message and e
 -   `chunks` - The chunks of the response stream from the model.
 -   `start_time` - Time when the model request is initiated
 -   `cancel_signal` - Optional threading.Event to check for cancellation during streaming.
--   `invocation_context` - The request the call’s usage adds to once the stream ends. A cancelled stream adds the usage reported before it stopped; a stream that raises adds nothing.
+-   `invocation_context` - The request the call’s usage adds to once the stream ends. A stream that is cancelled, raises, or whose consumer stops adds the usage reported before it stopped.
 -   `model_key` - The provider name and model id the usage is recorded under; `None` for what is not known.
 
 **Yields**:
@@ -207,7 +207,7 @@ async def stream_messages(model: "Model",
                           **kwargs: Any) -> AsyncGenerator[TypedEvent, None]
 ```
 
-Defined in: [src/strands/event\_loop/streaming.py:550](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/event_loop/streaming.py#L550)
+Defined in: [src/strands/event\_loop/streaming.py:561](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/event_loop/streaming.py#L561)
 
 Streams messages to the model and processes the response, through the SDK-internal `ModelProxy`.
 

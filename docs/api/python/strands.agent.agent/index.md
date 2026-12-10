@@ -13,7 +13,7 @@ The Agent interface supports two complementary interaction patterns:
 class Agent(AgentBase, LocalAgent)
 ```
 
-Defined in: [src/strands/agent/agent.py:221](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L221)
+Defined in: [src/strands/agent/agent.py:238](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L238)
 
 Core Agent implementation.
 
@@ -70,7 +70,7 @@ def __init__(
         background_tasks: bool | BackgroundTasksConfig | None = None)
 ```
 
-Defined in: [src/strands/agent/agent.py:239](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L239)
+Defined in: [src/strands/agent/agent.py:256](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L256)
 
 Initialize the Agent with the specified configuration.
 
@@ -103,6 +103,8 @@ Initialize the Agent with the specified configuration.
 -   `callback_handler` - Callback for processing events as they happen during agent execution. If not provided (using the default), a new PrintingCallbackHandler instance is created. If explicitly set to None, null\_callback\_handler is used.
     
 -   `conversation_manager` - Manager for conversation history and context window. Defaults to strands.agent.conversation\_manager.SlidingWindowConversationManager if None.
+    
+-   `Deprecated` - This parameter will be removed in v2.0.0. Use `context_manager` instead. Migration guide: [https://strandsagents.com/docs/user-guide/sdk/context-management/\`migrating\`-to-the-strategy-api](https://strandsagents.com/docs/user-guide/sdk/context-management/%60migrating%60-to-the-strategy-api)
     
 -   `record_direct_tool_call` - Whether to record direct tool calls in message history. Defaults to True.
     
@@ -142,7 +144,7 @@ Initialize the Agent with the specified configuration.
     
 -   `tool_executor` - Definition of tool execution strategy (e.g., sequential, concurrent, etc.).
     
--   `retry_strategy` - Strategy for retrying model calls on throttling or other transient errors. Defaults to ModelRetryStrategy with max\_attempts=6, initial\_delay=4s, max\_delay=240s. Implement a custom HookProvider for custom retry logic, or pass None to disable retries.
+-   `retry_strategy` - Strategy for retrying model calls on throttling or other transient errors. Defaults to ModelRetryStrategy with max\_attempts=6, initial\_delay=4s, max\_delay=240s. Pass ModelRetryStrategy(backoff=…) to change delays, subclass ModelRetryStrategy to customize retry decisions, or pass None to disable retries.
     
 -   `concurrent_invocation_mode` - Mode controlling concurrent invocation behavior. Defaults to “throw” which raises ConcurrencyException if concurrent invocation is attempted. Set to “unsafe\_reentrant” to skip lock acquisition entirely, allowing concurrent invocations.
     
@@ -171,7 +173,7 @@ def cancel(*,
            cancel_background_tasks: bool = False) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:688](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L688)
+Defined in: [src/strands/agent/agent.py:710](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L710)
 
 Cancel the currently running agent invocation.
 
@@ -224,7 +226,7 @@ Multiple calls to cancel() are safe and idempotent.
 def cancel_signal() -> threading.Event
 ```
 
-Defined in: [src/strands/agent/agent.py:763](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L763)
+Defined in: [src/strands/agent/agent.py:785](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L785)
 
 The cancellation signal for the current invocation.
 
@@ -239,7 +241,7 @@ Treat as read-only: call :meth:`cancel` to trigger cancellation. Setting or clea
 def sandbox() -> Sandbox
 ```
 
-Defined in: [src/strands/agent/agent.py:777](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L777)
+Defined in: [src/strands/agent/agent.py:799](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L799)
 
 Execution environment for running commands, code, and file operations.
 
@@ -252,7 +254,7 @@ Returns the configured sandbox, or a per-agent host default (:class:`~strands.sa
 def storage() -> Storage | None
 ```
 
-Defined in: [src/strands/agent/agent.py:787](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L787)
+Defined in: [src/strands/agent/agent.py:809](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L809)
 
 Default storage backend for agent subsystems.
 
@@ -263,7 +265,7 @@ Default storage backend for agent subsystems.
 def aux_model() -> Model
 ```
 
-Defined in: [src/strands/agent/agent.py:792](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L792)
+Defined in: [src/strands/agent/agent.py:814](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L814)
 
 Model for auxiliary side calls (summarization, memory extraction, classification, steering, web fetch).
 
@@ -276,7 +278,7 @@ Resolution order: the `aux_model` passed at construction > `model`.
 def aux_model(aux_model: Model | str | None) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:800](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L800)
+Defined in: [src/strands/agent/agent.py:822](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L822)
 
 Reassign the auxiliary model; `None` reverts to following `model`.
 
@@ -287,7 +289,7 @@ Reassign the auxiliary model; `None` reverts to following `model`.
 def context_manager() -> "ContextManager | None"
 ```
 
-Defined in: [src/strands/agent/agent.py:805](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L805)
+Defined in: [src/strands/agent/agent.py:827](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L827)
 
 The ContextManager plugin, if one is registered on this agent.
 
@@ -298,7 +300,7 @@ The ContextManager plugin, if one is registered on this agent.
 def session_id() -> str
 ```
 
-Defined in: [src/strands/agent/agent.py:810](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L810)
+Defined in: [src/strands/agent/agent.py:832](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L832)
 
 Identifier for the current conversation session.
 
@@ -311,7 +313,7 @@ When a session manager is attached, returns its persistent, caller-supplied sess
 def system_prompt() -> str | None
 ```
 
-Defined in: [src/strands/agent/agent.py:826](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L826)
+Defined in: [src/strands/agent/agent.py:848](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L848)
 
 Get the system prompt as a string for backwards compatibility.
 
@@ -328,7 +330,7 @@ The system prompt as a string, or None if no text content exists.
 def system_prompt(value: str | list[SystemContentBlock] | None) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:839](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L839)
+Defined in: [src/strands/agent/agent.py:861](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L861)
 
 Set the system prompt and update internal content representation.
 
@@ -348,7 +350,7 @@ Accepts either a string or list of SystemContentBlock objects. The string repres
 def system_prompt_content() -> list[SystemContentBlock] | None
 ```
 
-Defined in: [src/strands/agent/agent.py:854](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L854)
+Defined in: [src/strands/agent/agent.py:876](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L876)
 
 Get the system prompt as a list of content blocks.
 
@@ -365,7 +367,7 @@ The system prompt as a list of content blocks, or None if no system prompt is se
 def tool() -> _ToolCaller
 ```
 
-Defined in: [src/strands/agent/agent.py:866](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L866)
+Defined in: [src/strands/agent/agent.py:888](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L888)
 
 Call tool as a function.
 
@@ -387,7 +389,7 @@ agent.tool.square_root(number=1764)
 def tool_names() -> list[str]
 ```
 
-Defined in: [src/strands/agent/agent.py:881](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L881)
+Defined in: [src/strands/agent/agent.py:903](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L903)
 
 Get a list of all registered tool names.
 
@@ -402,7 +404,7 @@ Names of all tools available to this agent.
 def concurrent_invocation_mode() -> ConcurrentInvocationMode
 ```
 
-Defined in: [src/strands/agent/agent.py:891](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L891)
+Defined in: [src/strands/agent/agent.py:913](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L913)
 
 The concurrency posture this agent was configured with.
 
@@ -414,7 +416,7 @@ Mirrors the `concurrent_invocation_mode` constructor argument.
 def shutdown() -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:898](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L898)
+Defined in: [src/strands/agent/agent.py:920](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L920)
 
 Run the agent’s shutdown procedures at end of life.
 
@@ -426,7 +428,7 @@ Safe to call more than once, and a no-op when there is nothing to release. Call 
 async def shutdown_async() -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:910](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L910)
+Defined in: [src/strands/agent/agent.py:932](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L932)
 
 Run the agent’s shutdown procedures at end of life.
 
@@ -438,7 +440,7 @@ Asynchronous variant of :meth:`shutdown`. Safe to call more than once, and a no-
 def __enter__() -> "Agent"
 ```
 
-Defined in: [src/strands/agent/agent.py:919](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L919)
+Defined in: [src/strands/agent/agent.py:941](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L941)
 
 Enter a `with` scope, returning the agent unchanged.
 
@@ -450,7 +452,7 @@ Pairs with `__exit__`, which runs :meth:`shutdown` when the scope exits.
 def __exit__(*_: Any) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:926](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L926)
+Defined in: [src/strands/agent/agent.py:948](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L948)
 
 Run :meth:`shutdown` when leaving a `with` scope.
 
@@ -462,7 +464,7 @@ Runs on normal exit and when the block raises; any exception still propagates.
 async def __aenter__() -> "Agent"
 ```
 
-Defined in: [src/strands/agent/agent.py:933](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L933)
+Defined in: [src/strands/agent/agent.py:955](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L955)
 
 Enter an `async with` scope, returning the agent unchanged.
 
@@ -474,7 +476,7 @@ Pairs with `__aexit__`, which runs :meth:`shutdown_async` when the scope exits.
 async def __aexit__(*_: Any) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:940](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L940)
+Defined in: [src/strands/agent/agent.py:962](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L962)
 
 Run :meth:`shutdown_async` when leaving an `async with` scope.
 
@@ -495,7 +497,7 @@ def __call__(prompt: AgentInput = None,
              **kwargs: Any) -> AgentResult
 ```
 
-Defined in: [src/strands/agent/agent.py:947](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L947)
+Defined in: [src/strands/agent/agent.py:969](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L969)
 
 Process a natural language prompt through the agent’s event loop.
 
@@ -554,7 +556,7 @@ async def invoke_async(prompt: AgentInput = None,
                        **kwargs: Any) -> AgentResult
 ```
 
-Defined in: [src/strands/agent/agent.py:1048](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1048)
+Defined in: [src/strands/agent/agent.py:1070](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1070)
 
 Process a natural language prompt through the agent’s event loop.
 
@@ -603,7 +605,7 @@ This method implements the conversational interface with multiple input patterns
 def structured_output(output_model: type[T], prompt: AgentInput = None) -> T
 ```
 
-Defined in: [src/strands/agent/agent.py:1137](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1137)
+Defined in: [src/strands/agent/agent.py:1159](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1159)
 
 This method allows you to get structured output from the agent.
 
@@ -631,7 +633,7 @@ async def structured_output_async(output_model: type[T],
                                   prompt: AgentInput = None) -> T
 ```
 
-Defined in: [src/strands/agent/agent.py:1168](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1168)
+Defined in: [src/strands/agent/agent.py:1190](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1190)
 
 This method allows you to get structured output from the agent.
 
@@ -659,7 +661,7 @@ def as_tool(*,
             delegate: bool = False) -> AgentTool
 ```
 
-Defined in: [src/strands/agent/agent.py:1249](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1249)
+Defined in: [src/strands/agent/agent.py:1271](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1271)
 
 Convert this agent into a tool for use by another agent.
 
@@ -693,7 +695,7 @@ orchestrator("What is my balance?")
 def cleanup() -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:1298](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1298)
+Defined in: [src/strands/agent/agent.py:1320](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1320)
 
 Clean up resources used by the agent.
 
@@ -710,7 +712,7 @@ def add_hook(callback: HookCallback[TEvent],
              order: float = HookOrder.DEFAULT) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:1310](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1310)
+Defined in: [src/strands/agent/agent.py:1332](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1332)
 
 Register a callback function for a specific event type.
 
@@ -767,7 +769,7 @@ Docs: [https://strandsagents.com/docs/user-guide/concepts/agents/hooks/](https:/
 def add_middleware(stage_or_phase: Any, handler: Any) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:1394](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1394)
+Defined in: [src/strands/agent/agent.py:1416](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1416)
 
 Register a middleware handler for a stage or one of its phases.
 
@@ -805,7 +807,7 @@ Docs: [https://strandsagents.com/docs/user-guide/sdk/agents/middleware/](https:/
 def __del__() -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:1434](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1434)
+Defined in: [src/strands/agent/agent.py:1456](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1456)
 
 Clean up resources when agent is garbage collected.
 
@@ -824,7 +826,7 @@ async def stream_async(prompt: AgentInput = None,
                        **kwargs: Any) -> AsyncIterator[Any]
 ```
 
-Defined in: [src/strands/agent/agent.py:1474](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1474)
+Defined in: [src/strands/agent/agent.py:1496](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L1496)
 
 Process a natural language prompt and yield events as an async iterator.
 
@@ -885,7 +887,7 @@ def take_snapshot(*,
                   app_data: dict[str, Any] | None = None) -> Snapshot
 ```
 
-Defined in: [src/strands/agent/agent.py:2266](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L2266)
+Defined in: [src/strands/agent/agent.py:2287](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L2287)
 
 Capture current agent state as an in-memory snapshot.
 
@@ -910,7 +912,7 @@ A Snapshot containing the captured agent state.
 def load_snapshot(snapshot: Snapshot) -> None
 ```
 
-Defined in: [src/strands/agent/agent.py:2314](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L2314)
+Defined in: [src/strands/agent/agent.py:2335](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/agent.py#L2335)
 
 Restore agent state from a previously captured snapshot.
 

@@ -1,4 +1,4 @@
-Defined in: [src/models/streaming.ts:51](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L51)
+Defined in: [src/models/streaming.ts:52](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L52)
 
 Data for a message start event.
 
@@ -10,7 +10,7 @@ Data for a message start event.
 type: "modelMessageStartEvent";
 ```
 
-Defined in: [src/models/streaming.ts:55](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L55)
+Defined in: [src/models/streaming.ts:56](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L56)
 
 Discriminator for message start events.
 
@@ -22,6 +22,6 @@ Discriminator for message start events.
 role: Role;
 ```
 
-Defined in: [src/models/streaming.ts:60](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L60)
+Defined in: [src/models/streaming.ts:61](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L61)
 
 The role of the message being started.

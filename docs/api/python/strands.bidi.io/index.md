@@ -1,10 +1,4 @@
-Send and receive audio data from devices.
-
-Reads user audio from input device and sends agent audio to output device using PyAudio. If a user barges in, the output buffer is cleared to stop playback.
-
-Audio configuration is provided by models that implement `AudioCapable`.
-
-Optional microphone audio processing (acoustic echo cancellation, noise suppression, and automatic gain control) is enabled by passing `audio_processor=True` or an `AudioProcessorConfig` to `AudioIO`. It requires pywebrtc-audio (pip install strands-agents\[bidi-aec\]).
+IO channel implementations for bidirectional streaming.
 
 ## AudioIO
 
@@ -94,7 +88,57 @@ Defined in: [src/strands/bidi/io/audio.py:454](https://github.com/strands-agents
 
 Return the speaker and console output stream.
 
-Configuration types for bidirectional I/O.
+## ConsoleIO
+
+```python
+class ConsoleIO()
+```
+
+Defined in: [src/strands/bidi/io/console/\_io.py:33](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/io/console/_io.py#L33)
+
+Type messages while displaying text, reasoning, speech transcripts, and tool calls.
+
+Input and output share a terminal display, so streamed content preserves the unfinished input line. Enter sends a message.
+
+#### \_\_init\_\_
+
+```python
+def __init__(**config: Unpack[ConsoleIOConfig]) -> None
+```
+
+Defined in: [src/strands/bidi/io/console/\_io.py:40](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/io/console/_io.py#L40)
+
+Initialize the console.
+
+**Arguments**:
+
+-   `**config` - Optional configuration:
+    
+    -   placeholder (str): Hint displayed when the input block is empty (default: "").
+    -   show\_text (bool): Display agent text responses (default: True).
+    -   show\_reasoning (bool): Display agent reasoning (default: True).
+    -   show\_transcript (bool): Display user and agent speech transcripts (default: True).
+    -   show\_tools (bool): Display tool call names (default: True).
+
+#### input
+
+```python
+def input() -> "_ConsoleInputStream"
+```
+
+Defined in: [src/strands/bidi/io/console/\_io.py:63](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/io/console/_io.py#L63)
+
+Return the keyboard input stream.
+
+#### output
+
+```python
+def output() -> "_ConsoleOutputStream"
+```
+
+Defined in: [src/strands/bidi/io/console/\_io.py:67](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/io/console/_io.py#L67)
+
+Return the text, reasoning, transcript, and tool call output stream.
 
 ## AudioProcessorConfig
 

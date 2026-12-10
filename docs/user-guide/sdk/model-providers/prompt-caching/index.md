@@ -142,6 +142,21 @@ fn main() -> strands::Result<()> {
 
 This also turns off the reads you get when a request does extend the previous one, so use it only when your agent’s context changes on every call.
 
+### Features that change the cached prefix
+
+A provider reuses a cached request only up to the first point where the new request differs. The following Strands features change earlier messages, the tool list, or the model by design. They work as intended, but while one of them is active, part of what was cached is never read back, and each change pays for a new cache write.
+
+| Feature | What changes | How often |
+| --- | --- | --- |
+| [`SlidingWindowConversationManager`](/docs/user-guide/sdk/agents/conversation-management/index.md#slidingwindowconversationmanager), the default conversation manager (40 messages) | The oldest messages are trimmed, so the history starts at a later message | After each invocation once the history is longer than the window, and more often when it manages context during the agent loop |
+| The `stale_tool_cleanup``staleToolCleanup``StaleToolCleanup` [preset](/docs/user-guide/sdk/context-management/presets/index.md), or an offload strategy with `preserve_recent``preserveRecent``preserve_recent` | Tool results outside the newest N are dropped | Before each model call once there are more than N tool results |
+| The `proactive_summarization``proactiveSummarization``ProactiveSummarization` preset, or proactive compression on a conversation manager | The oldest messages are replaced by a summary | Each time context use reaches the threshold (70% by default) |
+| [Model routing](/docs/user-guide/sdk/model-providers/model-routing/index.md) | Each candidate model has its own cache | Each time routing picks a different model |
+| [Structured output](/docs/user-guide/sdk/agents/structured-output/index.md) | The output tool is in the tool list for that invocation only, and a forced retry changes the tool choice | Each invocation that asks for structured output |
+| Changing the tools or the system prompt during a conversation | Everything after the change | Each change |
+
+The [automatic context management mode](/docs/user-guide/sdk/context-management/built-in-modes/index.md) rewrites history less often. It truncates large tool results when they are added and summarizes only when context use reaches 85%.
+
 ## Provider limits
 
 Each model provider sets its own limits on caching, such as which models cache, the minimum prompt size that is cached, the maximum number of cache points per request, and how long a cache entry lasts. Strands doesn’t change these limits. For the limits that apply to your model, see the model provider’s documentation:

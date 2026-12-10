@@ -1,4 +1,4 @@
-Defined in: [src/hooks/events.ts:672](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L672)
+Defined in: [src/hooks/events.ts:681](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L681)
 
 Event triggered when a tool execution completes. Wraps the tool result block after a tool finishes execution.
 
@@ -14,7 +14,7 @@ Event triggered when a tool execution completes. Wraps the tool result block aft
 new ToolResultEvent(data): ToolResultEvent;
 ```
 
-Defined in: [src/hooks/events.ts:678](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L678)
+Defined in: [src/hooks/events.ts:687](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L687)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ The request this event belongs to (`undefined` outside one); pass it to [InvokeO
 readonly type: "toolResultEvent";
 ```
 
-Defined in: [src/hooks/events.ts:673](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L673)
+Defined in: [src/hooks/events.ts:682](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L682)
 
 ---
 
@@ -64,7 +64,7 @@ Defined in: [src/hooks/events.ts:673](https://github.com/strands-agents/harness-
 readonly agent: LocalAgent;
 ```
 
-Defined in: [src/hooks/events.ts:674](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L674)
+Defined in: [src/hooks/events.ts:683](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L683)
 
 ---
 
@@ -74,7 +74,7 @@ Defined in: [src/hooks/events.ts:674](https://github.com/strands-agents/harness-
 readonly result: ToolResultBlock;
 ```
 
-Defined in: [src/hooks/events.ts:675](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L675)
+Defined in: [src/hooks/events.ts:684](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L684)
 
 ---
 
@@ -84,7 +84,7 @@ Defined in: [src/hooks/events.ts:675](https://github.com/strands-agents/harness-
 readonly invocationState: InvocationState;
 ```
 
-Defined in: [src/hooks/events.ts:676](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L676)
+Defined in: [src/hooks/events.ts:685](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L685)
 
 ## Methods
 
@@ -94,7 +94,7 @@ Defined in: [src/hooks/events.ts:676](https://github.com/strands-agents/harness-
 toJSON(): Pick<ToolResultEvent, "type" | "result">;
 ```
 
-Defined in: [src/hooks/events.ts:691](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L691)
+Defined in: [src/hooks/events.ts:700](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L700)
 
 Serializes for wire transport, excluding the agent reference and invocationState. Called automatically by JSON.stringify().
 

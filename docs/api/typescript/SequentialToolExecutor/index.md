@@ -48,7 +48,7 @@ executeBackground(
 ): Promise<ToolResultBlock>;
 ```
 
-Defined in: [src/tools/executors/executor.ts:84](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/tools/executors/executor.ts#L84)
+Defined in: [src/tools/executors/executor.ts:87](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/tools/executors/executor.ts#L87)
 
 #### Parameters
 
@@ -80,7 +80,7 @@ protected executeTool(
 ): AsyncGenerator<AgentStreamEvent, ToolResultBlock, undefined>;
 ```
 
-Defined in: [src/tools/executors/executor.ts:110](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/tools/executors/executor.ts#L110)
+Defined in: [src/tools/executors/executor.ts:143](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/tools/executors/executor.ts#L143)
 
 #### Parameters
 
@@ -110,7 +110,7 @@ protected _storePendingToolExecution(
 ): void;
 ```
 
-Defined in: [src/tools/executors/executor.ts:256](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/tools/executors/executor.ts#L256)
+Defined in: [src/tools/executors/executor.ts:290](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/tools/executors/executor.ts#L290)
 
 #### Parameters
 

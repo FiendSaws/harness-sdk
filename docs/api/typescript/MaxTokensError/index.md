@@ -1,8 +1,8 @@
-Defined in: [src/errors.ts:60](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L60)
+Defined in: [src/errors.ts:61](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L61)
 
 Error thrown when the model reaches its maximum token limit during generation.
 
-This error indicates that the model stopped generating content because it reached the maximum number of tokens allowed for the response. This is an unrecoverable state that requires intervention, such as reducing the input size or adjusting the max tokens parameter.
+This error indicates that the model stopped generating content because it reached the maximum number of tokens allowed for the response. When an agent raises it, a non-empty partial message (with every tool use replaced by explanatory text) has already been added to the conversation history, so the agent can be invoked again to continue.
 
 ## Extends
 
@@ -16,7 +16,7 @@ This error indicates that the model stopped generating content because it reache
 new MaxTokensError(message, partialMessage): MaxTokensError;
 ```
 
-Defined in: [src/errors.ts:73](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L73)
+Defined in: [src/errors.ts:75](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L75)
 
 Creates a new MaxTokensError.
 
@@ -43,6 +43,6 @@ Creates a new MaxTokensError.
 readonly partialMessage: Message;
 ```
 
-Defined in: [src/errors.ts:65](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L65)
+Defined in: [src/errors.ts:67](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L67)
 
-The partial assistant message that was generated before hitting the token limit. This can be useful for understanding what the model was trying to generate.
+The partial assistant message that was generated before hitting the token limit, as produced by the model. Tool uses are not sanitized: one whose input could not be parsed carries an empty `input`.

@@ -298,6 +298,7 @@ impl SearchStrategy for PhraseCount {
 - [Storage](/docs/user-guide/sdk/storage/index.md) (1 shared tag)
 - [Conversation Management](/docs/user-guide/sdk/agents/conversation-management/index.md) (1 shared tag)
 - [Session Management](/docs/user-guide/sdk/bidi/session-management/index.md) (1 shared tag)
+- [Migrate repository-based sessions](/docs/user-guide/sdk/agents/migrate-repository-sessions/index.md) (1 shared tag)
 - [Persist state across sessions](/docs/user-guide/sdk/agents/session-management/index.md) (1 shared tag)
 - [State Management](/docs/user-guide/sdk/agents/state/index.md) (1 shared tag)
 

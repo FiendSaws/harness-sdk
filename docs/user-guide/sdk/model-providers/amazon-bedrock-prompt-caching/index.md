@@ -14,7 +14,7 @@ Cache system prompts that remain static across multiple requests. This is useful
 
 With `cache_config``cacheConfig``cache_config` set to the `auto` (or `anthropic`) strategy, Strands caches the system prompt by default: it appends a cache point at the end of the system prompt on every request. Repeated calls with the same static system prefix, including fresh agents that share a system prompt, can then read it from cache. A system prompt that changes on every request never produces a cache read, so the added cache write is a small extra cost with no offsetting saving. Opt out for a dynamic system prompt with `system_prompt_ttl=False``systemPromptTTL: false``system_prompt_ttl(false)`. This disables only the auto-injected system point; tool and message caching are unaffected. A cache point you place by hand anywhere in the system prompt is honored as-is, and Strands does not add a second point.
 
-The auto-injected system cache point inherits the TTL you configured, so setting one `ttl` gives every cache point in the request the same duration. Bedrock requires TTLs to be non-increasing across the tool definitions, the system prompt, and the messages, and rejects a request where a longer TTL follows a shorter one.
+The auto-injected system cache point inherits the TTL you configured, so setting one `ttl` gives every cache point in the request the same duration. Bedrock requires TTLs to be non-increasing across the tool definitions, the system prompt, and the messages, and rejects a request where a longer TTL follows a shorter one. In Python and TypeScript, Strands keeps the order valid for you and logs a warning when it does: a section that inherits `ttl` (or the default) takes on a longer TTL set on a later section, so a 1-hour messages TTL alone caches the tool definitions and the system prompt for an hour too (at the 1-hour write price), and a shorter TTL set on an earlier section lowers the inherited ones. Two TTLs you set yourself in the wrong order, such as a 5-minute tools TTL and a 1-hour messages TTL, raise an error before any request is sent.
 
 The example below places the cache point by hand for fine-grained control. With `cache_config``cacheConfig``cache_config` you do not need to: the point is added for you.
 
@@ -316,7 +316,7 @@ fn main() -> strands::Result<()> {
 
 The `messages_ttl``messagesTTL``messages_ttl` option controls this cache point: set it to `False` (`false`) to turn it off, or to a TTL string such as `"5m"` to set its duration. Left unset, it takes the duration from `ttl`.
 
-> **Note**: Cache misses occur if you intentionally modify past conversation context (e.g., summarization or editing previous messages).
+> **Note**: Cache misses occur if you intentionally modify past conversation context (e.g., summarization or editing previous messages). See [Features that change the cached prefix](/docs/user-guide/sdk/model-providers/prompt-caching/index.md#features-that-change-the-cached-prefix) for the Strands features that do this by design.
 
 **Amazon Nova**: Nova reads a cache entry only at a position that an earlier request marked. It also takes a cache point only directly after text, takes none on tool definitions, and takes no TTL, so `tools_ttl``toolsTTL``tools_ttl` has no effect and a TTL duration is ignored. Setting `system_prompt_ttl``systemPromptTTL``system_prompt_ttl` or `messages_ttl``messagesTTL``messages_ttl` to `False` (`false`) still turns that part off. Strands therefore places Nova’s conversation cache points differently:
 

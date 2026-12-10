@@ -1,4 +1,4 @@
-Hook events emitted by bidirectional agents.
+Hook events for bidirectional agents.
 
 ## BidiAgentStopEvent
 

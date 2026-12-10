@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:205](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L205)
+Defined in: [src/mcp/client.ts:208](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L208)
 
 Error thrown when a server reports a task as cancelled.
 
@@ -14,7 +14,7 @@ Error thrown when a server reports a task as cancelled.
 new McpTaskCancelledError(statusMessage?): McpTaskCancelledError;
 ```
 
-Defined in: [src/mcp/client.ts:209](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L209)
+Defined in: [src/mcp/client.ts:212](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L212)
 
 #### Parameters
 
@@ -38,6 +38,6 @@ Defined in: [src/mcp/client.ts:209](https://github.com/strands-agents/harness-sd
 readonly statusMessage: string;
 ```
 
-Defined in: [src/mcp/client.ts:207](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L207)
+Defined in: [src/mcp/client.ts:210](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L210)
 
 Optional server-provided context for the cancellation.

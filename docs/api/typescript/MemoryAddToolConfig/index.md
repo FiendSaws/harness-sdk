@@ -58,9 +58,9 @@ The writable stores the `add_memory` tool may write to, given as store names or 
 waitForWrites?: boolean;
 ```
 
-Defined in: [src/memory/types.ts:214](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L214)
+Defined in: [src/memory/types.ts:215](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L215)
 
 Whether the tool waits for store writes before returning to the model. Defaults to `true`.
 
 -   `true` (default): waits for writes — the tool returns `{ stored }` on success, or surfaces a failure to the model if any store write fails.
--   `false`: fire-and-forget — the tool returns `{ accepted }` once writes are dispatched (so a slow backend never blocks the agent loop); per-store failures are logged.
+-   `false`: fire-and-forget — the tool returns `{ accepted }` once writes are dispatched (so a slow backend never blocks the agent loop); per-store failures are logged. [MemoryManager.flush](/docs/api/typescript/MemoryManager/index.md#flush) waits for these writes at shutdown.

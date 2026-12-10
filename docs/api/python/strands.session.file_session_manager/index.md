@@ -3,12 +3,19 @@ File-based session manager for local filesystem storage.
 ## FileSessionManager
 
 ```python
+@deprecated(
+    "FileSessionManager is deprecated and will be removed in v2.0.0. "
+    "Use SnapshotSessionManager with a LocalFileStorage backend instead. See the migration guide: "
+    "https://strandsagents.com/docs/user-guide/sdk/agents/migrate-repository-sessions/"
+)
 class FileSessionManager(RepositorySessionManager, SessionRepository)
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:36](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L36)
+Defined in: [src/strands/session/file\_session\_manager.py:45](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L45)
 
 File-based session manager for local filesystem storage.
+
+Deprecated: This class will be removed in v2.0.0. Use :class:`~strands.session.snapshot_session_manager.SnapshotSessionManager` with a `LocalFileStorage` backend instead. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/agents/migrate-repository-sessions/) for migration steps.
 
 Creates the following filesystem structure for the session storage:
 
@@ -30,7 +37,7 @@ Creates the following filesystem structure for the session storage:
 def __init__(session_id: str, storage_dir: str | None = None, **kwargs: Any)
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:53](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L53)
+Defined in: [src/strands/session/file\_session\_manager.py:68](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L68)
 
 Initialize FileSession with filesystem storage.
 
@@ -46,7 +53,7 @@ Initialize FileSession with filesystem storage.
 def create_session(session: Session, **kwargs: Any) -> Session
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:186](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L186)
+Defined in: [src/strands/session/file\_session\_manager.py:201](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L201)
 
 Create a new session.
 
@@ -56,7 +63,7 @@ Create a new session.
 def read_session(session_id: str, **kwargs: Any) -> Session | None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:204](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L204)
+Defined in: [src/strands/session/file\_session\_manager.py:219](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L219)
 
 Read session data.
 
@@ -66,7 +73,7 @@ Read session data.
 def delete_session(session_id: str, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:213](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L213)
+Defined in: [src/strands/session/file\_session\_manager.py:228](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L228)
 
 Delete session and all associated data.
 
@@ -77,7 +84,7 @@ def create_agent(session_id: str, session_agent: SessionAgent,
                  **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:221](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L221)
+Defined in: [src/strands/session/file\_session\_manager.py:236](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L236)
 
 Create a new agent in the session.
 
@@ -88,7 +95,7 @@ def read_agent(session_id: str, agent_id: str,
                **kwargs: Any) -> SessionAgent | None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:233](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L233)
+Defined in: [src/strands/session/file\_session\_manager.py:248](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L248)
 
 Read agent data.
 
@@ -99,7 +106,7 @@ def update_agent(session_id: str, session_agent: SessionAgent,
                  **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:242](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L242)
+Defined in: [src/strands/session/file\_session\_manager.py:257](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L257)
 
 Update agent data.
 
@@ -110,7 +117,7 @@ def create_message(session_id: str, agent_id: str,
                    session_message: SessionMessage, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:253](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L253)
+Defined in: [src/strands/session/file\_session\_manager.py:268](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L268)
 
 Create a new message for the agent.
 
@@ -121,7 +128,7 @@ def read_message(session_id: str, agent_id: str, message_id: int,
                  **kwargs: Any) -> SessionMessage | None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:263](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L263)
+Defined in: [src/strands/session/file\_session\_manager.py:278](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L278)
 
 Read message data.
 
@@ -132,7 +139,7 @@ def update_message(session_id: str, agent_id: str,
                    session_message: SessionMessage, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:271](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L271)
+Defined in: [src/strands/session/file\_session\_manager.py:286](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L286)
 
 Update message data.
 
@@ -146,7 +153,7 @@ def list_messages(session_id: str,
                   **kwargs: Any) -> list[SessionMessage]
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:283](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L283)
+Defined in: [src/strands/session/file\_session\_manager.py:298](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L298)
 
 List messages for an agent with pagination.
 
@@ -157,7 +164,7 @@ def create_multi_agent(session_id: str, multi_agent: "MultiAgentBase",
                        **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:323](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L323)
+Defined in: [src/strands/session/file\_session\_manager.py:339](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L339)
 
 Create a new multiagent state in the session.
 
@@ -168,7 +175,7 @@ def read_multi_agent(session_id: str, multi_agent_id: str,
                      **kwargs: Any) -> dict[str, Any] | None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:333](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L333)
+Defined in: [src/strands/session/file\_session\_manager.py:349](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L349)
 
 Read multi-agent state from filesystem.
 
@@ -179,6 +186,6 @@ def update_multi_agent(session_id: str, multi_agent: "MultiAgentBase",
                        **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/file\_session\_manager.py:340](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L340)
+Defined in: [src/strands/session/file\_session\_manager.py:356](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/file_session_manager.py#L356)
 
 Update multi-agent state from filesystem.

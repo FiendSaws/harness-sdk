@@ -1,4 +1,4 @@
-Defined in: [src/types/media.ts:272](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L272)
+Defined in: [src/types/media.ts:283](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L283)
 
 Image content block.
 
@@ -15,7 +15,7 @@ Image content block.
 new ImageBlock(data): ImageBlock;
 ```
 
-Defined in: [src/types/media.ts:288](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L288)
+Defined in: [src/types/media.ts:304](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L304)
 
 #### Parameters
 
@@ -35,7 +35,7 @@ Defined in: [src/types/media.ts:288](https://github.com/strands-agents/harness-s
 readonly type: "imageBlock";
 ```
 
-Defined in: [src/types/media.ts:276](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L276)
+Defined in: [src/types/media.ts:287](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L287)
 
 Discriminator for image content.
 
@@ -47,7 +47,7 @@ Discriminator for image content.
 readonly format: "png" | "jpeg" | "jpg" | "gif" | "webp";
 ```
 
-Defined in: [src/types/media.ts:281](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L281)
+Defined in: [src/types/media.ts:292](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L292)
 
 Image format.
 
@@ -63,13 +63,29 @@ Image format.
 readonly source: ImageSource;
 ```
 
-Defined in: [src/types/media.ts:286](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L286)
+Defined in: [src/types/media.ts:297](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L297)
 
 Image source.
 
 #### Implementation of
 
 [`ImageBlockData`](/docs/api/typescript/ImageBlockData/index.md).[`source`](/docs/api/typescript/ImageBlockData/index.md#source)
+
+---
+
+### detail?
+
+```ts
+readonly detail?: ImageDetail;
+```
+
+Defined in: [src/types/media.ts:302](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L302)
+
+Resolution the model processes the image at.
+
+#### Implementation of
+
+[`ImageBlockData`](/docs/api/typescript/ImageBlockData/index.md).[`detail`](/docs/api/typescript/ImageBlockData/index.md#detail)
 
 ## Methods
 
@@ -92,11 +108,12 @@ toJSON(): {
         | {
         url: string;
       };
+     detail?: ImageDetail;
   };
 };
 ```
 
-Defined in: [src/types/media.ts:320](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L320)
+Defined in: [src/types/media.ts:339](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L339)
 
 Serializes the ImageBlock to a JSON-compatible ContentBlockData object. Called automatically by JSON.stringify(). Uint8Array bytes are encoded as base64 string.
 
@@ -119,15 +136,17 @@ Serializes the ImageBlock to a JSON-compatible ContentBlockData object. Called a
         | {
         url: string;
       };
+     detail?: ImageDetail;
   };
 }
 ```
 
 | Name | Type | Description | Defined in |
 | --- | --- | --- | --- |
-| `image` | { `format`: `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"`; `source`: | { `bytes`: `string`; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; }; } | \- | [src/types/media.ts:320](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L320) |
-| `image.format` | `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"` | Image format. | [src/types/media.ts:261](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L261) |
-| `image.source` | | { `bytes`: `string`; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; } | Image source. | [src/types/media.ts:266](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L266) |
+| `image` | { `format`: `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"`; `source`: | { `bytes`: `string`; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; }; `detail?`: [`ImageDetail`](/docs/api/typescript/ImageDetail/index.md); } | \- | [src/types/media.ts:339](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L339) |
+| `image.format` | `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"` | Image format. | [src/types/media.ts:266](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L266) |
+| `image.source` | | { `bytes`: `string`; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; } | Image source. | [src/types/media.ts:271](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L271) |
+| `image.detail?` | [`ImageDetail`](/docs/api/typescript/ImageDetail/index.md) | Resolution the model processes the image at. Used by the OpenAI Chat Completions and Responses APIs; ignored by other providers. | [src/types/media.ts:277](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L277) |
 
 #### Implementation of
 
@@ -141,7 +160,7 @@ Serializes the ImageBlock to a JSON-compatible ContentBlockData object. Called a
 static fromJSON(data): ImageBlock;
 ```
 
-Defined in: [src/types/media.ts:344](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L344)
+Defined in: [src/types/media.ts:364](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L364)
 
 Creates an ImageBlock instance from its wrapped data format. Base64-encoded bytes are decoded back to Uint8Array.
 
@@ -149,10 +168,11 @@ Creates an ImageBlock instance from its wrapped data format. Base64-encoded byte
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | { `image`: { `format`: `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"`; `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; }; }; } | Wrapped ImageBlockData to deserialize (accepts both string and Uint8Array for bytes) |
-| `data.image` | { `format`: `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"`; `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; }; } | \- |
+| `data` | { `image`: { `format`: `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"`; `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; }; `detail?`: [`ImageDetail`](/docs/api/typescript/ImageDetail/index.md); }; } | Wrapped ImageBlockData to deserialize (accepts both string and Uint8Array for bytes) |
+| `data.image` | { `format`: `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"`; `source`: | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; }; `detail?`: [`ImageDetail`](/docs/api/typescript/ImageDetail/index.md); } | \- |
 | `data.image.format` | `"png"` | `"jpeg"` | `"jpg"` | `"gif"` | `"webp"` | Image format. |
 | `data.image.source` | | { `bytes`: `string` | `Uint8Array`<`ArrayBufferLike`\>; } | { `location`: { `type`: `"s3"`; `uri`: `string`; `bucketOwner?`: `string`; }; } | { `url`: `string`; } | Image source. |
+| `data.image.detail?` | [`ImageDetail`](/docs/api/typescript/ImageDetail/index.md) | Resolution the model processes the image at. Used by the OpenAI Chat Completions and Responses APIs; ignored by other providers. |
 
 #### Returns
 

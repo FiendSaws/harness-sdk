@@ -47,7 +47,7 @@ agent.tool.my_tool(param1="hello", param2=123)
 class FunctionToolMetadata()
 ```
 
-Defined in: [src/strands/tools/decorator.py:80](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L80)
+Defined in: [src/strands/tools/decorator.py:105](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L105)
 
 Helper class to extract and manage function metadata for tool decoration.
 
@@ -64,10 +64,12 @@ The extracted metadata is used to generate a tool specification that can be used
 
 ```python
 def __init__(func: Callable[..., Any],
-             context_param: str | None = None) -> None
+             context_param: str | None = None,
+             *,
+             typed_input: bool = False) -> None
 ```
 
-Defined in: [src/strands/tools/decorator.py:94](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L94)
+Defined in: [src/strands/tools/decorator.py:119](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L119)
 
 Initialize with the function to process.
 
@@ -75,6 +77,7 @@ Initialize with the function to process.
 
 -   `func` - The function to extract metadata from. Can be a standalone function or a class method.
 -   `context_param` - Name of the context parameter to inject, if any.
+-   `typed_input` - If True, validated values keep the types the function annotates, so a BaseModel parameter receives a model instance. If False, values are dumped to plain dicts and lists.
 
 #### extract\_metadata
 
@@ -82,7 +85,7 @@ Initialize with the function to process.
 def extract_metadata() -> ToolSpec
 ```
 
-Defined in: [src/strands/tools/decorator.py:285](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L285)
+Defined in: [src/strands/tools/decorator.py:320](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L320)
 
 Extract metadata from the function to create a tool specification.
 
@@ -104,7 +107,7 @@ A dictionary containing the tool specification.
 def validate_input(input_data: dict[str, Any]) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/tools/decorator.py:371](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L371)
+Defined in: [src/strands/tools/decorator.py:406](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L406)
 
 Validate input data using the Pydantic model.
 
@@ -116,7 +119,7 @@ This method ensures that the input data meets the expected schema before it’s 
 
 **Returns**:
 
-A dictionary with validated and converted parameter values.
+A dictionary of validated parameter values. With typed\_input=False, BaseModel values are dumped to plain dicts. With typed\_input=True, they keep their annotated types, so a BaseModel parameter is a model instance.
 
 **Raises**:
 
@@ -131,7 +134,7 @@ def inject_special_parameters(validated_input: dict[str, Any],
                               tool_context: ToolContext | None = None) -> None
 ```
 
-Defined in: [src/strands/tools/decorator.py:397](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L397)
+Defined in: [src/strands/tools/decorator.py:433](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L433)
 
 Inject special framework-provided parameters into the validated input.
 
@@ -158,7 +161,7 @@ Return type
 class DecoratedFunctionTool(AgentTool, Generic[P, R])
 ```
 
-Defined in: [src/strands/tools/decorator.py:461](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L461)
+Defined in: [src/strands/tools/decorator.py:497](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L497)
 
 An AgentTool that wraps a function that was decorated with @tool.
 
@@ -173,7 +176,7 @@ def __init__(tool_name: str, tool_spec: ToolSpec, tool_func: Callable[P, R],
              metadata: FunctionToolMetadata)
 ```
 
-Defined in: [src/strands/tools/decorator.py:476](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L476)
+Defined in: [src/strands/tools/decorator.py:512](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L512)
 
 Initialize the decorated function tool.
 
@@ -191,7 +194,7 @@ def __get__(instance: Any,
             obj_type: type | None = None) -> "DecoratedFunctionTool[P, R]"
 ```
 
-Defined in: [src/strands/tools/decorator.py:500](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L500)
+Defined in: [src/strands/tools/decorator.py:536](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L536)
 
 Descriptor protocol implementation for proper method binding.
 
@@ -225,7 +228,7 @@ tool = instance.my_tool
 def __call__(*args: P.args, **kwargs: P.kwargs) -> R
 ```
 
-Defined in: [src/strands/tools/decorator.py:533](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L533)
+Defined in: [src/strands/tools/decorator.py:569](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L569)
 
 Call the original function with the provided arguments.
 
@@ -247,7 +250,7 @@ The result of the original function call.
 def tool_name() -> str
 ```
 
-Defined in: [src/strands/tools/decorator.py:549](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L549)
+Defined in: [src/strands/tools/decorator.py:585](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L585)
 
 Get the name of the tool.
 
@@ -262,7 +265,7 @@ The tool name as a string.
 def tool_spec() -> ToolSpec
 ```
 
-Defined in: [src/strands/tools/decorator.py:558](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L558)
+Defined in: [src/strands/tools/decorator.py:594](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L594)
 
 Get the tool specification.
 
@@ -277,7 +280,7 @@ The tool specification dictionary containing metadata for Agent integration.
 def tool_spec(value: ToolSpec) -> None
 ```
 
-Defined in: [src/strands/tools/decorator.py:567](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L567)
+Defined in: [src/strands/tools/decorator.py:603](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L603)
 
 Set the tool specification.
 
@@ -298,7 +301,7 @@ This allows runtime modification of the tool’s schema, enabling dynamic tool c
 def tool_type() -> str
 ```
 
-Defined in: [src/strands/tools/decorator.py:592](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L592)
+Defined in: [src/strands/tools/decorator.py:628](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L628)
 
 Get the type of the tool.
 
@@ -314,7 +317,7 @@ async def stream(tool_use: ToolUse, invocation_state: dict[str, Any],
                  **kwargs: Any) -> ToolGenerator
 ```
 
-Defined in: [src/strands/tools/decorator.py:601](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L601)
+Defined in: [src/strands/tools/decorator.py:637](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L637)
 
 Stream the tool with a tool use specification.
 
@@ -345,7 +348,7 @@ Tool events with the last being the tool result.
 def supports_hot_reload() -> bool
 ```
 
-Defined in: [src/strands/tools/decorator.py:719](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L719)
+Defined in: [src/strands/tools/decorator.py:755](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L755)
 
 Check if this tool supports automatic reloading when modified.
 
@@ -360,7 +363,7 @@ Always true for function-based tools.
 def get_display_properties() -> dict[str, str]
 ```
 
-Defined in: [src/strands/tools/decorator.py:728](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L728)
+Defined in: [src/strands/tools/decorator.py:764](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L764)
 
 Get properties to display in UI representations.
 
@@ -376,12 +379,14 @@ def tool(
     description: str | None = None,
     inputSchema: JSONSchema | None = None,
     name: str | None = None,
-    context: bool | str = False
+    context: bool | str = False,
+    *,
+    typed_input: bool = False
 ) -> DecoratedFunctionTool[P, R] | Callable[[Callable[P, R]],
                                             DecoratedFunctionTool[P, R]]
 ```
 
-Defined in: [src/strands/tools/decorator.py:752](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L752)
+Defined in: [src/strands/tools/decorator.py:790](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/decorator.py#L790)
 
 Decorator that transforms a Python function into a Strands tool.
 
@@ -407,6 +412,7 @@ The decorator can be used in two ways:
 -   `inputSchema` - Optional custom JSON schema to override the automatically generated schema.
 -   `name` - Optional custom name to override the function’s name.
 -   `context` - When provided, places an object in the designated parameter. If True, the param name defaults to ‘tool\_context’, or if an override is needed, set context equal to a string to designate the param name.
+-   `typed_input` - When True, each argument is passed with the type its annotation declares after validation, so a BaseModel parameter receives a model instance instead of a dict. Defaults to False, which passes BaseModel values as plain dicts.
 
 **Returns**:
 

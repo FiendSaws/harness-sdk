@@ -37,7 +37,7 @@ Defined in: [src/decisions/typesafe-decision-model.ts:49](https://github.com/str
 
 #### Throws
 
-Error if the API key, confidence threshold, or fetch implementation is invalid.
+Error if the API key, model identifier, confidence threshold, or fetch implementation is invalid.
 
 #### Overrides
 

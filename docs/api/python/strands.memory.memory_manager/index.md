@@ -6,7 +6,7 @@ Cross-session memory retrieval and storage for agents.
 class MemoryManager(Plugin)
 ```
 
-Defined in: [src/strands/memory/memory\_manager.py:72](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L72)
+Defined in: [src/strands/memory/memory\_manager.py:73](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L73)
 
 Provides cross-session memory retrieval and storage for agents.
 
@@ -32,7 +32,7 @@ def __init__(stores: list[MemoryStore],
              injection: MemoryInjectionConfig | bool = True) -> None
 ```
 
-Defined in: [src/strands/memory/memory\_manager.py:90](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L90)
+Defined in: [src/strands/memory/memory\_manager.py:91](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L91)
 
 Initialize the memory manager.
 
@@ -54,7 +54,7 @@ Initialize the memory manager.
 def tools() -> list[AgentTool]
 ```
 
-Defined in: [src/strands/memory/memory\_manager.py:259](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L259)
+Defined in: [src/strands/memory/memory\_manager.py:260](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L260)
 
 Tools registered by this plugin: search/add plus any store-provided tools.
 
@@ -68,7 +68,7 @@ async def search(
         options: MemorySearchOptions | None = None) -> list[MemoryEntry]
 ```
 
-Defined in: [src/strands/memory/memory\_manager.py:296](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L296)
+Defined in: [src/strands/memory/memory\_manager.py:297](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L297)
 
 Search stores for entries matching the query.
 
@@ -87,7 +87,7 @@ async def add(content: str,
               _detached: bool = False) -> None
 ```
 
-Defined in: [src/strands/memory/memory\_manager.py:364](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L364)
+Defined in: [src/strands/memory/memory\_manager.py:365](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L365)
 
 Add content to writable stores.
 
@@ -110,7 +110,7 @@ Unscoped: targets all configured writable stores. Target stores are validated fi
 async def init_agent(agent: Agent) -> None
 ```
 
-Defined in: [src/strands/memory/memory\_manager.py:585](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L585)
+Defined in: [src/strands/memory/memory\_manager.py:590](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L590)
 
 Initialize the plugin with the agent.
 
@@ -126,8 +126,8 @@ Wires up three behaviors:
 async def flush() -> None
 ```
 
-Defined in: [src/strands/memory/memory\_manager.py:767](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L767)
+Defined in: [src/strands/memory/memory\_manager.py:772](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/memory_manager.py#L772)
 
-Save every store’s remaining messages and wait for all saves to finish.
+Save every store’s remaining messages and wait for all writes to finish.
 
-A no-op when no store has extraction configured. Drains automatic extraction only; `add_memory` fire-and-forget writes are not awaited here.
+Waits for automatic extraction and for `add_memory` fire-and-forget writes started on the current event loop, including writes started while waiting. A no-op when nothing is pending.

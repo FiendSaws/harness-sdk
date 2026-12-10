@@ -96,7 +96,7 @@ Configuration for the `add_memory` tool.
 
 -   `stores` - The writable stores the tool may write to, as store names or :class:`MemoryStore` instances. Omit to allow all writable stores.
 -   `wait_for_writes` - When `True` (default), wait for writes and return
--   \`\`\`{“stored”\` - …}`(or surface a failure to the model). When`False`, fire-and-forget: return` {“accepted”: …}“ once writes are dispatched; per-store failures are logged.
+-   \`\`\`{“stored” `- ...}`` (or surface a failure to the model). When ``False``, fire-and-forget: return ``\{"accepted": ...}`` once writes are dispatched; per-store failures are logged. Synchronous entry points such as ``Agent(...)`` wait for these writes before returning, and :meth:`MemoryManager.flush\` waits for them at shutdown.
 
 ## InjectionQueryContext
 
@@ -105,7 +105,7 @@ Configuration for the `add_memory` tool.
 class InjectionQueryContext()
 ```
 
-Defined in: [src/strands/memory/types.py:121](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L121)
+Defined in: [src/strands/memory/types.py:123](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L123)
 
 Context passed to :attr:`MemoryInjectionConfig.query`.
 
@@ -120,7 +120,7 @@ Context passed to :attr:`MemoryInjectionConfig.query`.
 class InjectionFormatContext()
 ```
 
-Defined in: [src/strands/memory/types.py:132](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L132)
+Defined in: [src/strands/memory/types.py:134](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L134)
 
 Context passed to :attr:`MemoryInjectionConfig.format`.
 
@@ -134,7 +134,7 @@ Context passed to :attr:`MemoryInjectionConfig.format`.
 class InjectionQueryCallback(Protocol)
 ```
 
-Defined in: [src/strands/memory/types.py:142](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L142)
+Defined in: [src/strands/memory/types.py:144](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L144)
 
 Derives the injection search query from the current conversation.
 
@@ -146,7 +146,7 @@ Implemented by a plain function as well — the `**kwargs` tail lets the calling
 def __call__(context: InjectionQueryContext, **kwargs: Any) -> str | None
 ```
 
-Defined in: [src/strands/memory/types.py:149](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L149)
+Defined in: [src/strands/memory/types.py:151](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L151)
 
 Return the search query, or `None`/`""` to skip injection this call.
 
@@ -156,7 +156,7 @@ Return the search query, or `None`/`""` to skip injection this call.
 class InjectionFormatCallback(Protocol)
 ```
 
-Defined in: [src/strands/memory/types.py:154](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L154)
+Defined in: [src/strands/memory/types.py:156](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L156)
 
 Renders retrieved memory entries into the injected text.
 
@@ -168,7 +168,7 @@ Implemented by a plain function as well — the `**kwargs` tail lets the calling
 def __call__(context: InjectionFormatContext, **kwargs: Any) -> str
 ```
 
-Defined in: [src/strands/memory/types.py:161](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L161)
+Defined in: [src/strands/memory/types.py:163](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L163)
 
 Return the text to inject for the given entries.
 
@@ -178,7 +178,7 @@ Return the text to inject for the given entries.
 class MemoryInjectionConfig(InjectionConfig)
 ```
 
-Defined in: [src/strands/memory/types.py:173](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L173)
+Defined in: [src/strands/memory/types.py:175](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L175)
 
 Configuration for memory context injection.
 
@@ -196,7 +196,7 @@ Extends the generic :class:`~strands.injection.InjectionConfig` (which carries `
 class MemoryManagerConfig(TypedDict)
 ```
 
-Defined in: [src/strands/memory/types.py:206](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L206)
+Defined in: [src/strands/memory/types.py:208](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L208)
 
 Configuration for the `MemoryManager`, mirroring the constructor kwargs.
 
@@ -213,7 +213,7 @@ Configuration for the `MemoryManager`, mirroring the constructor kwargs.
 class MemoryStoreConfig(TypedDict)
 ```
 
-Defined in: [src/strands/memory/types.py:226](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L226)
+Defined in: [src/strands/memory/types.py:228](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L228)
 
 Declarative identity and behavior fields a store is configured with.
 
@@ -231,7 +231,7 @@ Declarative identity and behavior fields a store is configured with.
 class MemoryStore(Protocol)
 ```
 
-Defined in: [src/strands/memory/types.py:263](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L263)
+Defined in: [src/strands/memory/types.py:265](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L265)
 
 Runtime contract for a memory store backend.
 
@@ -252,7 +252,7 @@ async def search(query: str,
                  options: SearchOptions | None = None) -> list[MemoryEntry]
 ```
 
-Defined in: [src/strands/memory/types.py:284](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L284)
+Defined in: [src/strands/memory/types.py:286](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L286)
 
 Search the store for entries matching the query, ordered by relevance.
 
@@ -262,7 +262,7 @@ Search the store for entries matching the query, ordered by relevance.
 async def add(content: str, metadata: Metadata | None = None) -> Any
 ```
 
-Defined in: [src/strands/memory/types.py:295](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L295)
+Defined in: [src/strands/memory/types.py:297](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L297)
 
 Add a single piece of content to the store.
 
@@ -275,7 +275,7 @@ async def add_messages(messages: list[Message],
                        context: AddMessagesContext | None = None) -> Any
 ```
 
-Defined in: [src/strands/memory/types.py:304](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L304)
+Defined in: [src/strands/memory/types.py:306](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L306)
 
 Ingest a batch of conversation messages, preserving role structure.
 
@@ -287,7 +287,7 @@ The sink for extraction without a client-side extractor: the manager hands the f
 async def initialize() -> None
 ```
 
-Defined in: [src/strands/memory/types.py:313](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L313)
+Defined in: [src/strands/memory/types.py:315](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L315)
 
 Perform async setup that must succeed before the agent runs.
 
@@ -299,6 +299,6 @@ Called by the `MemoryManager` during `init_agent`. Stores that require remote re
 def get_tools() -> list[AgentTool]
 ```
 
-Defined in: [src/strands/memory/types.py:321](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L321)
+Defined in: [src/strands/memory/types.py:323](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/types.py#L323)
 
 Return store-specific tools to register alongside the manager’s tools.

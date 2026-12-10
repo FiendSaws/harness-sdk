@@ -1,4 +1,4 @@
-Defined in: [src/memory/types.ts:228](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L228)
+Defined in: [src/memory/types.ts:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L229)
 
 Configuration for memory context injection.
 
@@ -42,7 +42,7 @@ When injection runs. An [InjectionTrigger](/docs/api/typescript/InjectionTrigger
 maxEntries?: number;
 ```
 
-Defined in: [src/memory/types.ts:241](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L241)
+Defined in: [src/memory/types.ts:242](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L242)
 
 Maximum number of entries to retrieve and inject per model call.
 
@@ -64,7 +64,7 @@ With multiple stores, results are concatenated in store-registration order with 
 query?: (context) => string;
 ```
 
-Defined in: [src/memory/types.ts:249](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L249)
+Defined in: [src/memory/types.ts:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L250)
 
 Derives the search query from the current conversation. Return `undefined` or an empty string to skip injection for this call. A callback that throws fails open (injection is skipped).
 
@@ -89,7 +89,7 @@ Defaults to an adaptive query: the latest user message’s text on a user turn, 
 format?: (context) => string;
 ```
 
-Defined in: [src/memory/types.ts:259](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L259)
+Defined in: [src/memory/types.ts:260](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L260)
 
 Renders retrieved entries into the injected text. A callback that throws fails open (injection is skipped).
 

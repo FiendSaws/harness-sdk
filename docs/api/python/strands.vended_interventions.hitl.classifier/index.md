@@ -9,7 +9,7 @@ The LLM classifier uses an inner agent with structured output; the decision mode
 class ClassifierResult()
 ```
 
-Defined in: [src/strands/vended\_interventions/hitl/classifier.py:27](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L27)
+Defined in: [src/strands/vended\_interventions/hitl/classifier.py:28](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L28)
 
 Result from a classifier evaluation.
 
@@ -20,7 +20,7 @@ Result from a classifier evaluation.
 class HumanInTheLoopClassifier(Protocol)
 ```
 
-Defined in: [src/strands/vended\_interventions/hitl/classifier.py:35](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L35)
+Defined in: [src/strands/vended\_interventions/hitl/classifier.py:36](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L36)
 
 Callable (sync or async) that decides whether a tool call requires human approval.
 
@@ -31,7 +31,7 @@ def __call__(event: BeforeToolCallEvent,
              **kwargs: Any) -> ClassifierResult | Awaitable[ClassifierResult]
 ```
 
-Defined in: [src/strands/vended\_interventions/hitl/classifier.py:38](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L38)
+Defined in: [src/strands/vended\_interventions/hitl/classifier.py:39](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L39)
 
 Evaluate whether a tool call requires human approval.
 
@@ -51,7 +51,7 @@ ClassifierResult indicating whether approval is required.
 class LLMClassifierConfig()
 ```
 
-Defined in: [src/strands/vended\_interventions/hitl/classifier.py:52](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L52)
+Defined in: [src/strands/vended\_interventions/hitl/classifier.py:53](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_interventions/hitl/classifier.py#L53)
 
 Configuration for the built-in LLM risk classifier.
 
@@ -59,7 +59,7 @@ Kept for backwards compatibility. Prefer passing a `DecisionModel` as the classi
 
 **Arguments**:
 
--   `system_prompt` - Risk criteria prompt. Defaults to a general-purpose risk prompt.
+-   `system_prompt` - Risk criteria prompt. Defaults to a general-purpose risk prompt. A rule marking the tool call as data is always appended.
 -   `model` - Model for risk evaluation. Resolution order: this `model` > `agent.aux_model`
     
     > `agent.model`.

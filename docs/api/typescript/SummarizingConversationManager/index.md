@@ -1,8 +1,12 @@
-Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:77](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L77)
+Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:81](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L81)
 
 Implements a summarization strategy for managing conversation history.
 
 When a [ContextWindowOverflowError](/docs/api/typescript/ContextWindowOverflowError/index.md) occurs, this manager summarizes the oldest messages using a model call and replaces them with a single summary message, preserving context that would otherwise be lost.
+
+## Deprecated
+
+Removed in v2.0.0. Pass `contextManager: 'auto'` to the Agent, or a `ContextManager` built from `Offload.summarize` strategies. See [the migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/#migrating-to-the-strategy-api).
 
 ## Extends
 
@@ -16,7 +20,7 @@ When a [ContextWindowOverflowError](/docs/api/typescript/ContextWindowOverflowEr
 new SummarizingConversationManager(config?): SummarizingConversationManager;
 ```
 
-Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:87](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L87)
+Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:91](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L91)
 
 #### Parameters
 
@@ -34,13 +38,13 @@ Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:87](ht
 
 ## Properties
 
-### \_compressionThreshold
+### ~\_compressionThreshold~
 
 ```ts
 protected readonly _compressionThreshold: number;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:117](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L117)
+Defined in: [src/conversation-manager/conversation-manager.ts:129](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L129)
 
 #### Inherited from
 
@@ -48,13 +52,13 @@ Defined in: [src/conversation-manager/conversation-manager.ts:117](https://githu
 
 ---
 
-### name
+### ~name~
 
 ```ts
 readonly name: "strands:summarizing-conversation-manager" = 'strands:summarizing-conversation-manager';
 ```
 
-Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:78](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L78)
+Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:82](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L82)
 
 A stable string identifier for this conversation manager.
 
@@ -64,13 +68,13 @@ A stable string identifier for this conversation manager.
 
 ## Methods
 
-### initAgent()
+### ~initAgent()~
 
 ```ts
 initAgent(agent): void;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:171](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L171)
+Defined in: [src/conversation-manager/conversation-manager.ts:183](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L183)
 
 Initialize the conversation manager with the agent instance.
 
@@ -97,13 +101,13 @@ Subclasses that override `initAgent` MUST call `super.initAgent(agent)` to prese
 
 ---
 
-### reduce()
+### ~reduce()~
 
 ```ts
 reduce(options): Promise<boolean>;
 ```
 
-Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:112](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L112)
+Defined in: [src/conversation-manager/summarizing-conversation-manager.ts:116](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/summarizing-conversation-manager.ts#L116)
 
 Reduce the conversation history by summarizing older messages.
 

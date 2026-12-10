@@ -19,7 +19,7 @@ See [https://platform.claude.com/docs/en/build-with-claude/mid-conversation-syst
 class AnthropicModel(Model)
 ```
 
-Defined in: [src/strands/models/anthropic.py:234](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L234)
+Defined in: [src/strands/models/anthropic.py:242](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L242)
 
 Anthropic model provider implementation.
 
@@ -29,7 +29,7 @@ Anthropic model provider implementation.
 class AnthropicConfig(BaseModelConfig)
 ```
 
-Defined in: [src/strands/models/anthropic.py:254](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L254)
+Defined in: [src/strands/models/anthropic.py:262](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L262)
 
 Configuration options for Anthropic models.
 
@@ -52,7 +52,7 @@ def __init__(*,
              **model_config: Unpack[AnthropicConfig])
 ```
 
-Defined in: [src/strands/models/anthropic.py:292](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L292)
+Defined in: [src/strands/models/anthropic.py:300](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L300)
 
 Initialize provider instance.
 
@@ -73,7 +73,7 @@ Initialize provider instance.
 def update_config(**model_config: Unpack[AnthropicConfig]) -> None
 ```
 
-Defined in: [src/strands/models/anthropic.py:330](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L330)
+Defined in: [src/strands/models/anthropic.py:339](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L339)
 
 Update the Anthropic model configuration with the provided arguments.
 
@@ -93,7 +93,7 @@ Update the Anthropic model configuration with the provided arguments.
 def model_info() -> ModelInfo
 ```
 
-Defined in: [src/strands/models/anthropic.py:351](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L351)
+Defined in: [src/strands/models/anthropic.py:361](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L361)
 
 Everything the SDK knows about the configured model, with `temporary_messages` on for supported Claude.
 
@@ -106,7 +106,7 @@ Everything the SDK knows about the configured model, with `temporary_messages` o
 def get_config() -> AnthropicConfig
 ```
 
-Defined in: [src/strands/models/anthropic.py:376](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L376)
+Defined in: [src/strands/models/anthropic.py:386](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L386)
 
 Get the Anthropic model configuration, with `max_tokens` resolved when it was not set.
 
@@ -130,7 +130,7 @@ def format_request(
 ) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/anthropic.py:754](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L754)
+Defined in: [src/strands/models/anthropic.py:771](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L771)
 
 Format an Anthropic streaming request.
 
@@ -158,7 +158,7 @@ An Anthropic streaming request.
 def format_chunk(event: dict[str, Any]) -> StreamEvent
 ```
 
-Defined in: [src/strands/models/anthropic.py:1080](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1080)
+Defined in: [src/strands/models/anthropic.py:1099](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1099)
 
 Format the Anthropic response events into standardized message chunks.
 
@@ -185,7 +185,7 @@ async def count_tokens(
         system_prompt_content: list[SystemContentBlock] | None = None) -> int
 ```
 
-Defined in: [src/strands/models/anthropic.py:1208](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1208)
+Defined in: [src/strands/models/anthropic.py:1227](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1227)
 
 Count tokens using Anthropic’s native count\_tokens API.
 
@@ -216,7 +216,7 @@ async def stream(messages: Messages,
                  **kwargs: Any) -> AsyncGenerator[StreamEvent, None]
 ```
 
-Defined in: [src/strands/models/anthropic.py:1261](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1261)
+Defined in: [src/strands/models/anthropic.py:1280](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1280)
 
 Stream conversation with the Anthropic model.
 
@@ -259,7 +259,7 @@ async def summarize(messages: Messages,
                     **kwargs: Any) -> SummarizeResult
 ```
 
-Defined in: [src/strands/models/anthropic.py:1464](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1464)
+Defined in: [src/strands/models/anthropic.py:1489](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1489)
 
 Summarize `messages` with Anthropic on-demand compaction.
 
@@ -291,7 +291,7 @@ async def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/anthropic.py:1600](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1600)
+Defined in: [src/strands/models/anthropic.py:1625](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/anthropic.py#L1625)
 
 Get structured output from the model.
 

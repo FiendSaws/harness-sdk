@@ -9,7 +9,7 @@ tail -n 50 "${STASH_DATA_ROOT:-$HOME/.stash}"/logs/daemon/*.log
 
 Outside AgentCore Runtime, the data root is `$STASH_DATA_ROOT` when set, or `$HOME/.stash` by default. Runtime uses the data root of its session. See [Deploy on AgentCore Runtime](/docs/user-guide/stash/integrations/agentcore-runtime/index.md).
 
-The `/stash-diagnose` agent skill runs these checks for you in Claude Code, Codex, or Kiro, and offers each fix. It’s in [`skills/`](https://github.com/strands-agents/stash/tree/d2de98fba4345284281092560f797ddce5f58e86/skills).
+The `/stash-diagnose` agent skill runs these checks for you in Claude Code, Codex, or Kiro, and offers each fix. It’s in [`skills/`](https://github.com/strands-agents/stash/tree/4605dd9e2a94579f1f2a9de9be42dda605176921/skills).
 
 ## The mount
 

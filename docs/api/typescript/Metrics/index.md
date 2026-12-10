@@ -1,4 +1,4 @@
-Defined in: [src/models/streaming.ts:540](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L540)
+Defined in: [src/models/streaming.ts:557](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L557)
 
 Performance metrics for a model invocation.
 
@@ -10,7 +10,7 @@ Performance metrics for a model invocation.
 latencyMs: number;
 ```
 
-Defined in: [src/models/streaming.ts:544](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L544)
+Defined in: [src/models/streaming.ts:561](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L561)
 
 Latency in milliseconds.
 
@@ -22,6 +22,6 @@ Latency in milliseconds.
 timeToFirstByteMs?: number;
 ```
 
-Defined in: [src/models/streaming.ts:550](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L550)
+Defined in: [src/models/streaming.ts:567](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L567)
 
 Time to first byte in milliseconds. Latency from sending the model request to receiving the first content chunk.

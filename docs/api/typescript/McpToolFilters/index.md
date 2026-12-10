@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:104](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L104)
+Defined in: [src/mcp/client.ts:107](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L107)
 
 Filters controlling which MCP tools a client exposes.
 
@@ -10,7 +10,7 @@ Filters controlling which MCP tools a client exposes.
 allowed?: McpToolMatcher[];
 ```
 
-Defined in: [src/mcp/client.ts:106](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L106)
+Defined in: [src/mcp/client.ts:109](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L109)
 
 When present, only tools matching at least one matcher are exposed.
 
@@ -22,6 +22,6 @@ When present, only tools matching at least one matcher are exposed.
 rejected?: McpToolMatcher[];
 ```
 
-Defined in: [src/mcp/client.ts:108](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L108)
+Defined in: [src/mcp/client.ts:111](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L111)
 
 Tools matching at least one matcher are excluded, even when also allowed.

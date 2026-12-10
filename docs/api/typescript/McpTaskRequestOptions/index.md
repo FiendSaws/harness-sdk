@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:246](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L246)
+Defined in: [src/mcp/client.ts:249](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L249)
 
 Options for an explicit SEP-2663 lifecycle request.
 
@@ -10,7 +10,7 @@ Options for an explicit SEP-2663 lifecycle request.
 signal?: AbortSignal;
 ```
 
-Defined in: [src/mcp/client.ts:248](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L248)
+Defined in: [src/mcp/client.ts:251](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L251)
 
 AbortSignal to cancel the lifecycle request.
 
@@ -22,6 +22,6 @@ AbortSignal to cancel the lifecycle request.
 timeoutMs?: number;
 ```
 
-Defined in: [src/mcp/client.ts:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L250)
+Defined in: [src/mcp/client.ts:253](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L253)
 
 Overrides the configured per-request timeout in milliseconds.

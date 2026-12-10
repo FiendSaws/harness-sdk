@@ -275,6 +275,7 @@ Model Retrying: When `retry` is set to True by a hook callback, the agent will d
 -   `invocation_state` - State and configuration passed through the agent invocation. This can include shared context for multi-agent coordination, request tracking, and dynamic configuration.
 -   `stop_response` - The model response data if invocation was successful, None if failed.
 -   `exception` - Exception if the model invocation failed, None if successful.
+-   `attempt_count` - 1-based count of model attempts in the current turn, including retries requested by any hook and the event loop’s retry of a `tool_use` stop with no `toolUse` block. Resets to 1 when model routing switches candidates.
 -   `retry` - Whether to retry the model invocation. Can be set by hook callbacks to trigger a retry. When True, the current response is discarded and the model is called again. Defaults to False.
 
 ## ModelStopResponse
@@ -284,7 +285,7 @@ Model Retrying: When `retry` is set to True by a hook callback, the agent will d
 class ModelStopResponse()
 ```
 
-Defined in: [src/strands/hooks/events.py:384](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L384)
+Defined in: [src/strands/hooks/events.py:387](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L387)
 
 Model response data from successful invocation.
 
@@ -300,7 +301,7 @@ Model response data from successful invocation.
 def should_reverse_callbacks() -> bool
 ```
 
-Defined in: [src/strands/hooks/events.py:404](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L404)
+Defined in: [src/strands/hooks/events.py:417](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L417)
 
 True to invoke callbacks in reverse order.
 
@@ -311,7 +312,7 @@ True to invoke callbacks in reverse order.
 class MultiAgentInitializedEvent(BaseHookEvent)
 ```
 
-Defined in: [src/strands/hooks/events.py:411](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L411)
+Defined in: [src/strands/hooks/events.py:424](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L424)
 
 Event triggered when multi-agent orchestrator initialized.
 
@@ -327,7 +328,7 @@ Event triggered when multi-agent orchestrator initialized.
 class BeforeNodeCallEvent(BaseHookEvent, _Interruptible)
 ```
 
-Defined in: [src/strands/hooks/events.py:424](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L424)
+Defined in: [src/strands/hooks/events.py:437](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L437)
 
 Event triggered before individual node execution starts.
 
@@ -345,7 +346,7 @@ Event triggered before individual node execution starts.
 class AfterNodeCallEvent(BaseHookEvent)
 ```
 
-Defined in: [src/strands/hooks/events.py:460](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L460)
+Defined in: [src/strands/hooks/events.py:473](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L473)
 
 Event triggered after individual node execution completes.
 
@@ -362,7 +363,7 @@ Event triggered after individual node execution completes.
 def should_reverse_callbacks() -> bool
 ```
 
-Defined in: [src/strands/hooks/events.py:474](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L474)
+Defined in: [src/strands/hooks/events.py:487](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L487)
 
 True to invoke callbacks in reverse order.
 
@@ -373,7 +374,7 @@ True to invoke callbacks in reverse order.
 class BeforeMultiAgentInvocationEvent(BaseHookEvent)
 ```
 
-Defined in: [src/strands/hooks/events.py:480](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L480)
+Defined in: [src/strands/hooks/events.py:493](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L493)
 
 Event triggered before orchestrator execution starts.
 
@@ -389,7 +390,7 @@ Event triggered before orchestrator execution starts.
 class AfterMultiAgentInvocationEvent(BaseHookEvent)
 ```
 
-Defined in: [src/strands/hooks/events.py:493](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L493)
+Defined in: [src/strands/hooks/events.py:506](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L506)
 
 Event triggered after orchestrator execution completes.
 
@@ -405,6 +406,6 @@ Event triggered after orchestrator execution completes.
 def should_reverse_callbacks() -> bool
 ```
 
-Defined in: [src/strands/hooks/events.py:505](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L505)
+Defined in: [src/strands/hooks/events.py:518](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/hooks/events.py#L518)
 
 True to invoke callbacks in reverse order.

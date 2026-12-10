@@ -29,7 +29,7 @@ Chat completions interface.
 class OpenAIModel(Model)
 ```
 
-Defined in: [src/strands/models/openai.py:93](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L93)
+Defined in: [src/strands/models/openai.py:111](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L111)
 
 OpenAI model provider implementation.
 
@@ -39,7 +39,7 @@ OpenAI model provider implementation.
 class OpenAIConfig(BaseModelConfig)
 ```
 
-Defined in: [src/strands/models/openai.py:98](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L98)
+Defined in: [src/strands/models/openai.py:116](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L116)
 
 Configuration options for OpenAI models.
 
@@ -59,7 +59,7 @@ def __init__(client: Client | None = None,
              **model_config: Unpack[OpenAIConfig]) -> None
 ```
 
-Defined in: [src/strands/models/openai.py:119](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L119)
+Defined in: [src/strands/models/openai.py:137](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L137)
 
 Initialize provider instance.
 
@@ -86,7 +86,7 @@ Initialize provider instance.
 def update_config(**model_config: Unpack[OpenAIConfig]) -> None
 ```
 
-Defined in: [src/strands/models/openai.py:189](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L189)
+Defined in: [src/strands/models/openai.py:207](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L207)
 
 Update the OpenAI model configuration with the provided arguments.
 
@@ -101,7 +101,7 @@ Update the OpenAI model configuration with the provided arguments.
 def get_config() -> OpenAIConfig
 ```
 
-Defined in: [src/strands/models/openai.py:199](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L199)
+Defined in: [src/strands/models/openai.py:217](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L217)
 
 Get the OpenAI model configuration.
 
@@ -117,7 +117,7 @@ The OpenAI model configuration.
 def model_info() -> ModelInfo
 ```
 
-Defined in: [src/strands/models/openai.py:211](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L211)
+Defined in: [src/strands/models/openai.py:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L229)
 
 Reports server-side summary as off, which a `model_info` override still wins over.
 
@@ -131,7 +131,7 @@ def format_request_message_content(cls, content: ContentBlock,
                                    **kwargs: Any) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/openai.py:219](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L219)
+Defined in: [src/strands/models/openai.py:237](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L237)
 
 Format an OpenAI compatible content block.
 
@@ -156,7 +156,7 @@ def format_request_message_tool_call(cls, tool_use: ToolUse,
                                      **kwargs: Any) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/openai.py:262](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L262)
+Defined in: [src/strands/models/openai.py:280](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L280)
 
 Format an OpenAI compatible tool call.
 
@@ -177,7 +177,7 @@ def format_request_tool_message(cls, tool_result: ToolResult,
                                 **kwargs: Any) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/openai.py:282](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L282)
+Defined in: [src/strands/models/openai.py:300](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L300)
 
 Format an OpenAI compatible tool message.
 
@@ -203,7 +203,7 @@ def format_request_messages(cls,
                             **kwargs: Any) -> list[dict[str, Any]]
 ```
 
-Defined in: [src/strands/models/openai.py:517](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L517)
+Defined in: [src/strands/models/openai.py:565](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L565)
 
 Format an OpenAI compatible messages array.
 
@@ -232,7 +232,7 @@ def format_request(messages: Messages,
                    **kwargs: Any) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/openai.py:541](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L541)
+Defined in: [src/strands/models/openai.py:589](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L589)
 
 Format an OpenAI compatible chat streaming request.
 
@@ -260,7 +260,7 @@ An OpenAI compatible chat streaming request.
 def format_chunk(event: dict[str, Any], **kwargs: Any) -> StreamEvent
 ```
 
-Defined in: [src/strands/models/openai.py:610](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L610)
+Defined in: [src/strands/models/openai.py:658](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L658)
 
 Format an OpenAI response event into a standardized message chunk.
 
@@ -290,7 +290,7 @@ async def stream(messages: Messages,
                  **kwargs: Any) -> AsyncGenerator[StreamEvent, None]
 ```
 
-Defined in: [src/strands/models/openai.py:765](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L765)
+Defined in: [src/strands/models/openai.py:813](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L813)
 
 Stream conversation with the OpenAI model.
 
@@ -323,7 +323,7 @@ async def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/openai.py:916](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L916)
+Defined in: [src/strands/models/openai.py:1072](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/openai.py#L1072)
 
 Get structured output from the model.
 

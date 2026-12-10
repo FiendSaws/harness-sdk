@@ -1,4 +1,4 @@
-Defined in: [src/errors.ts:104](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L104)
+Defined in: [src/errors.ts:106](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L106)
 
 Error thrown when attempting to invoke an agent that is already processing an invocation.
 
@@ -16,7 +16,7 @@ This error indicates that invoke() or stream() was called while the agent is alr
 new ConcurrentInvocationError(message): ConcurrentInvocationError;
 ```
 
-Defined in: [src/errors.ts:110](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L110)
+Defined in: [src/errors.ts:112](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L112)
 
 Creates a new ConcurrentInvocationError.
 

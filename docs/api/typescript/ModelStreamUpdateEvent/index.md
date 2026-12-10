@@ -1,4 +1,4 @@
-Defined in: [src/hooks/events.ts:575](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L575)
+Defined in: [src/hooks/events.ts:584](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L584)
 
 Event triggered for each streaming event from the model. Wraps a [ModelStreamEvent](/docs/api/typescript/ModelStreamEvent/index.md) (transient streaming delta) during model inference. Completed content blocks are handled separately by [ContentBlockEvent](/docs/api/typescript/ContentBlockEvent/index.md) because they represent different granularities: partial deltas vs fully assembled results.
 
@@ -14,7 +14,7 @@ Event triggered for each streaming event from the model. Wraps a [ModelStreamEve
 new ModelStreamUpdateEvent(data): ModelStreamUpdateEvent;
 ```
 
-Defined in: [src/hooks/events.ts:581](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L581)
+Defined in: [src/hooks/events.ts:590](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L590)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ The request this event belongs to (`undefined` outside one); pass it to [InvokeO
 readonly type: "modelStreamUpdateEvent";
 ```
 
-Defined in: [src/hooks/events.ts:576](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L576)
+Defined in: [src/hooks/events.ts:585](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L585)
 
 ---
 
@@ -64,7 +64,7 @@ Defined in: [src/hooks/events.ts:576](https://github.com/strands-agents/harness-
 readonly agent: LocalAgent;
 ```
 
-Defined in: [src/hooks/events.ts:577](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L577)
+Defined in: [src/hooks/events.ts:586](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L586)
 
 ---
 
@@ -74,7 +74,7 @@ Defined in: [src/hooks/events.ts:577](https://github.com/strands-agents/harness-
 readonly event: ModelStreamEvent;
 ```
 
-Defined in: [src/hooks/events.ts:578](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L578)
+Defined in: [src/hooks/events.ts:587](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L587)
 
 ---
 
@@ -84,7 +84,7 @@ Defined in: [src/hooks/events.ts:578](https://github.com/strands-agents/harness-
 readonly invocationState: InvocationState;
 ```
 
-Defined in: [src/hooks/events.ts:579](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L579)
+Defined in: [src/hooks/events.ts:588](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L588)
 
 ## Methods
 
@@ -94,7 +94,7 @@ Defined in: [src/hooks/events.ts:579](https://github.com/strands-agents/harness-
 toJSON(): Pick<ModelStreamUpdateEvent, "type" | "event">;
 ```
 
-Defined in: [src/hooks/events.ts:594](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L594)
+Defined in: [src/hooks/events.ts:603](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L603)
 
 Serializes for wire transport, excluding the agent reference and invocationState. Called automatically by JSON.stringify().
 

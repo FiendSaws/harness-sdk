@@ -99,6 +99,8 @@ Defined in: [src/strands/models/ollama.py:120](https://github.com/strands-agents
 
 Get the Ollama model configuration.
 
+When `context_window_limit` is not set explicitly, it resolves to `options["num_ctx"]`: the context size the Ollama server allocates for each request, which depends on deployment config rather than the model ID.
+
 **Returns**:
 
 The Ollama model configuration.
@@ -111,7 +113,7 @@ def format_request(messages: Messages,
                    system_prompt: str | None = None) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/ollama.py:208](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L208)
+Defined in: [src/strands/models/ollama.py:219](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L219)
 
 Format an Ollama chat streaming request.
 
@@ -135,7 +137,7 @@ An Ollama chat streaming request.
 def format_chunk(event: dict[str, Any]) -> StreamEvent
 ```
 
-Defined in: [src/strands/models/ollama.py:264](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L264)
+Defined in: [src/strands/models/ollama.py:275](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L275)
 
 Format the Ollama response events into standardized message chunks.
 
@@ -163,7 +165,7 @@ async def stream(messages: Messages,
                  **kwargs: Any) -> AsyncGenerator[StreamEvent, None]
 ```
 
-Defined in: [src/strands/models/ollama.py:331](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L331)
+Defined in: [src/strands/models/ollama.py:345](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L345)
 
 Stream conversation with the Ollama model.
 
@@ -194,7 +196,7 @@ async def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/ollama.py:421](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L421)
+Defined in: [src/strands/models/ollama.py:435](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/ollama.py#L435)
 
 Get structured output from the model.
 

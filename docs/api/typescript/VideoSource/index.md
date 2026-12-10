@@ -10,6 +10,6 @@ type VideoSource =
 };
 ```
 
-Defined in: [src/types/media.ts:370](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L370)
+Defined in: [src/types/media.ts:394](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L394)
 
 Source for a video (Class version).

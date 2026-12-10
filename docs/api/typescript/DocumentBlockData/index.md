@@ -1,4 +1,4 @@
-Defined in: [src/types/media.ts:497](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L497)
+Defined in: [src/types/media.ts:521](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L521)
 
 Data for a document block.
 
@@ -10,7 +10,7 @@ Data for a document block.
 name: string;
 ```
 
-Defined in: [src/types/media.ts:501](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L501)
+Defined in: [src/types/media.ts:525](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L525)
 
 Document name.
 
@@ -19,10 +19,21 @@ Document name.
 ### format
 
 ```ts
-format: DocumentFormat;
+format:
+  | "pdf"
+  | "csv"
+  | "doc"
+  | "docx"
+  | "xls"
+  | "xlsx"
+  | "html"
+  | "txt"
+  | "md"
+  | "json"
+  | "xml";
 ```
 
-Defined in: [src/types/media.ts:506](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L506)
+Defined in: [src/types/media.ts:530](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L530)
 
 Document format.
 
@@ -34,7 +45,7 @@ Document format.
 source: DocumentSourceData;
 ```
 
-Defined in: [src/types/media.ts:511](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L511)
+Defined in: [src/types/media.ts:535](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L535)
 
 Document source.
 
@@ -48,7 +59,7 @@ citations?: {
 };
 ```
 
-Defined in: [src/types/media.ts:516](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L516)
+Defined in: [src/types/media.ts:540](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L540)
 
 Citation configuration.
 
@@ -66,6 +77,6 @@ enabled: boolean;
 context?: string;
 ```
 
-Defined in: [src/types/media.ts:521](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L521)
+Defined in: [src/types/media.ts:545](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/types/media.ts#L545)
 
 Context information for the document.

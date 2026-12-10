@@ -39,6 +39,8 @@ A schema is a type that derives `schemars::JsonSchema` and `serde::Deserialize`.
 
 Strands adds an instruction to the tool description telling the model to call the tool last, after any other tools it needs.
 
+If the agent already has a tool with that name, the call fails with an error before the model runs.
+
 ## Agent and call schemas
 
 A schema set when you create the agent applies to every call. A schema passed to a call applies to that call only and takes precedence over the agent’s schema.
@@ -446,7 +448,7 @@ The limit covers the whole request, like the other [invocation limits](/docs/use
 
 ### Python
 
-- [harness-sdk/strands-py/src/strands/tools/structured_output/structured_output_tool.py](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/structured_output/structured_output_tool.py)
+- [harness-sdk/strands-py/src/strands/tools/structured_output/_structured_output_tool.py](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/structured_output/_structured_output_tool.py)
 - [harness-sdk/strands-py/src/strands/event_loop/event_loop.py](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/event_loop/event_loop.py)
 - [harness-sdk/strands-py/src/strands/models/_native_output.py](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/_native_output.py)
 

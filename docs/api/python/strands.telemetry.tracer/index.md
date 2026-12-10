@@ -8,7 +8,7 @@ This module provides tracing capabilities using OpenTelemetry, enabling trace da
 class JSONEncoder(json.JSONEncoder)
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:36](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L36)
+Defined in: [src/strands/telemetry/tracer.py:48](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L48)
 
 Custom JSON encoder that handles non-serializable types.
 
@@ -18,7 +18,7 @@ Custom JSON encoder that handles non-serializable types.
 def encode(obj: Any) -> str
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:39](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L39)
+Defined in: [src/strands/telemetry/tracer.py:51](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L51)
 
 Recursively encode objects, preserving structure and only replacing unserializable values.
 
@@ -36,7 +36,7 @@ JSON string representation of the object
 class Tracer()
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:84](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L84)
+Defined in: [src/strands/telemetry/tracer.py:96](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L96)
 
 Handles OpenTelemetry tracing.
 
@@ -62,7 +62,7 @@ Sensitive attributes subject to the redaction policy are: `gen_ai.input.messages
 def __init__() -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:123](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L123)
+Defined in: [src/strands/telemetry/tracer.py:135](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L135)
 
 Initialize the tracer.
 
@@ -73,7 +73,7 @@ Initialize the tracer.
 def is_langfuse() -> bool
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:210](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L210)
+Defined in: [src/strands/telemetry/tracer.py:231](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L231)
 
 Check if Langfuse is configured as the OTLP endpoint.
 
@@ -89,7 +89,7 @@ def end_span_with_error(span: Span,
                         exception: Exception | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:335](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L335)
+Defined in: [src/strands/telemetry/tracer.py:356](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L356)
 
 End a span with error status.
 
@@ -106,7 +106,7 @@ def end_span_with_cancellation(span: Span,
                                cancellation: BaseException) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:349](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L349)
+Defined in: [src/strands/telemetry/tracer.py:370](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L370)
 
 End a span that was cancelled without marking it as success or failure.
 
@@ -131,7 +131,7 @@ def start_model_invoke_span(messages: Messages,
                             **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:420](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L420)
+Defined in: [src/strands/telemetry/tracer.py:441](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L441)
 
 Start a new span for a model invocation.
 
@@ -156,7 +156,7 @@ def end_model_invoke_span(span: Span, message: Message, usage: Usage,
                           metrics: Metrics, stop_reason: StopReason) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:461](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L461)
+Defined in: [src/strands/telemetry/tracer.py:482](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L482)
 
 End a model invocation span with results and metrics.
 
@@ -178,7 +178,7 @@ def start_tool_call_span(tool: ToolUse,
                          **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:521](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L521)
+Defined in: [src/strands/telemetry/tracer.py:545](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L545)
 
 Start a new span for a tool call.
 
@@ -201,7 +201,7 @@ def end_tool_call_span(span: Span,
                        error: Exception | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:597](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L597)
+Defined in: [src/strands/telemetry/tracer.py:624](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L624)
 
 End a tool call span with results.
 
@@ -222,7 +222,7 @@ def start_event_loop_cycle_span(
         **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:657](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L657)
+Defined in: [src/strands/telemetry/tracer.py:684](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L684)
 
 Start a new span for an event loop cycle.
 
@@ -247,7 +247,7 @@ def end_event_loop_cycle_span(
         tool_result_message: Message | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:698](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L698)
+Defined in: [src/strands/telemetry/tracer.py:725](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L725)
 
 End an event loop cycle span with results.
 
@@ -272,7 +272,7 @@ def start_agent_span(messages: Messages,
                      **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:745](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L745)
+Defined in: [src/strands/telemetry/tracer.py:774](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L774)
 
 Start a new span for an agent invocation.
 
@@ -300,7 +300,7 @@ def end_agent_span(span: Span,
                    error: Exception | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:816](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L816)
+Defined in: [src/strands/telemetry/tracer.py:845](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L845)
 
 End an agent span with results and metrics.
 
@@ -320,7 +320,7 @@ def start_multiagent_span(
 ) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:911](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L911)
+Defined in: [src/strands/telemetry/tracer.py:940](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L940)
 
 Start a new span for swarm invocation.
 
@@ -330,7 +330,7 @@ Start a new span for swarm invocation.
 def end_swarm_span(span: Span, result: str | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:949](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L949)
+Defined in: [src/strands/telemetry/tracer.py:978](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L978)
 
 End a swarm span with results.
 
@@ -347,7 +347,7 @@ def start_memory_search_span(query: str,
                              **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1013](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1013)
+Defined in: [src/strands/telemetry/tracer.py:1042](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1042)
 
 Start a new span for a memory search.
 
@@ -375,7 +375,7 @@ def end_memory_search_span(span: Span,
                            error: Exception | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1054](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1054)
+Defined in: [src/strands/telemetry/tracer.py:1083](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1083)
 
 End a memory search span with results.
 
@@ -398,7 +398,7 @@ def start_memory_add_span(content: str,
                           **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1099](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1099)
+Defined in: [src/strands/telemetry/tracer.py:1128](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1128)
 
 Start a new span for a memory add.
 
@@ -425,7 +425,7 @@ def end_memory_add_span(span: Span,
                         error: Exception | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1138](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1138)
+Defined in: [src/strands/telemetry/tracer.py:1167](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1167)
 
 End a memory add span.
 
@@ -446,7 +446,7 @@ def start_memory_inject_span(max_entries: int | None = None,
                              **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1157](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1157)
+Defined in: [src/strands/telemetry/tracer.py:1186](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1186)
 
 Start a new span for memory context injection.
 
@@ -470,7 +470,7 @@ def end_memory_inject_span(span: Span,
                            format_error: bool = False) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1184](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1184)
+Defined in: [src/strands/telemetry/tracer.py:1213](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1213)
 
 End a memory injection span.
 
@@ -494,7 +494,7 @@ def start_memory_extract_span(store_name: str,
                               **kwargs: Any) -> Span
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1214](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1214)
+Defined in: [src/strands/telemetry/tracer.py:1243](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1243)
 
 Start a new root span for a background memory extraction.
 
@@ -521,7 +521,7 @@ def end_memory_extract_span(span: Span,
                             error: Exception | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1264](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1264)
+Defined in: [src/strands/telemetry/tracer.py:1293](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1293)
 
 End a memory extraction span.
 
@@ -537,7 +537,7 @@ End a memory extraction span.
 def get_tracer() -> Tracer
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1457](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1457)
+Defined in: [src/strands/telemetry/tracer.py:1507](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1507)
 
 Get or create the global tracer.
 
@@ -551,7 +551,7 @@ The global tracer instance.
 def serialize(obj: Any) -> str
 ```
 
-Defined in: [src/strands/telemetry/tracer.py:1471](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1471)
+Defined in: [src/strands/telemetry/tracer.py:1521](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/tracer.py#L1521)
 
 Serialize an object to JSON with consistent settings.
 

@@ -3,12 +3,21 @@ Repository session manager implementation.
 ## RepositorySessionManager
 
 ```python
+@deprecated(
+    "RepositorySessionManager is deprecated and will be removed in v2.0.0. "
+    "Use SnapshotSessionManager instead; implement a custom Storage backend rather than a "
+    "SessionRepository. See the migration guide: "
+    "https://strandsagents.com/docs/user-guide/sdk/agents/migrate-repository-sessions/",
+    category=None,
+)
 class RepositorySessionManager(SessionManager[LocalAgent])
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:28](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L28)
+Defined in: [src/strands/session/repository\_session\_manager.py:37](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L37)
 
 Session manager for persisting agents in a SessionRepository.
+
+Deprecated: This class will be removed in v2.0.0. Use :class:`~strands.session.snapshot_session_manager.SnapshotSessionManager` instead, implementing a custom `Storage` backend rather than a `SessionRepository`. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/agents/migrate-repository-sessions/) for migration steps.
 
 This manager uses a :class:`SessionRepository` (a structured per-message CRUD interface), not the unified :class:`~strands.storage.storage.Storage` protocol. It does not resolve from the agent-level `storage` parameter. For snapshot-based persistence that integrates with agent-level storage, use :class:`~strands.session.snapshot_session_manager.SnapshotSessionManager`.
 
@@ -21,7 +30,7 @@ def __init__(session_id: str, session_repository: SessionRepository,
              **kwargs: Any)
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:42](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L42)
+Defined in: [src/strands/session/repository\_session\_manager.py:57](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L57)
 
 Initialize the RepositorySessionManager.
 
@@ -40,7 +49,7 @@ def append_message(message: Message, agent: "LocalAgent",
                    **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:83](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L83)
+Defined in: [src/strands/session/repository\_session\_manager.py:108](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L108)
 
 Append a message to the agent’s session.
 
@@ -57,7 +66,7 @@ def redact_latest_message(redact_message: Message, agent: "LocalAgent",
                           **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:103](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L103)
+Defined in: [src/strands/session/repository\_session\_manager.py:128](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L128)
 
 Redact the stored message that holds `redact_message`.
 
@@ -75,7 +84,7 @@ A stored message holds it when it is the same object or has the same tracking id
 def sync_agent(agent: "LocalAgent", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:139](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L139)
+Defined in: [src/strands/session/repository\_session\_manager.py:164](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L164)
 
 Serialize and update the agent into the session repository.
 
@@ -92,7 +101,7 @@ For Agent, only updates if state or internal state has changed. Other LocalAgent
 def initialize(agent: "LocalAgent", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:230](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L230)
+Defined in: [src/strands/session/repository\_session\_manager.py:255](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L255)
 
 Initialize an agent with a session.
 
@@ -107,7 +116,7 @@ Initialize an agent with a session.
 def sync_multi_agent(source: "MultiAgentBase", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:406](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L406)
+Defined in: [src/strands/session/repository\_session\_manager.py:431](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L431)
 
 Serialize and update the multi-agent state into the session repository.
 
@@ -122,7 +131,7 @@ Serialize and update the multi-agent state into the session repository.
 def initialize_multi_agent(source: "MultiAgentBase", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/session/repository\_session\_manager.py:415](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L415)
+Defined in: [src/strands/session/repository\_session\_manager.py:440](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/session/repository_session_manager.py#L440)
 
 Initialize multi-agent state from the session repository.
 

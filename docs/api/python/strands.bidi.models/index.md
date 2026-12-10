@@ -1,6 +1,4 @@
-Google Gemini Live model provider using the Gemini Live API and official Google GenAI SDK.
-
-Implements the BidiModel interface for Google’s Gemini Live API using the official Google GenAI SDK for simplified and robust WebSocket communication.
+Bidirectional model interfaces and implementations.
 
 ## GoogleGeminiLiveModel
 
@@ -168,8 +166,6 @@ Resumes the Gemini session using the last resumption handle so server-side conte
 -   `tools` - Tool specifications for the resumed connection.
 -   `messages` - Conversation history, replayed only when resuming without a handle.
 -   `**restart_kwargs` - Provider restart options; `live_session_handle` resumes the session.
-
-Bidirectional streaming model interface: start a persistent connection, send and receive concurrently, then stop.
 
 ## Restartable
 
@@ -399,20 +395,6 @@ Defined in: [src/strands/bidi/models/model.py:177](https://github.com/strands-ag
 
 Get the resolved audio configuration.
 
-Amazon Bedrock Nova Sonic provider for real-time streaming conversations.
-
-Implements the BidiModel interface for Amazon’s Nova Sonic, handling the complex event sequencing and audio processing required by Nova Sonic’s InvokeModelWithBidirectionalStream protocol.
-
-Nova Sonic specifics:
-
--   Hierarchical event sequences: sessionStart → promptStart → content streaming
--   Base64-encoded audio
--   Tool execution with content containers and identifier tracking
--   8-minute connection limits with proper cleanup sequences
--   Barge-in detection through stopReason events
-
-Note, BedrockNovaSonicModel is only supported for Python 3.12+
-
 ## BedrockNovaSonicModel
 
 ```python
@@ -595,8 +577,6 @@ Restart by closing the connection and starting a new one, replaying messages.
 -   `messages` - Conversation history to replay into the new connection.
 -   `**restart_kwargs` - Reserved for provider-specific restart options.
 
-Configuration types and helpers for bidirectional model providers.
-
 ## AudioStreamConfig
 
 ```python
@@ -742,8 +722,6 @@ Partial configuration update shared by bidirectional model providers.
 -   `params` - Provider-specific keyword arguments passed to the model request or session.
 -   `connection` - Restart timing overrides.
 
-Configuration types for OpenAI bidirectional model providers.
-
 ## OpenAILiveAudioConfig
 
 ```python
@@ -780,17 +758,13 @@ Responses delegation configuration for OpenAI Live.
 -   `text` - Text generation settings passed through to OpenAI.
 -   `service_tier` - Processing tier for Responses requests.
 
-OpenAI Realtime API provider for Strands bidirectional streaming.
-
-Provides real-time audio and text communication through OpenAI’s Realtime API with WebSocket connections, voice activity detection, and function calling.
-
 ## OpenAIRealtimeModel
 
 ```python
 class OpenAIRealtimeModel(BidiModel, AudioCapable)
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:181](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L181)
+Defined in: [src/strands/bidi/models/openai/realtime.py:203](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L203)
 
 OpenAI Realtime API implementation for bidirectional streaming.
 
@@ -809,7 +783,7 @@ def __init__(*,
              **model_config: Unpack[ModelConfig]) -> None
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:192](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L192)
+Defined in: [src/strands/bidi/models/openai/realtime.py:214](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L214)
 
 Initialize OpenAI Realtime bidirectional model.
 
@@ -840,7 +814,7 @@ Initialize OpenAI Realtime bidirectional model.
 def update_config(**model_config: Unpack[ModelUpdateConfig]) -> None
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:265](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L265)
+Defined in: [src/strands/bidi/models/openai/realtime.py:287](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L287)
 
 Update the model configuration with the provided arguments.
 
@@ -863,7 +837,7 @@ Update the model configuration with the provided arguments.
 def get_config() -> ModelConfig
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:284](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L284)
+Defined in: [src/strands/bidi/models/openai/realtime.py:306](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L306)
 
 Return the model configuration by reference.
 
@@ -874,7 +848,7 @@ Return the model configuration by reference.
 def get_audio_config() -> AudioConfig
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:289](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L289)
+Defined in: [src/strands/bidi/models/openai/realtime.py:311](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L311)
 
 Get the resolved audio configuration.
 
@@ -887,7 +861,7 @@ async def start(system_prompt: str | None = None,
                 **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:314](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L314)
+Defined in: [src/strands/bidi/models/openai/realtime.py:336](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L336)
 
 Establish bidirectional connection to OpenAI Realtime API.
 
@@ -909,7 +883,7 @@ Establish bidirectional connection to OpenAI Realtime API.
 async def receive() -> AsyncGenerator[BidiOutputEvent, None]
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:524](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L524)
+Defined in: [src/strands/bidi/models/openai/realtime.py:546](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L546)
 
 Receive OpenAI events and convert to Strands TypedEvent format.
 
@@ -919,7 +893,7 @@ Receive OpenAI events and convert to Strands TypedEvent format.
 async def send(content: BidiMessage | BidiContentDelta) -> None
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:805](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L805)
+Defined in: [src/strands/bidi/models/openai/realtime.py:827](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L827)
 
 Unified send method for all content types. Sends the given content to OpenAI.
 
@@ -939,7 +913,7 @@ Dispatches to appropriate internal handler based on content type.
 async def stop() -> None
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:911](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L911)
+Defined in: [src/strands/bidi/models/openai/realtime.py:929](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L929)
 
 Close session and cleanup resources.
 
@@ -952,7 +926,7 @@ async def restart(system_prompt: str | None = None,
                   **restart_kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/bidi/models/openai/realtime.py:928](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L928)
+Defined in: [src/strands/bidi/models/openai/realtime.py:946](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/bidi/models/openai/realtime.py#L946)
 
 Restart by closing the connection and starting a new one, replaying history.
 
@@ -964,10 +938,6 @@ OpenAI’s Realtime API exposes no server-side resume handle, so a restart re-es
 -   `tools` - Tool specifications for the new connection.
 -   `messages` - Conversation history to replay into the new connection.
 -   `**restart_kwargs` - Reserved for provider-specific restart options.
-
-OpenAI Live model provider using the OpenAI Python client.
-
-.. warning:: Experimental This module is experimental and may change in future versions.
 
 ## OpenAILiveModel
 

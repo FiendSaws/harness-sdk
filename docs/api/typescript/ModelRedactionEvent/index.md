@@ -1,4 +1,4 @@
-Defined in: [src/models/streaming.ts:344](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L344)
+Defined in: [src/models/streaming.ts:361](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L361)
 
 Event emitted when guardrails block content and trigger redaction.
 
@@ -14,7 +14,7 @@ Event emitted when guardrails block content and trigger redaction.
 new ModelRedactionEvent(data): ModelRedactionEvent;
 ```
 
-Defined in: [src/models/streaming.ts:360](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L360)
+Defined in: [src/models/streaming.ts:377](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L377)
 
 #### Parameters
 
@@ -34,7 +34,7 @@ Defined in: [src/models/streaming.ts:360](https://github.com/strands-agents/harn
 readonly type: "modelRedactionEvent";
 ```
 
-Defined in: [src/models/streaming.ts:348](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L348)
+Defined in: [src/models/streaming.ts:365](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L365)
 
 Discriminator for redact events.
 
@@ -50,7 +50,7 @@ Discriminator for redact events.
 readonly inputRedaction?: RedactInputContent;
 ```
 
-Defined in: [src/models/streaming.ts:353](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L353)
+Defined in: [src/models/streaming.ts:370](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L370)
 
 Input redaction information (when input is blocked).
 
@@ -66,7 +66,7 @@ Input redaction information (when input is blocked).
 readonly outputRedaction?: RedactOutputContent;
 ```
 
-Defined in: [src/models/streaming.ts:358](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L358)
+Defined in: [src/models/streaming.ts:375](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L375)
 
 Output redaction information (when output is blocked).
 

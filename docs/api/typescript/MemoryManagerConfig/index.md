@@ -1,4 +1,4 @@
-Defined in: [src/memory/types.ts:265](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L265)
+Defined in: [src/memory/types.ts:266](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L266)
 
 Configuration for the [MemoryManager](/docs/api/typescript/MemoryManager/index.md).
 
@@ -10,7 +10,7 @@ Configuration for the [MemoryManager](/docs/api/typescript/MemoryManager/index.m
 stores: MemoryStore[];
 ```
 
-Defined in: [src/memory/types.ts:267](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L267)
+Defined in: [src/memory/types.ts:268](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L268)
 
 One or more memory stores to manage.
 
@@ -22,7 +22,7 @@ One or more memory stores to manage.
 searchToolConfig?: boolean | MemoryToolConfig;
 ```
 
-Defined in: [src/memory/types.ts:269](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L269)
+Defined in: [src/memory/types.ts:270](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L270)
 
 Search tool configuration. Defaults to `true`.
 
@@ -34,7 +34,7 @@ Search tool configuration. Defaults to `true`.
 addToolConfig?: boolean | MemoryAddToolConfig;
 ```
 
-Defined in: [src/memory/types.ts:274](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L274)
+Defined in: [src/memory/types.ts:275](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L275)
 
 Add tool configuration. Defaults to `false` (opt-in). `true` lets the tool write to all writable stores; pass a [MemoryAddToolConfig](/docs/api/typescript/MemoryAddToolConfig/index.md) with `stores` to restrict it to specific ones.
 
@@ -46,7 +46,7 @@ Add tool configuration. Defaults to `false` (opt-in). `true` lets the tool write
 injection?: boolean | MemoryInjectionConfig;
 ```
 
-Defined in: [src/memory/types.ts:290](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L290)
+Defined in: [src/memory/types.ts:291](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/types.ts#L291)
 
 Memory context injection. Defaults to `true`. `true` uses the default injection settings; pass a [MemoryInjectionConfig](/docs/api/typescript/MemoryInjectionConfig/index.md) to customize retrieval, timing, and formatting; `false` disables it.
 

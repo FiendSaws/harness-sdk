@@ -6,9 +6,13 @@
 
 - [Documentation](https://strandsagents.com/docs/user-guide/sdk/quickstart/overview/index.md): Choose a model provider and build your first agent.
 - [Harness quickstart](https://strandsagents.com/docs/user-guide/harness/quickstart/index.md): Start with a fully assembled agent.
+- [Strands harness](https://strandsagents.com/harness/index.md): Run with benchmarked defaults. Tune tools, context, and memory.
+- [Strands Harness SDK](https://strandsagents.com/harness-sdk/index.md): Start with the agent loop. Choose the model, tools, memory, and context management your application needs.
+- [Strands Evals](https://strandsagents.com/evals/index.md): Score agent behavior, simulate users and tools, and trace failures to the steps that caused them.
+- [Strands Shell](https://strandsagents.com/shell/index.md): Run commands inside your app. Choose which files, URLs, and credentials the shell can use.
+- [Strands Stash](https://strandsagents.com/stash/index.md): Mount memory, knowledge bases, and tool results in one workspace. Agents read the files they need as they work.
 - [Strands Box](https://strandsagents.com/box/index.md): Strands Box runs AI agents in a sandbox that limits the files, programs, websites, and credentials they can access locally or in supported cloud deployments.
 - [Strands Decider](https://strandsagents.com/decider/index.md): Strands Decider routes, classifies, and scores known outcomes with a decision model that returns typed answers and probability signals without generating text.
-- [Strands Stash](https://strandsagents.com/docs/user-guide/stash/overview/index.md): Mount memory, knowledge bases, and tools as files that agents can browse when they need context.
 - [Build with AI coding agents](https://strandsagents.com/docs/user-guide/build-with-ai/index.md): Install the Strands plugin for Claude Code, Codex, or Cursor.
 - [Examples](https://strandsagents.com/examples/): Explore complete agent examples.
 - [Frequently asked questions](https://strandsagents.com/faq/index.md): Get practical answers about choosing, building, evaluating, and deploying with Strands.

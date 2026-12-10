@@ -106,7 +106,7 @@ How caching reaches the provider depends on the provider:
 -   On OpenAI and bedrock-mantle, Strands harness sends a per-session cache key when a session is active. On GPT-5.6+ models listed in the SDK model info, it also places cache points ahead of the per-turn memory, todo, and environment context.
 (( /tab "Rust" ))
 
-On models with only implicit caching, such as OpenAI GPT-5.5 and earlier on the Amazon Bedrock Converse API, the context Strands harness injects each turn changes the request and breaks the cache. Strands harness places cache points for GPT-5.6 and later on Converse. See [Prompt caching: known gaps](/docs/user-guide/sdk/model-providers/prompt-caching/index.md#known-gaps).
+On models with only implicit caching, such as OpenAI GPT-5.5 and earlier on the Amazon Bedrock Converse API, the context Strands harness injects each turn changes the request and breaks the cache. Strands harness places cache points for GPT-5.6 and later on Converse. See [Prompt caching: known gaps](/docs/user-guide/sdk/model-providers/prompt-caching/index.md#known-gaps). Context management strategies, model routing, and structured output also change the cached prefix by design; see [Features that change the cached prefix](/docs/user-guide/sdk/model-providers/prompt-caching/index.md#features-that-change-the-cached-prefix).
 
 Disable caching to turn off what Strands harness configures:
 

@@ -6,7 +6,7 @@ type ToolList = (
   | ToolList)[];
 ```
 
-Defined in: [src/agent/agent.ts:143](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L143)
+Defined in: [src/agent/agent.ts:148](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L148)
 
 Recursive type definition for nested tool arrays. Allows tools to be organized in nested arrays of any depth.
 

@@ -1,4 +1,4 @@
-Defined in: [src/models/model.ts:324](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L324)
+Defined in: [src/models/model.ts:403](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L403)
 
 Options for [Model.summarize](/docs/api/typescript/Model/index.md#summarize).
 
@@ -10,7 +10,7 @@ Options for [Model.summarize](/docs/api/typescript/Model/index.md#summarize).
 systemPrompt?: SystemPrompt;
 ```
 
-Defined in: [src/models/model.ts:328](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L328)
+Defined in: [src/models/model.ts:407](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L407)
 
 The request’s system prompt.
 
@@ -22,7 +22,7 @@ The request’s system prompt.
 toolSpecs?: ToolSpec[];
 ```
 
-Defined in: [src/models/model.ts:333](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L333)
+Defined in: [src/models/model.ts:412](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L412)
 
 The request’s tool specifications.
 
@@ -34,7 +34,7 @@ The request’s tool specifications.
 instructions?: string;
 ```
 
-Defined in: [src/models/model.ts:339](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L339)
+Defined in: [src/models/model.ts:418](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L418)
 
 Summarization instructions replacing the default ones, which `undefined` or `''` keeps. The base implementation’s instruction not to act on the request or call tools is always sent.
 
@@ -46,7 +46,7 @@ Summarization instructions replacing the default ones, which `undefined` or `''`
 cancelSignal?: AbortSignal;
 ```
 
-Defined in: [src/models/model.ts:344](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L344)
+Defined in: [src/models/model.ts:423](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L423)
 
 Signal that aborts the call.
 
@@ -58,6 +58,6 @@ Signal that aborts the call.
 agentMetadata?: AgentMetadata;
 ```
 
-Defined in: [src/models/model.ts:350](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L350)
+Defined in: [src/models/model.ts:429](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L429)
 
 Metadata of the invoking agent, as passed to `stream()`. A provider may consult it to derive a prompt-cache routing key, so a replay can share the agent’s cache.

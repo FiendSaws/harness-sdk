@@ -78,7 +78,8 @@ fn agent() -> strands::Result<Agent> {
 | --- | --- | --- | --- |
 | `max_attempts` | `int` | `6` | Total number of attempts including the initial call. Set to `1` to disable retries. |
 | `initial_delay` | `float` | `4` | Seconds to wait before the first retry. Subsequent retries double this value. |
-| `max_delay` | `float` | `128` | Maximum seconds to wait between retries. Caps the exponential growth. |
+| `max_delay` | `float` | `240` | Maximum seconds to wait between retries. Caps the exponential growth. |
+| `backoff` | `BackoffStrategy` | `ExponentialBackoff(base_delay=initial_delay, max_delay=max_delay, jitter="none")` | Computes delay between retries. Cannot be combined with `initial_delay` or `max_delay`. See [Backoff Strategies](#backoff-strategies). |
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
@@ -102,20 +103,41 @@ fn agent() -> strands::Result<Agent> {
 
 ### Backoff Strategies
 
-Configure how the strategy delays each retry:
+The delay between retries is delegated to a `BackoffStrategy` passed via the `backoff` parameter. Each SDK ships three built-in strategies:
+
+-   `ExponentialBackoff`: delay grows exponentially with each attempt, capped at a maximum.
+-   `LinearBackoff`: delay grows linearly with each attempt, capped at a maximum.
+-   `ConstantBackoff`: same delay for every retry.
+
+`ExponentialBackoff` and `LinearBackoff` accept a `jitter` option (`none`, `full`, `equal`, `decorrelated`). Their default is `full` jitter, which spreads concurrent clients across the wait window. `ConstantBackoff` returns the configured delay unchanged.
 
 (( tab "Python" ))
-Configure backoff through `ModelRetryStrategy` parameters in [Customizing Retry Behavior](#customizing-retry-behavior).
+Python backoff strategies take delays in seconds. The default strategy uses `ExponentialBackoff` without jitter, so pass a backoff explicitly to enable jitter. A backoff you construct yourself defaults to `jitter="full"`; pass `jitter="none"` to keep the deterministic default schedule:
+
+```python
+from strands import Agent, ExponentialBackoff, ModelRetryStrategy
+
+agent = Agent(
+    retry_strategy=ModelRetryStrategy(
+        max_attempts=4,
+        backoff=ExponentialBackoff(base_delay=2, max_delay=60, jitter="equal"),
+    )
+)
+```
+
+For delay math outside the built-in strategies, implement the `BackoffStrategy` protocol. `next_delay` receives a `BackoffContext` with the 1-based `attempt`, the seconds `elapsed` since the first retryable failure, and the `last_delay`. Unlike TypeScript, `attempt` counts only the failures the strategy itself retries, so retries requested by other hooks do not advance it:
+
+```python
+from strands.retry import BackoffContext
+
+class StepBackoff:
+    def next_delay(self, context: BackoffContext) -> float:
+        return 1 if context.attempt < 3 else 10
+```
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-The SDK ships three built-in strategies:
-
--   `ExponentialBackoff` (default): delay grows as `baseMs * multiplier^(attempt-1)`, capped at `maxMs`.
--   `LinearBackoff`: delay grows as `baseMs * attempt`, capped at `maxMs`.
--   `ConstantBackoff`: same delay for every retry.
-
-`ExponentialBackoff` and `LinearBackoff` accept a `jitter` option (`'none'`, `'full'`, `'equal'`, `'decorrelated'`). Default is `'full'` jitter, which spreads concurrent clients across the wait window. `ConstantBackoff` returns the configured delay unchanged.
+TypeScript backoff strategies take delays in milliseconds. `ExponentialBackoff` is the default.
 
 ```typescript
 import { Agent, DefaultModelRetryStrategy, ExponentialBackoff } from '@strands-agents/sdk'
@@ -130,6 +152,27 @@ const agent = new Agent({
       jitter: 'full',
     }),
   }),
+})
+```
+
+For delay math outside the built-in strategies, implement the `BackoffStrategy` interface. `nextDelay` receives a `BackoffContext` with the 1-based `attempt`, the `elapsedMs` since the first retryable failure, and the `lastDelayMs`:
+
+```typescript
+import {
+  Agent,
+  DefaultModelRetryStrategy,
+  type BackoffContext,
+  type BackoffStrategy,
+} from '@strands-agents/sdk'
+
+class StepBackoff implements BackoffStrategy {
+  nextDelay(ctx: BackoffContext): number {
+    return ctx.attempt < 3 ? 1_000 : 10_000
+  }
+}
+
+const agent = new Agent({
+  retryStrategy: new DefaultModelRetryStrategy({ backoff: new StepBackoff() }),
 })
 ```
 (( /tab "TypeScript" ))
@@ -252,6 +295,24 @@ agent = Agent(
 )
 ```
 
+For full control over the retry decision, override `compute_retry_decision` and return a `RetryDecision`. It is called only for failed model calls that no other hook has already marked for retry. The override is `async`; the strategy sleeps for the returned `wait` (in seconds) before retrying. The base implementation consumes one attempt from the `max_attempts` budget per retryable failure; an override that returns its own `RetryDecision` without calling `super()` is not bounded by `max_attempts`, so it must enforce its own limit.
+
+```python
+from strands import Agent, ModelRetryStrategy
+from strands.hooks import AfterModelCallEvent
+from strands.retry import RetryDecision
+
+class TimeoutRetryStrategy(ModelRetryStrategy):
+    async def compute_retry_decision(self, event: AfterModelCallEvent) -> RetryDecision:
+        if isinstance(event.exception, TimeoutError) and event.attempt_count < 3:
+            return RetryDecision(retry=True, wait=1)
+        return await super().compute_retry_decision(event)
+
+agent = Agent(retry_strategy=TimeoutRetryStrategy())
+```
+
+The default policy counts only the failures it retries, so retries requested by other hooks do not consume its `max_attempts` budget.
+
 A retry-strategy instance carries per-turn state and must not be shared across agents. Create a new instance per agent.
 (( /tab "Python" ))
 
@@ -320,27 +381,24 @@ A retry-strategy instance carries per-turn state and must not be shared across a
 Hooks are simpler when you only need to inspect a model error and request a retry. From an `AfterModelCallEvent` callback, use `event.retry = True``event.retry = true``event.set_retry(true)`. Hooks do not introduce delays automatically; the example below adds a 2-second wait.
 
 (( tab "Python" ))
+The `AfterModelCallEvent` exposes `attempt_count` (1-indexed). Use it to bound retry counts without tracking state outside the hook.
+
 ```python
 import asyncio
 from strands import Agent
-from strands.hooks import HookProvider, HookRegistry, AfterModelCallEvent
+from strands.hooks import AfterModelCallEvent
 
-class CustomRetry(HookProvider):
-    def __init__(self, max_retries: int = 3, delay: float = 2.0):
-        self.max_retries = max_retries
-        self.delay = delay
-        self.attempts = 0
+MAX_ATTEMPTS = 4
 
-    def register_hooks(self, registry: HookRegistry) -> None:
-        registry.add_callback(AfterModelCallEvent, self.maybe_retry)
+async def maybe_retry(event: AfterModelCallEvent) -> None:
+    # Skip if another hook already requested a retry, so delays don't stack.
+    if event.retry:
+        return
+    if event.exception and event.attempt_count < MAX_ATTEMPTS:
+        await asyncio.sleep(2.0)
+        event.retry = True
 
-    async def maybe_retry(self, event: AfterModelCallEvent) -> None:
-        if event.exception and self.attempts < self.max_retries:
-            self.attempts += 1
-            await asyncio.sleep(self.delay)
-            event.retry = True
-
-agent = Agent(hooks=[CustomRetry()])
+agent = Agent(hooks=[maybe_retry])
 ```
 (( /tab "Python" ))
 
@@ -354,6 +412,8 @@ const agent = new Agent({})
 
 let attempts = 0
 agent.addHook(AfterModelCallEvent, async (event) => {
+  // Skip if another hook already requested a retry, so delays don't stack.
+  if (event.retry) return
   if (event.error && attempts < 3) {
     attempts += 1
     await new Promise((resolve) => setTimeout(resolve, 2_000))
@@ -408,12 +468,14 @@ See [Hooks](/docs/user-guide/sdk/agents/hooks/index.md#model-call-retry) for mor
 
 ### Python
 
-- [harness-sdk/strands-py/src/strands/event_loop/_retry.py](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/event_loop/_retry.py)
+- [harness-sdk/strands-py/src/strands/retry/model_retry_strategy.py](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/retry/model_retry_strategy.py)
+- [harness-sdk/strands-py/src/strands/retry/backoff_strategy.py](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/retry/backoff_strategy.py)
 
 ### TypeScript
 
 - [harness-sdk/strands-ts/src/retry/model-retry-strategy.ts](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/model-retry-strategy.ts)
 - [harness-sdk/strands-ts/src/retry/default-model-retry-strategy.ts](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/default-model-retry-strategy.ts)
+- [harness-sdk/strands-ts/src/retry/backoff-strategy.ts](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/retry/backoff-strategy.ts)
 
 ### Rust
 

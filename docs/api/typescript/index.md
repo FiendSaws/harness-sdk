@@ -318,6 +318,7 @@
     -   [GuardQualifier](/docs/api/typescript/GuardQualifier/index.md)
     -   [HookableEventConstructor](/docs/api/typescript/HookableEventConstructor/index.md)
     -   [HookCallback](/docs/api/typescript/HookCallback/index.md)
+    -   [ImageDetail](/docs/api/typescript/ImageDetail/index.md)
     -   [ImageFormat](/docs/api/typescript/ImageFormat/index.md)
     -   [ImageSource](/docs/api/typescript/ImageSource/index.md)
     -   [ImageSourceData](/docs/api/typescript/ImageSourceData/index.md)

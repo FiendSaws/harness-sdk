@@ -2,6 +2,22 @@ A conversation manager keeps your agent’s context window within the model’s 
 
 This page covers the built-in conversation managers and how to write your own. If you want sensible defaults wired up for you rather than configuring a manager by hand, start with [Manage the context window](/docs/user-guide/sdk/context-management/index.md); the managers documented here are the mechanism underneath it.
 
+(( tab "Python" ))
+Deprecated
+
+Conversation managers and the `conversation_manager` parameter are deprecated and are removed in v2.0.0. Use the `context_manager` parameter instead. See [Migrating to the strategy API](/docs/user-guide/sdk/context-management/index.md#migrating-to-the-strategy-api).
+(( /tab "Python" ))
+
+(( tab "TypeScript" ))
+Deprecated
+
+Conversation managers and the `conversationManager` parameter are deprecated and are removed in v2.0.0. Use the `contextManager` parameter instead. See [Migrating to the strategy API](/docs/user-guide/sdk/context-management/index.md#migrating-to-the-strategy-api).
+(( /tab "TypeScript" ))
+
+(( tab "Rust" ))
+Conversation managers remain supported. Migrating to `context_manager` is optional.
+(( /tab "Rust" ))
+
 ## Built-in Conversation Managers
 
 Pick a conversation manager based on how you want history trimmed. Each one implements the `ConversationManager` interface with a different strategy. Use one of the three built in:

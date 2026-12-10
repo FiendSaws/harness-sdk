@@ -600,6 +600,8 @@ const response = await agent.invoke([
 ])
 ```
 
+To attach a JSON or XML file, use a `DocumentBlock` with `format: 'json'` or `format: 'xml'` and pass the file contents as text or UTF-8 bytes. `BedrockModel` sends these documents as `txt` in messages and tool results. Choose a model that accepts `txt` documents.
+
 For the full list of input types, see the [`ContentBlock` API reference](/docs/api/typescript/ContentBlock/index.md).
 (( /tab "TypeScript" ))
 
@@ -1650,13 +1652,13 @@ This typically indicates that the model requires Cross-Region Inference, as docu
 Instead of:
 
 ```plaintext
-anthropic.claude-sonnet-5-5
+anthropic.claude-sonnet-5
 ```
 
 Use:
 
 ```plaintext
-us.anthropic.claude-sonnet-5-5
+us.anthropic.claude-sonnet-5
 ```
 
 ### Model identifier is invalid
@@ -1665,18 +1667,18 @@ If you encounter the error:
 
 > ValidationException: An error occurred (ValidationException) when calling the ConverseStream operation: The provided model identifier is invalid
 
-This is very likely due to calling Bedrock with an inference model id, such as: `us.anthropic.claude-sonnet-5-5` from a region that does not [support inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). If so, pass in a valid model id, as follows:
+This is very likely due to calling Bedrock with an inference model id, such as: `us.anthropic.claude-sonnet-5` from a region that does not [support inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). If so, pass in a valid model id, as follows:
 
 (( tab "Python" ))
 ```python
-agent = Agent(model="anthropic.claude-3-5-sonnet-20241022-v2:0")
+agent = Agent(model="anthropic.claude-sonnet-5")
 ```
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
 ```typescript
 const agent = new Agent({
-  model: 'anthropic.claude-3-5-sonnet-20241022-v2:0'
+  model: 'anthropic.claude-sonnet-5'
 })
 ```
 (( /tab "TypeScript" ))
@@ -1688,7 +1690,7 @@ use strands::Agent;
 
 fn main() -> strands::Result<()> {
     let model = BedrockModel::builder()
-        .model_id("anthropic.claude-3-5-sonnet-20241022-v2:0")
+        .model_id("anthropic.claude-sonnet-5")
         .build();
     let agent = Agent::builder()
         .model(model)
@@ -1812,10 +1814,10 @@ The retry sets `prefix_mismatch_behavior` to `drop_block` in the `thinking.block
 - [Bedrock Knowledge Base Store](/docs/user-guide/sdk/memory/bedrock-knowledge-base/index.md) (2 shared tags)
 - [Deploying Strands Agents to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/index.md) (2 shared tags)
 - [Python Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/python/index.md) (2 shared tags)
+- [Rust Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/rust/index.md) (2 shared tags)
 - [TypeScript Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/typescript/index.md) (2 shared tags)
 - [AgentCore evaluations](/docs/user-guide/evals-sdk/how-to/agentcore_evaluation_dashboard/index.md) (2 shared tags)
 - [PII Redaction](/docs/user-guide/sdk/safety-security/pii-redaction/index.md) (2 shared tags)
-- [Prompt caching](/docs/user-guide/sdk/model-providers/prompt-caching/index.md) (1 shared tag)
 
 
 ## Implementation

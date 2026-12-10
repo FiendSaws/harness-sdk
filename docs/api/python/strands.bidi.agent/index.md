@@ -1,13 +1,4 @@
-Bidirectional Agent for real-time streaming conversations.
-
-Provides real-time audio and text interaction through persistent streaming connections. Unlike traditional request-response patterns, this agent maintains long-running conversations where users can barge in, provide additional input, and receive continuous responses including audio output.
-
-Key capabilities:
-
--   Persistent conversation connections with concurrent processing
--   Real-time audio input/output streaming
--   Automatic barge-in detection and tool execution
--   Event-driven communication with model providers
+Bidirectional agent for real-time streaming conversations.
 
 ## BidiAgent
 

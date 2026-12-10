@@ -3,12 +3,24 @@ Sliding window conversation history management.
 ## SlidingWindowConversationManager
 
 ```python
+@deprecated(
+    _deprecation_message(
+        "SlidingWindowConversationManager",
+        'Pass context_manager=\{"strategies": ["overflow_protection"]} to the Agent, or a ContextManager '
+        "built from Offload.drop strategies.",
+    ),
+    # Still the Agent's default when neither context_manager nor conversation_manager is set; see
+    # ConversationManager.
+    category=None,
+)
 class SlidingWindowConversationManager(ConversationManager)
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:22](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L22)
+Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:34](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L34)
 
 Implements a sliding window strategy for managing conversation history.
+
+Deprecated: This class will be removed in v2.0.0. Pass `context_manager=\{"strategies": ["overflow_protection"]}` to the Agent, or build a `ContextManager` from `Offload.drop` strategies. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/%60migrating%60-to-the-strategy-api) for migration steps.
 
 This class handles the logic of maintaining a conversation window that preserves tool usage pairs and avoids invalid window states.
 
@@ -28,7 +40,7 @@ def __init__(window_size: int = 40,
              | None = None)
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:36](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L36)
+Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:54](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L54)
 
 Initialize the sliding window conversation manager.
 
@@ -64,7 +76,7 @@ Initialize the sliding window conversation manager.
 def register_hooks(registry: "HookRegistry", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:85](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L85)
+Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:103](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L103)
 
 Register hook callbacks for per-turn conversation management.
 
@@ -79,7 +91,7 @@ Register hook callbacks for per-turn conversation management.
 def get_state() -> dict[str, Any]
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:127](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L127)
+Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:145](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L145)
 
 Get the current state of the conversation manager.
 
@@ -93,7 +105,7 @@ Dictionary containing the manager’s state, including model call count for per-
 def restore_from_session(state: dict[str, Any]) -> list | None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:137](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L137)
+Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:155](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L155)
 
 Restore the conversation manager’s state from a session.
 
@@ -111,7 +123,7 @@ Optional list of messages to prepend to the agent’s messages.
 def apply_management(agent: "Agent", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:150](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L150)
+Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:168](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L168)
 
 Apply the sliding window to the agent’s messages array to maintain a manageable history size.
 
@@ -130,7 +142,7 @@ def reduce_context(agent: "Agent",
                    **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:170](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L170)
+Defined in: [src/strands/agent/conversation\_manager/sliding\_window\_conversation\_manager.py:188](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/sliding_window_conversation_manager.py#L188)
 
 Trim the oldest messages to reduce the conversation context size.
 

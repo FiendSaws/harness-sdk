@@ -3,12 +3,22 @@ Summarizing conversation history management with configurable options.
 ## SummarizingConversationManager
 
 ```python
+@deprecated(
+    _deprecation_message(
+        "SummarizingConversationManager",
+        'Pass context_manager="auto" to the Agent, or a ContextManager built from Offload.summarize strategies.',
+    ),
+    # The Agent raises the runtime notice once from its conversation_manager parameter; see ConversationManager.
+    category=None,
+)
 class SummarizingConversationManager(ConversationManager)
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:38](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L38)
+Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:46](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L46)
 
 Implements a summarizing window manager.
+
+Deprecated: This class will be removed in v2.0.0. Pass `context_manager="auto"` to the Agent, or build a `ContextManager` from `Offload.summarize` strategies. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/%60migrating%60-to-the-strategy-api) for migration steps.
 
 This manager provides a configurable option to summarize older context instead of simply trimming it, helping preserve important information while staying within context limits.
 
@@ -25,7 +35,7 @@ def __init__(summary_ratio: float = 0.3,
              | None = None)
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:46](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L46)
+Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:59](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L59)
 
 Initialize the summarizing conversation manager.
 
@@ -48,7 +58,7 @@ Initialize the summarizing conversation manager.
 def register_hooks(registry: HookRegistry, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:94](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L94)
+Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:107](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L107)
 
 Register hooks for agent lifecycle events.
 
@@ -61,7 +71,7 @@ Besides the base proactive-compression hook, resets the truncation budget once a
 def restore_from_session(state: dict[str, Any]) -> list[Message] | None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:109](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L109)
+Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:122](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L122)
 
 Restores the Summarizing Conversation manager from its previous state in a session.
 
@@ -79,7 +89,7 @@ Optionally returns the previous conversation summary if it exists.
 def get_state() -> dict[str, Any]
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:122](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L122)
+Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:135](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L135)
 
 Returns a dictionary representation of the state for the Summarizing Conversation Manager.
 
@@ -89,7 +99,7 @@ Returns a dictionary representation of the state for the Summarizing Conversatio
 def apply_management(agent: "Agent", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:126](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L126)
+Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:139](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L139)
 
 Apply management strategy to conversation history.
 
@@ -108,7 +118,7 @@ def reduce_context(agent: "Agent",
                    **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:140](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L140)
+Defined in: [src/strands/agent/conversation\_manager/summarizing\_conversation\_manager.py:153](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/summarizing_conversation_manager.py#L153)
 
 Reduce context using summarization.
 

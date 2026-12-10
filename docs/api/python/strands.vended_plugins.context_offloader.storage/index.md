@@ -22,7 +22,7 @@ storage = S3Storage("my-bucket", prefix="artifacts/")
 class Storage(Protocol)
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:57](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L57)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:63](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L63)
 
 Backend for storing and retrieving offloaded content blocks.
 
@@ -40,7 +40,7 @@ async def store(key: str,
                 content_type: str = "text/plain") -> str
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:75](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L75)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:81](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L81)
 
 Store content and return a reference identifier.
 
@@ -60,7 +60,7 @@ A reference string that can be used to retrieve the content later.
 async def retrieve(reference: str) -> tuple[bytes, str]
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:89](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L89)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:95](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L95)
 
 Retrieve stored content by reference.
 
@@ -82,13 +82,13 @@ A tuple of (content bytes, content type).
 class FileStorage()
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:104](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L104)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:110](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L110)
 
 Store offloaded content as files, on the host filesystem or through a sandbox.
 
 .. deprecated:: Use :class:`strands.storage.LocalFileStorage` instead.
 
-Files are written to the configured artifact directory with unique names. File extensions are derived from the content type. A `.metadata.json` sidecar file tracks content types so they survive process restarts.
+Files are written to the configured artifact directory with unique names. File extensions are derived from the content type. A `.metadata.json` sidecar file tracks content types so they survive process restarts. If the sidecar is a symbolic link, it is refused with `StorageError` (in a sandbox other than the host default, only when the sandbox can run `test -L`).
 
 When constructed without a `sandbox`, writes go to the host filesystem. When used by :class:`ContextOffloader`, the plugin binds a per-agent copy to that agent’s sandbox (which may be the host default) via :meth:`for_sandbox`.
 
@@ -105,7 +105,7 @@ def __init__(artifact_dir: str = "./artifacts",
              sandbox: "Sandbox | None" = None) -> None
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:126](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L126)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:134](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L134)
 
 Initialize file-based storage.
 
@@ -120,7 +120,7 @@ Initialize file-based storage.
 def for_sandbox(sandbox: "Sandbox") -> "FileStorage"
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:146](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L146)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:154](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L154)
 
 Return a storage instance bound to the given sandbox.
 
@@ -142,7 +142,7 @@ async def store(key: str,
                 content_type: str = "text/plain") -> str
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:209](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L209)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:217](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L217)
 
 Store content as a file and return a portable filename as reference.
 
@@ -162,7 +162,7 @@ The bare filename (e.g., `1234_1_key.txt`).
 async def retrieve(reference: str) -> tuple[bytes, str]
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:272](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L272)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:291](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L291)
 
 Retrieve content from a stored file.
 
@@ -186,7 +186,7 @@ A tuple of (content bytes, content type).
 class InMemoryStorage()
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:341](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L341)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:391](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L391)
 
 Store offloaded content in memory.
 
@@ -213,7 +213,7 @@ def __init__(
         evict_after_turns: int | None = _DEFAULT_EVICT_AFTER_TURNS) -> None
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:373](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L373)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:423](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L423)
 
 Initialize in-memory storage.
 
@@ -233,7 +233,7 @@ async def store(key: str,
                 content_type: str = "text/plain") -> str
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:393](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L393)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:443](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L443)
 
 Store content in memory and return a reference.
 
@@ -253,7 +253,7 @@ A unique reference string.
 async def retrieve(reference: str) -> tuple[bytes, str]
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:410](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L410)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:460](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L460)
 
 Retrieve content from memory.
 
@@ -277,7 +277,7 @@ A tuple of (content bytes, content type).
 def clear() -> None
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:468](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L468)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:518](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L518)
 
 Remove all stored content.
 
@@ -289,7 +289,7 @@ Call this to free memory when offloaded results are no longer needed, e.g., betw
 class S3Storage()
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:478](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L478)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:528](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L528)
 
 Store offloaded content in Amazon S3.
 
@@ -326,7 +326,7 @@ def __init__(bucket: str,
              region_name: str | None = None) -> None
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:506](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L506)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:556](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L556)
 
 Initialize S3-based storage.
 
@@ -346,7 +346,7 @@ async def store(key: str,
                 content_type: str = "text/plain") -> str
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:542](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L542)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:592](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L592)
 
 Store content as an S3 object and return an `s3://` URI as reference.
 
@@ -370,7 +370,7 @@ An S3 URI (e.g., `s3://bucket/prefix/1234_1_key`).
 async def retrieve(reference: str) -> tuple[bytes, str]
 ```
 
-Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:573](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L573)
+Defined in: [src/strands/vended\_plugins/context\_offloader/storage.py:623](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_plugins/context_offloader/storage.py#L623)
 
 Retrieve content from an S3 object.
 

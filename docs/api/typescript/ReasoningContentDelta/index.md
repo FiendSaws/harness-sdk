@@ -1,4 +1,4 @@
-Defined in: [src/models/streaming.ts:446](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L446)
+Defined in: [src/models/streaming.ts:463](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L463)
 
 Reasoning content delta within a content block. Represents incremental reasoning or thinking content.
 
@@ -10,7 +10,7 @@ Reasoning content delta within a content block. Represents incremental reasoning
 type: "reasoningContentDelta";
 ```
 
-Defined in: [src/models/streaming.ts:450](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L450)
+Defined in: [src/models/streaming.ts:467](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L467)
 
 Discriminator for reasoning delta.
 
@@ -22,7 +22,7 @@ Discriminator for reasoning delta.
 text?: string;
 ```
 
-Defined in: [src/models/streaming.ts:455](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L455)
+Defined in: [src/models/streaming.ts:472](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L472)
 
 Incremental reasoning text.
 
@@ -34,7 +34,7 @@ Incremental reasoning text.
 signature?: string;
 ```
 
-Defined in: [src/models/streaming.ts:460](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L460)
+Defined in: [src/models/streaming.ts:477](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L477)
 
 Incremental signature data.
 
@@ -46,7 +46,7 @@ Incremental signature data.
 redactedContent?: Uint8Array;
 ```
 
-Defined in: [src/models/streaming.ts:465](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L465)
+Defined in: [src/models/streaming.ts:482](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L482)
 
 Incremental redacted content data.
 
@@ -58,6 +58,6 @@ Incremental redacted content data.
 providerData?: ReasoningProviderData;
 ```
 
-Defined in: [src/models/streaming.ts:470](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L470)
+Defined in: [src/models/streaming.ts:487](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/streaming.ts#L487)
 
 Provider-native reasoning for the block, sent only to models that take it back.

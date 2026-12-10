@@ -82,7 +82,7 @@ Each model invocation ends with a stop reason that determines what happens next:
 -   **Limit total tokens** (`limit_total_tokens``limitTotalTokens``StopReason::LimitTotalTokens`): The cumulative token budget was exhausted. See [Invocation Limits](#invocation-limits).
 -   **Limit output tokens** (`limit_output_tokens``limitOutputTokens``StopReason::LimitOutputTokens`): The output token budget was exhausted. See [Invocation Limits](#invocation-limits).
 -   **Limit structured output attempts** (`limit_structured_output_attempts``limitStructuredOutputAttempts``StopReason::LimitStructuredOutputAttempts`): The model failed to produce structured output as many times as the limit allows. See [Limit attempts](/docs/user-guide/sdk/agents/structured-output-behavior/index.md#limit-attempts).
--   **Max tokens** (`max_tokens``maxTokens``StopReason::MaxTokens`): The model’s response was truncated because it hit the token limit. This is unrecoverable within the current loop. The model cannot continue from a partial response, and the loop terminates with an error.
+-   **Max tokens** (`max_tokens``maxTokens``StopReason::MaxTokens`): The model’s response was truncated because it hit the token limit. The loop terminates with an error. In Python and TypeScript, the truncated response is kept in history so you can invoke the agent again. See [MaxTokensReachedException](#maxtokensreachedexception).
 -   **Stop sequence** (`stop_sequence``stopSequence``StopReason::StopSequence`): The model encountered a configured stop sequence. Like end turn, this terminates the loop normally.
 -   **Content filtered** (`content_filtered``contentFiltered``StopReason::ContentFiltered`): The response was blocked by safety mechanisms.
 -   **Guardrail intervention** (`guardrail_intervened``guardrailIntervened``StopReason::GuardrailIntervened`): A guardrail policy stopped generation.
@@ -432,6 +432,8 @@ Limits apply to the current invocation only. A reused agent starts each call wit
 
 The total-token limit adds up the total tokens each model call reports. On Amazon Bedrock, Anthropic, OpenAI, and Google Gemini, that total counts prompt-cache reads and writes in full, so a cached turn uses as much of the limit as an uncached one. The limit caps tokens, not cost. To send less on each turn instead, see [context management](/docs/user-guide/sdk/context-management/index.md).
 
+In Python and TypeScript, a model call that fails or is cancelled after reporting its usage still counts toward the token limits, even when the call is then retried.
+
 When multiple caps trip simultaneously, the reported stop reason follows priority order: turns, then total tokens, then output tokens.
 
 ## Concurrent Invocations
@@ -533,6 +535,8 @@ When the model’s response exceeds the configured token limit, the loop raises 
 -   Tool results push the conversation close to the token limit
 
 Handle this exception by reducing context size, increasing the token limit, or breaking the task into smaller steps.
+
+In Python and TypeScript, the agent adds the truncated response to the conversation history before raising, with every tool use in it replaced by a text block noting that the tool use was incomplete. The conversation stays valid, so you can call the agent again to continue. In TypeScript, `error.partialMessage` holds the truncated response as the model produced it (a tool use whose input could not be parsed has an empty `input`), and an empty truncated response is not added to history. In Rust, the partial message is in `partial_message` and is not added to history.
 
 ## What Comes Next
 

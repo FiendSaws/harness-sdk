@@ -118,6 +118,7 @@ For more on saving and restoring checkpoints, see [Immutable snapshots](/docs/us
 
 ## Related pages
 
+- [Migrate repository-based sessions](/docs/user-guide/sdk/agents/migrate-repository-sessions/index.md) (2 shared tags)
 - [Persist state across sessions](/docs/user-guide/sdk/agents/session-management/index.md) (2 shared tags)
 - [State Management](/docs/user-guide/sdk/agents/state/index.md) (2 shared tags)
 - [Search Strategies](/docs/user-guide/sdk/storage/search-strategies/index.md) (1 shared tag)
@@ -127,7 +128,6 @@ For more on saving and restoring checkpoints, see [Immutable snapshots](/docs/us
 - [Bidirectional Streaming Models](/docs/user-guide/sdk/bidi/models/index.md) (1 shared tag)
 - [Google Gemini Live](/docs/user-guide/sdk/bidi/models/google/index.md) (1 shared tag)
 - [I/O Streams](/docs/user-guide/sdk/bidi/io/index.md) (1 shared tag)
-- [Input Content](/docs/user-guide/sdk/bidi/content/index.md) (1 shared tag)
 
 
 ## Implementation

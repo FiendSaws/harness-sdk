@@ -202,7 +202,16 @@ const agent = new Agent({ tools: [fileEditor, bash] })
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
-The raw SDK has no harness built-in toggle. Pass exactly the tools you want to `Agent::builder().tools(...)`.
+```rust
+use strands::Agent;
+use strands::vended_tools::read::read;
+use strands::vended_tools::shell::{MakeShellOptions, make_shell};
+
+// The Strands Harness SDK has no built-in toggle; pass exactly the tools you want
+let _agent = Agent::builder()
+    .tools([read(), make_shell(MakeShellOptions::default())?])
+    .build()?;
+```
 (( /tab "Rust" ))
 (( /tab "SDK" ))
 

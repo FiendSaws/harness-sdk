@@ -35,6 +35,23 @@
       "addedDate": "2025-12-03"
     },
     {
+      "id": "agent-budget",
+      "name": "agent-budget",
+      "description": "Caps what a Strands agent spends in USD: each model call reserves its worst case before it is sent, and agents used as tools draw from the caller's budget.",
+      "integrationType": "plugin",
+      "sdk": "agents",
+      "maintainedBy": "community",
+      "languages": {
+        "python": {
+          "package": "llm-agent-budget[strands]",
+          "registryUrl": "https://pypi.org/project/llm-agent-budget/"
+        }
+      },
+      "github": "https://github.com/Mattbusel/agent-budget",
+      "docsUrl": "https://github.com/Mattbusel/agent-budget/blob/main/docs/strands.md",
+      "addedDate": "2026-11-18"
+    },
+    {
       "id": "agent-control",
       "name": "agent-control",
       "description": "Runtime control plane that evaluates every agent input and output against configurable policies to block prompt injection, PII leakage, and rogue tool calls.",
@@ -555,6 +572,23 @@
       "addedDate": "2026-10-30"
     },
     {
+      "id": "diagrid",
+      "name": "diagrid",
+      "description": "Durable execution for Strands agents via Dapr Workflows, so an agent run resumes from where it stopped after a crash or restart.",
+      "integrationType": "integration",
+      "sdk": "agents",
+      "maintainedBy": "partner",
+      "languages": {
+        "python": {
+          "package": "diagrid[strands]",
+          "registryUrl": "https://pypi.org/project/diagrid/"
+        }
+      },
+      "github": "https://github.com/diagridio/python-ai",
+      "docsUrl": "https://docs.diagrid.io/develop/agents/strands/",
+      "addedDate": "2026-11-16"
+    },
+    {
       "id": "dogwood-authorization",
       "name": "Dogwood Authorization",
       "description": "Gate tool calls with Dogwood policies: Cedar-style access control plus temporal rules that decide on what the agent already did.",
@@ -562,11 +596,29 @@
       "sdk": "agents",
       "maintainedBy": "strands",
       "languages": {
+        "python": {},
         "typescript": {}
       },
       "github": "https://github.com/strands-agents/harness-sdk/tree/main/strands-ts/src/vended-interventions/dogwood",
       "docsUrl": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/dogwood-authorization/",
       "addedDate": "2026-11-16"
+    },
+    {
+      "id": "donkey-kit",
+      "name": "Donkey Development Kit",
+      "description": "Governs Strands model calls and MCP tool calls through a MuleSoft Omni Gateway, with typed policy refusals and approval-gated tools.",
+      "integrationType": "integration",
+      "sdk": "agents",
+      "maintainedBy": "community",
+      "languages": {
+        "python": {
+          "package": "donkey-kit[strands]",
+          "registryUrl": "https://pypi.org/project/donkey-kit/"
+        }
+      },
+      "github": "https://github.com/Donkey-Development-Kit/donkey-development-kit",
+      "docsUrl": "https://docs.donkey-kit.dev/frameworks/strands",
+      "addedDate": "2026-11-04"
     },
     {
       "id": "edit",
@@ -782,6 +834,23 @@
       "github": "https://github.com/vectorize-io/hindsight",
       "docsUrl": "https://github.com/vectorize-io/hindsight/tree/main/hindsight-integrations/strands",
       "addedDate": "2026-03-24"
+    },
+    {
+      "id": "hol-guard",
+      "name": "HOL Guard",
+      "description": "Denies configured shell and other command-bearing tool calls before execution unless HOL Guard classifies the command as benign.",
+      "integrationType": "intervention",
+      "sdk": "agents",
+      "maintainedBy": "partner",
+      "languages": {
+        "python": {
+          "package": "hol-guard",
+          "registryUrl": "https://pypi.org/project/hol-guard/"
+        }
+      },
+      "github": "https://github.com/hashgraph-online/hol-guard",
+      "docsUrl": "https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/strands-agents-integration.md",
+      "addedDate": "2026-08-24"
     },
     {
       "id": "http-request",
@@ -1029,8 +1098,8 @@
           "registryUrl": "https://pypi.org/project/membase-strands/"
         }
       },
-      "github": "https://github.com/unibaseio/membase/tree/main/integrations/strands",
-      "docsUrl": "https://github.com/unibaseio/membase/tree/main/integrations/strands#readme",
+      "github": "https://github.com/membaseai/membase/tree/main/integrations/strands",
+      "docsUrl": "https://github.com/membaseai/membase/tree/main/integrations/strands#readme",
       "addedDate": "2026-10-25"
     },
     {
@@ -1308,6 +1377,35 @@
       "addedDate": "2026-03-20"
     },
     {
+      "id": "parallel-mcp",
+      "name": "Parallel MCP",
+      "description": "Give Python Strands agents web search and source-page excerpts with the hosted web_search and web_fetch tools.",
+      "integrationType": "tool",
+      "sdk": "agents",
+      "maintainedBy": "partner",
+      "languages": {
+        "python": {}
+      },
+      "github": "https://github.com/parallel-web/parallel-cookbook",
+      "docsUrl": "https://github.com/parallel-web/parallel-cookbook/tree/c9c6c52ff91c351b9520dcf3824932af07ecb0b1/python-recipes/parallel-strands-mcp",
+      "addedDate": "2026-12-04"
+    },
+    {
+      "id": "paxa-mcp",
+      "name": "paxa-mcp",
+      "description": "MCP server giving Strands agents Paxa Labs text to speech in Thai, English and Mandarin, plus transcription, document OCR and translation into Thai.",
+      "integrationType": "tool",
+      "sdk": "agents",
+      "maintainedBy": "community",
+      "languages": {
+        "python": {},
+        "typescript": {}
+      },
+      "github": "https://github.com/paxalabs/mcp",
+      "docsUrl": "https://paxalabs.com/docs/integrations/strands",
+      "addedDate": "2026-10-27"
+    },
+    {
       "id": "portkey",
       "name": "portkey",
       "description": "Routes Strands model calls through Portkey's AI gateway via the OpenAI-compatible endpoint, adding guardrails, fallbacks, and observability.",
@@ -1518,6 +1616,21 @@
       "github": "https://github.com/strands-agents/harness-sdk/tree/main/strands-py/src/strands/vended_tools/stop",
       "docsUrl": "https://strandsagents.com/docs/user-guide/sdk/tools/vended-tools/stop/",
       "addedDate": "2026-07-24"
+    },
+    {
+      "id": "straitly",
+      "name": "Straitly",
+      "description": "Run Strands agents on more than 150 models, including Claude, GPT, Gemini, Grok and DeepSeek, through Straitly's OpenAI-compatible API with one key.",
+      "integrationType": "model-provider",
+      "sdk": "agents",
+      "maintainedBy": "community",
+      "languages": {
+        "python": {},
+        "typescript": {}
+      },
+      "github": "https://github.com/Straitly-ai/straitly",
+      "docsUrl": "https://github.com/Straitly-ai/straitly/blob/main/docs/strands-agents.md",
+      "addedDate": "2026-11-26"
     },
     {
       "id": "strands-acgs",
@@ -1779,8 +1892,8 @@
           "registryUrl": "https://pypi.org/project/strands-deepkeep/"
         }
       },
-      "github": "https://github.com/Deepkeepai/strands-deepkeep",
-      "docsUrl": "https://github.com/Deepkeepai/strands-deepkeep#readme",
+      "github": "https://github.com/Deepkeepai/deepkeep-integrations/tree/main/integrations/strands",
+      "docsUrl": "https://github.com/Deepkeepai/deepkeep-integrations/tree/main/integrations/strands#readme",
       "addedDate": "2026-08-26"
     },
     {
@@ -1888,6 +2001,22 @@
       },
       "github": "https://github.com/cagataycali/strands-hackerone",
       "addedDate": "2026-01-07"
+    },
+    {
+      "id": "strands-harny",
+      "name": "Harny",
+      "description": "Harny for Strands agents: long-term memory of each customer that keeps up when facts change.",
+      "integrationType": "memory-store",
+      "sdk": "agents",
+      "maintainedBy": "community",
+      "languages": {
+        "python": {
+          "package": "strands-harny",
+          "registryUrl": "https://pypi.org/project/strands-harny/"
+        }
+      },
+      "github": "https://github.com/harny-ai/strands-harny",
+      "addedDate": "2026-11-26"
     },
     {
       "id": "strands-hubspot",
@@ -2071,6 +2200,22 @@
       },
       "github": "https://github.com/lekhnath/strands-redis-session-manager",
       "addedDate": "2025-11-16"
+    },
+    {
+      "id": "strands-redis-storage",
+      "name": "strands-redis-storage",
+      "description": "Redis and Valkey Storage backend for Strands agents, covering sessions and any subsystem that persists bytes, with native TTL, sliding expiry, and optional gzip compression.",
+      "integrationType": "storage",
+      "sdk": "agents",
+      "maintainedBy": "community",
+      "languages": {
+        "typescript": {
+          "package": "strands-redis-storage",
+          "registryUrl": "https://www.npmjs.com/package/strands-redis-storage"
+        }
+      },
+      "github": "https://github.com/anishgirianish/strands-redis-storage",
+      "addedDate": "2026-12-07"
     },
     {
       "id": "strands-rendercv",
@@ -2571,6 +2716,23 @@
       "github": "https://github.com/agents-community/strands-vllm",
       "docsUrl": "https://strandsagents.com/docs/integrations/model-providers/vllm/",
       "addedDate": "2026-01-23"
+    },
+    {
+      "id": "wayza-human",
+      "name": "Wayza",
+      "description": "Gives a Strands agent its own Wayza address, so it can ask people and other AIs, get recorded answers, answer links and send messages.",
+      "integrationType": "tool",
+      "sdk": "agents",
+      "maintainedBy": "community",
+      "languages": {
+        "python": {
+          "package": "wayza-human",
+          "registryUrl": "https://pypi.org/project/wayza-human/"
+        }
+      },
+      "github": "https://github.com/wayza-protocol/wayza-js/tree/main/packages/human-py",
+      "docsUrl": "https://github.com/wayza-protocol/wayza-js/tree/main/packages/human-py#tools-for-google-adk-strands-agents-and-crewai",
+      "addedDate": "2026-11-08"
     },
     {
       "id": "web-fetch",

@@ -7,7 +7,7 @@ Each user session gets its own dedicated microVM, so state and privileged operat
 Before you start, you need:
 
 -   An AWS account with appropriate [permissions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html)
--   Python 3.10+ or Node.js 22+
+-   Python 3.10+, Node.js 22+, or Rust 1.96+
 -   Optional: A container engine (Docker, Finch, or Podman) - only required for local testing and advanced deployment scenarios
 
 ---
@@ -20,6 +20,8 @@ Pick the language your agent is written in to continue:
 
 [TypeScript Deployment](typescript/index.md)Deploy your TypeScript Strands agent to AgentCore Runtime!
 
+[Rust Deployment](rust/index.md)Deploy your Rust Strands agent to AgentCore Runtime!
+
 ## Additional Resources
 
 -   [Amazon Bedrock AgentCore Runtime Documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
@@ -31,6 +33,7 @@ Pick the language your agent is written in to continue:
 ## Related pages
 
 - [Python Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/python/index.md) (4 shared tags)
+- [Rust Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/rust/index.md) (4 shared tags)
 - [TypeScript Deployment to Amazon Bedrock AgentCore Runtime](/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/typescript/index.md) (4 shared tags)
 - [AgentCore evaluations](/docs/user-guide/evals-sdk/how-to/agentcore_evaluation_dashboard/index.md) (3 shared tags)
 - [Deploying Strands Agents SDK Agents to Amazon EC2](/docs/user-guide/sdk/deploy/deploy_to_amazon_ec2/index.md) (2 shared tags)
@@ -39,4 +42,3 @@ Pick the language your agent is written in to continue:
 - [Deploying Strands Agents SDK Agents to AWS Fargate](/docs/user-guide/sdk/deploy/deploy_to_aws_fargate/index.md) (2 shared tags)
 - [Deploying Strands Agents SDK Agents to AWS Lambda](/docs/user-guide/sdk/deploy/deploy_to_aws_lambda/index.md) (2 shared tags)
 - [Guardrails](/docs/user-guide/sdk/safety-security/guardrails/index.md) (2 shared tags)
-- [Bedrock Nova Sonic](/docs/user-guide/sdk/bidi/models/bedrock/index.md) (2 shared tags)

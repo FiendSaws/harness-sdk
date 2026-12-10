@@ -1,4 +1,4 @@
-Defined in: [src/hooks/events.ts:784](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L784)
+Defined in: [src/hooks/events.ts:793](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L793)
 
 Event triggered before executing tools. Fired when the model returns tool use blocks that need to be executed. Hook callbacks can set [cancel](#cancel) to prevent all tools from executing.
 
@@ -18,7 +18,7 @@ Event triggered before executing tools. Fired when the model returns tool use bl
 new BeforeToolsEvent(data): BeforeToolsEvent;
 ```
 
-Defined in: [src/hooks/events.ts:797](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L797)
+Defined in: [src/hooks/events.ts:806](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L806)
 
 #### Parameters
 
@@ -58,7 +58,7 @@ The request this event belongs to (`undefined` outside one); pass it to [InvokeO
 readonly type: "beforeToolsEvent";
 ```
 
-Defined in: [src/hooks/events.ts:785](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L785)
+Defined in: [src/hooks/events.ts:794](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L794)
 
 ---
 
@@ -68,7 +68,7 @@ Defined in: [src/hooks/events.ts:785](https://github.com/strands-agents/harness-
 readonly agent: LocalAgent;
 ```
 
-Defined in: [src/hooks/events.ts:786](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L786)
+Defined in: [src/hooks/events.ts:795](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L795)
 
 ---
 
@@ -78,7 +78,7 @@ Defined in: [src/hooks/events.ts:786](https://github.com/strands-agents/harness-
 readonly message: Message;
 ```
 
-Defined in: [src/hooks/events.ts:787](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L787)
+Defined in: [src/hooks/events.ts:796](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L796)
 
 ---
 
@@ -88,7 +88,7 @@ Defined in: [src/hooks/events.ts:787](https://github.com/strands-agents/harness-
 readonly invocationState: InvocationState;
 ```
 
-Defined in: [src/hooks/events.ts:788](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L788)
+Defined in: [src/hooks/events.ts:797](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L797)
 
 ---
 
@@ -98,7 +98,7 @@ Defined in: [src/hooks/events.ts:788](https://github.com/strands-agents/harness-
 cancel: string | boolean = false;
 ```
 
-Defined in: [src/hooks/events.ts:795](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L795)
+Defined in: [src/hooks/events.ts:804](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L804)
 
 Set by hook callbacks to cancel all tool calls. When set to `true`, a default cancel message is used. When set to a string, that string is used as the tool result error message.
 
@@ -110,7 +110,7 @@ Set by hook callbacks to cancel all tool calls. When set to `true`, a default ca
 interrupt<T>(params): T;
 ```
 
-Defined in: [src/hooks/events.ts:812](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L812)
+Defined in: [src/hooks/events.ts:821](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L821)
 
 Raises an interrupt for human-in-the-loop workflows. If a response is available (from a previous resume), returns it immediately. Otherwise, throws an InterruptError to halt agent execution.
 
@@ -144,7 +144,7 @@ The user’s response when resuming from an interrupt
 toJSON(): Pick<BeforeToolsEvent, "type" | "message">;
 ```
 
-Defined in: [src/hooks/events.ts:820](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L820)
+Defined in: [src/hooks/events.ts:829](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L829)
 
 Serializes for wire transport, excluding the agent reference, invocationState, and mutable cancel flag. Called automatically by JSON.stringify().
 

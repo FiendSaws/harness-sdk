@@ -143,13 +143,17 @@ A document to include in a message.
 
 Supported image formats.
 
+#### ImageDetail
+
+Supported image detail levels.
+
 ## ImageSource
 
 ```python
 class ImageSource(TypedDict)
 ```
 
-Defined in: [src/strands/types/media.py:152](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L152)
+Defined in: [src/strands/types/media.py:155](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L155)
 
 Contains the content of an image.
 
@@ -166,7 +170,7 @@ Only one of `bytes` or `s3Location` should be specified.
 class ImageContent(TypedDict)
 ```
 
-Defined in: [src/strands/types/media.py:166](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L166)
+Defined in: [src/strands/types/media.py:169](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L169)
 
 An image to include in a message.
 
@@ -174,6 +178,7 @@ An image to include in a message.
 
 -   `format` - The format of the image (e.g., “png”, “jpeg”).
 -   `source` - The source containing the image’s binary content.
+-   `detail` - The resolution the model processes the image at. Used by `OpenAIModel`, `OpenAIResponsesModel`, `OpenAIRealtimeModel`, `OpenAILiveModel`, `LlamaCppModel`, and the providers built on `OpenAIModel`; ignored by other providers.
 
 ## ImageBlock
 
@@ -182,7 +187,7 @@ An image to include in a message.
 class ImageBlock()
 ```
 
-Defined in: [src/strands/types/media.py:183](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L183)
+Defined in: [src/strands/types/media.py:190](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L190)
 
 Image content for a message.
 
@@ -190,6 +195,7 @@ Image content for a message.
 
 -   `format` - Image format.
 -   `source` - Source containing the image.
+-   `detail` - Resolution the model processes the image at.
 
 #### to\_dict
 
@@ -197,7 +203,7 @@ Image content for a message.
 def to_dict() -> _ImageBlockData
 ```
 
-Defined in: [src/strands/types/media.py:194](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L194)
+Defined in: [src/strands/types/media.py:203](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L203)
 
 Return the dictionary form of this block.
 
@@ -211,7 +217,7 @@ Supported video formats.
 class VideoSource(TypedDict)
 ```
 
-Defined in: [src/strands/types/media.py:203](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L203)
+Defined in: [src/strands/types/media.py:215](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L215)
 
 Contains the content of a video.
 
@@ -228,7 +234,7 @@ Only one of `bytes` or `s3Location` should be specified.
 class VideoContent(TypedDict)
 ```
 
-Defined in: [src/strands/types/media.py:217](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L217)
+Defined in: [src/strands/types/media.py:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/types/media.py#L229)
 
 A video to include in a message.
 

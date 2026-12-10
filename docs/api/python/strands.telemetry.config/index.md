@@ -22,7 +22,7 @@ Resource object with standard service information.
 class StrandsTelemetry()
 ```
 
-Defined in: [src/strands/telemetry/config.py:51](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L51)
+Defined in: [src/strands/telemetry/config.py:65](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L65)
 
 OpenTelemetry configuration and setup for Strands applications.
 
@@ -37,6 +37,14 @@ Automatically initializes a tracer provider with text map propagators. Trace exp
     -   OTEL\_EXPORTER\_OTLP\_ENDPOINT: OTLP endpoint URL
     -   OTEL\_EXPORTER\_OTLP\_HEADERS: Headers for OTLP requests
     -   OTEL\_SERVICE\_NAME: Overrides resource service name
+    
+    Either of the following, set to “true”, silences Strands’ own spans and metrics. They differ in blast radius:
+    
+    -   OTEL\_SDK\_DISABLED: the OpenTelemetry-standard flag. The OTel SDK no-ops process-wide, so telemetry the host application emits through its own instrumentation is suppressed alongside Strands’.
+    -   STRANDS\_OTEL\_DISABLED: Strands-specific. Strands’ tracer and metrics client fall back to no-op providers, while the host application’s own OpenTelemetry pipeline keeps recording. Use this one to keep your own instrumentation (e.g. a Bedrock instrumentor calling an agent as a tool) while silencing Strands.
+    
+    Both are read once, when the tracer and the metrics client are first constructed. Those are process-lifetime singletons, so the variable has to be set before the first agent / tracer / metrics call — changing it afterwards has no effect for the remainder of the process.
+    
 
 **Examples**:
 
@@ -70,7 +78,7 @@ To setup global meter provider
 def __init__(tracer_provider: SDKTracerProvider | None = None) -> None
 ```
 
-Defined in: [src/strands/telemetry/config.py:91](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L91)
+Defined in: [src/strands/telemetry/config.py:121](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L121)
 
 Initialize the StrandsTelemetry instance.
 
@@ -87,7 +95,7 @@ Initialize the StrandsTelemetry instance.
 def setup_console_exporter(**kwargs: Any) -> "StrandsTelemetry"
 ```
 
-Defined in: [src/strands/telemetry/config.py:130](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L130)
+Defined in: [src/strands/telemetry/config.py:157](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L157)
 
 Set up console exporter for the tracer provider.
 
@@ -108,7 +116,7 @@ Set up console exporter for the tracer provider.
 def setup_otlp_exporter(**kwargs: Any) -> "StrandsTelemetry"
 ```
 
-Defined in: [src/strands/telemetry/config.py:152](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L152)
+Defined in: [src/strands/telemetry/config.py:179](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L179)
 
 Set up OTLP exporter for the tracer provider.
 
@@ -131,7 +139,7 @@ def setup_baggage_processor(
 ) -> "StrandsTelemetry"
 ```
 
-Defined in: [src/strands/telemetry/config.py:177](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L177)
+Defined in: [src/strands/telemetry/config.py:204](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L204)
 
 Set up a baggage span processor for the tracer provider.
 
@@ -149,10 +157,28 @@ Set up a baggage span processor for the tracer provider.
 #### setup\_meter
 
 ```python
-def setup_meter(enable_console_exporter: bool = False,
-                enable_otlp_exporter: bool = False) -> "StrandsTelemetry"
+def setup_meter(
+        enable_console_exporter: bool = False,
+        enable_otlp_exporter: bool = False,
+        *,
+        meter_provider_kwargs: dict[str, Any] | None = None
+) -> "StrandsTelemetry"
 ```
 
-Defined in: [src/strands/telemetry/config.py:200](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L200)
+Defined in: [src/strands/telemetry/config.py:227](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/telemetry/config.py#L227)
 
 Initialize the OpenTelemetry Meter.
+
+**Arguments**:
+
+-   `enable_console_exporter` - When True, attach a console metrics exporter.
+-   `enable_otlp_exporter` - When True, attach an OTLP metrics exporter.
+-   `meter_provider_kwargs` - Additional keyword arguments to pass to OpenTelemetry’s MeterProvider initializer (e.g., views, shutdown\_on\_exit). Passing resource or metric\_readers raises TypeError because this method supplies them.
+
+**Returns**:
+
+-   `self` - Enables method chaining.
+
+**Raises**:
+
+-   `TypeError` - If resource or metric\_readers is passed in meter\_provider\_kwargs.

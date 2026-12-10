@@ -1,4 +1,4 @@
-Defined in: [src/agent/agent.ts:427](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L427)
+Defined in: [src/agent/agent.ts:462](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L462)
 
 Orchestrates the interaction between a model, a set of tools, and MCP clients. The Agent is responsible for managing the lifecycle of tools and clients and invoking the core decision-making loop.
 
@@ -14,7 +14,7 @@ Orchestrates the interaction between a model, a set of tools, and MCP clients. T
 new Agent(config?): Agent;
 ```
 
-Defined in: [src/agent/agent.ts:585](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L585)
+Defined in: [src/agent/agent.ts:621](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L621)
 
 Creates an instance of the Agent.
 
@@ -36,7 +36,7 @@ Creates an instance of the Agent.
 messages: Message[];
 ```
 
-Defined in: [src/agent/agent.ts:434](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L434)
+Defined in: [src/agent/agent.ts:469](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L469)
 
 The conversation history of messages between user and assistant.
 
@@ -52,7 +52,7 @@ The conversation history of messages between user and assistant.
 readonly appState: StateStore;
 ```
 
-Defined in: [src/agent/agent.ts:439](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L439)
+Defined in: [src/agent/agent.ts:474](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L474)
 
 App state storage accessible to tools and application logic. State is not passed to the model during inference.
 
@@ -68,7 +68,7 @@ App state storage accessible to tools and application logic. State is not passed
 readonly modelState: StateStore;
 ```
 
-Defined in: [src/agent/agent.ts:445](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L445)
+Defined in: [src/agent/agent.ts:480](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L480)
 
 Runtime state for the model provider. Used by stateful models to persist provider-specific data (e.g., response IDs for conversation chaining) across invocations.
 
@@ -84,7 +84,7 @@ Runtime state for the model provider. Used by stateful models to persist provide
 model: Model;
 ```
 
-Defined in: [src/agent/agent.ts:451](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L451)
+Defined in: [src/agent/agent.ts:486](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L486)
 
 The model provider used by the agent for inference.
 
@@ -100,7 +100,7 @@ The model provider used by the agent for inference.
 systemPrompt?: SystemPrompt;
 ```
 
-Defined in: [src/agent/agent.ts:458](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L458)
+Defined in: [src/agent/agent.ts:493](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L493)
 
 The system prompt to pass to the model provider.
 
@@ -116,7 +116,7 @@ The system prompt to pass to the model provider.
 readonly name: string;
 ```
 
-Defined in: [src/agent/agent.ts:463](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L463)
+Defined in: [src/agent/agent.ts:498](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L498)
 
 The name of the agent.
 
@@ -132,7 +132,7 @@ The name of the agent.
 readonly id: string;
 ```
 
-Defined in: [src/agent/agent.ts:468](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L468)
+Defined in: [src/agent/agent.ts:503](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L503)
 
 The unique identifier of the agent instance.
 
@@ -148,7 +148,7 @@ The unique identifier of the agent instance.
 readonly description?: string;
 ```
 
-Defined in: [src/agent/agent.ts:473](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L473)
+Defined in: [src/agent/agent.ts:508](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L508)
 
 Optional description of what the agent does.
 
@@ -164,7 +164,7 @@ Optional description of what the agent does.
 readonly contextManager?: ContextManager;
 ```
 
-Defined in: [src/agent/agent.ts:478](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L478)
+Defined in: [src/agent/agent.ts:513](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L513)
 
 The context manager for strategy-driven offloading, if configured.
 
@@ -180,7 +180,7 @@ The context manager for strategy-driven offloading, if configured.
 readonly sessionManager?: SessionManager;
 ```
 
-Defined in: [src/agent/agent.ts:482](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L482)
+Defined in: [src/agent/agent.ts:517](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L517)
 
 The session manager for saving and restoring agent sessions, if configured.
 
@@ -192,7 +192,7 @@ The session manager for saving and restoring agent sessions, if configured.
 readonly memoryManager?: MemoryManager;
 ```
 
-Defined in: [src/agent/agent.ts:488](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L488)
+Defined in: [src/agent/agent.ts:523](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L523)
 
 The memory manager for cross-session memory retrieval and storage, if configured.
 
@@ -204,7 +204,7 @@ The memory manager for cross-session memory retrieval and storage, if configured
 readonly storage?: Storage<string, string>;
 ```
 
-Defined in: [src/agent/agent.ts:493](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L493)
+Defined in: [src/agent/agent.ts:528](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L528)
 
 Default storage backend for agent subsystems.
 
@@ -220,7 +220,7 @@ Default storage backend for agent subsystems.
 readonly baggageAttributes: Readonly<Record<string, string>>;
 ```
 
-Defined in: [src/agent/agent.ts:498](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L498)
+Defined in: [src/agent/agent.ts:533](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L533)
 
 OpenTelemetry baggage entries attached to the context for every invocation.
 
@@ -232,7 +232,7 @@ OpenTelemetry baggage entries attached to the context for every invocation.
 _interruptState: InterruptState;
 ```
 
-Defined in: [src/agent/agent.ts:572](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L572)
+Defined in: [src/agent/agent.ts:608](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L608)
 
 Interrupt state for human-in-the-loop workflows.
 
@@ -246,7 +246,7 @@ Interrupt state for human-in-the-loop workflows.
 get sandbox(): Sandbox;
 ```
 
-Defined in: [src/agent/agent.ts:508](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L508)
+Defined in: [src/agent/agent.ts:543](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L543)
 
 Execution environment for running commands, code, and file operations.
 
@@ -272,7 +272,7 @@ DefaultNotConfiguredError if no sandbox is configured for this environment (e.g.
 get auxModel(): Model;
 ```
 
-Defined in: [src/agent/agent.ts:522](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L522)
+Defined in: [src/agent/agent.ts:557](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L557)
 
 Model for auxiliary side calls (summarization, memory extraction, classification, steering, web fetch). Resolution order: `configured auxModel > model`.
 
@@ -292,7 +292,7 @@ Error if assigned a [ModelRouter](/docs/api/typescript/ModelRouter/index.md).
 set auxModel(auxModel): void;
 ```
 
-Defined in: [src/agent/agent.ts:526](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L526)
+Defined in: [src/agent/agent.ts:561](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L561)
 
 Model used for auxiliary side calls; defaults to `model`. See [Agent.auxModel](#auxmodel).
 
@@ -320,7 +320,7 @@ Model used for auxiliary side calls; defaults to `model`. See [Agent.auxModel](#
 get sessionId(): string;
 ```
 
-Defined in: [src/agent/agent.ts:536](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L536)
+Defined in: [src/agent/agent.ts:571](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L571)
 
 A stable, unique identifier for the current conversation session.
 
@@ -344,7 +344,7 @@ If a SessionManager is attached, delegates to its sessionId. Otherwise, lazily g
 get tools(): Tool[];
 ```
 
-Defined in: [src/agent/agent.ts:1076](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1076)
+Defined in: [src/agent/agent.ts:1113](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1113)
 
 The tools this agent can use.
 
@@ -362,7 +362,7 @@ The tools this agent can use.
 get toolRegistry(): ToolRegistry;
 ```
 
-Defined in: [src/agent/agent.ts:1083](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1083)
+Defined in: [src/agent/agent.ts:1120](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1120)
 
 The tool registry for managing the agent’s tools.
 
@@ -386,7 +386,7 @@ get toolExecutor():
   | SequentialToolExecutor;
 ```
 
-Defined in: [src/agent/agent.ts:1096](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1096)
+Defined in: [src/agent/agent.ts:1133](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1133)
 
 Executor for tool calls from a single assistant turn.
 
@@ -406,7 +406,7 @@ Error if assigned an unrecognized string shorthand.
 set toolExecutor(toolExecutor): void;
 ```
 
-Defined in: [src/agent/agent.ts:1100](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1100)
+Defined in: [src/agent/agent.ts:1137](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1137)
 
 ##### Parameters
 
@@ -428,7 +428,7 @@ Defined in: [src/agent/agent.ts:1100](https://github.com/strands-agents/harness-
 get metrics(): AgentMetrics;
 ```
 
-Defined in: [src/agent/agent.ts:1107](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1107)
+Defined in: [src/agent/agent.ts:1144](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1144)
 
 Read-only snapshot of accumulated agent metrics (cycles, token usage, tool stats).
 
@@ -450,7 +450,7 @@ Read-only snapshot of accumulated agent metrics (cycles, token usage, tool stats
 get isInvoking(): boolean;
 ```
 
-Defined in: [src/agent/agent.ts:1114](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1114)
+Defined in: [src/agent/agent.ts:1151](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1151)
 
 Whether the agent is currently processing an invocation.
 
@@ -468,7 +468,7 @@ Whether the agent is currently processing an invocation.
 get tool(): ToolCallerProxy;
 ```
 
-Defined in: [src/agent/agent.ts:1135](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1135)
+Defined in: [src/agent/agent.ts:1172](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1172)
 
 Direct tool calling accessor.
 
@@ -498,7 +498,7 @@ Supports underscore-to-hyphen and case-insensitive name resolution. Results are 
 get cancelSignal(): AbortSignal;
 ```
 
-Defined in: [src/agent/agent.ts:1145](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1145)
+Defined in: [src/agent/agent.ts:1182](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1182)
 
 The cancellation signal for the current invocation.
 
@@ -524,7 +524,7 @@ addHook<T>(
 ): HookCleanup;
 ```
 
-Defined in: [src/agent/agent.ts:768](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L768)
+Defined in: [src/agent/agent.ts:805](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L805)
 
 Register a hook callback for a specific event type.
 
@@ -575,7 +575,7 @@ cleanup()
 addMiddleware<TContext, TResult, TEvent>(phase, handler): () => void;
 ```
 
-Defined in: [src/agent/agent.ts:788](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L788)
+Defined in: [src/agent/agent.ts:825](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L825)
 
 Register an Input phase handler that transforms context before execution. Input handlers run before Wrap and Output handlers.
 
@@ -617,7 +617,7 @@ agent.addMiddleware(InvokeModelStage.Input, async (context) => ({
 addMiddleware<TContext, TResult, TEvent>(phase, handler): () => void;
 ```
 
-Defined in: [src/agent/agent.ts:796](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L796)
+Defined in: [src/agent/agent.ts:833](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L833)
 
 Register a Wrap phase handler via the explicit `.Wrap` sub-token. Equivalent to passing the stage token directly.
 
@@ -650,7 +650,7 @@ Register a Wrap phase handler via the explicit `.Wrap` sub-token. Equivalent to 
 addMiddleware<TContext, TResult, TEvent>(phase, handler): () => void;
 ```
 
-Defined in: [src/agent/agent.ts:813](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L813)
+Defined in: [src/agent/agent.ts:850](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L850)
 
 Register an Output phase handler that transforms the result after execution. Output handlers see the result after Wrap handlers complete. Execution order: Input → Wrap → Output.
 
@@ -692,7 +692,7 @@ agent.addMiddleware(InvokeModelStage.Output, async (result) => {
 addMiddleware<TContext, TResult, TEvent>(stage, handler): () => void;
 ```
 
-Defined in: [src/agent/agent.ts:838](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L838)
+Defined in: [src/agent/agent.ts:875](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L875)
 
 Register a middleware handler for a given stage (Wrap phase). Middleware wraps stage execution and can intercept, transform, or short-circuit operations.
 
@@ -743,7 +743,7 @@ cleanup()
 initialize(): Promise<void>;
 ```
 
-Defined in: [src/agent/agent.ts:884](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L884)
+Defined in: [src/agent/agent.ts:921](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L921)
 
 #### Returns
 
@@ -757,7 +757,7 @@ Defined in: [src/agent/agent.ts:884](https://github.com/strands-agents/harness-s
 cancel(options?): void;
 ```
 
-Defined in: [src/agent/agent.ts:1178](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1178)
+Defined in: [src/agent/agent.ts:1215](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1215)
 
 Cancels the current agent invocation cooperatively. Idempotent; no-op for the invocation when the agent is not invoking (`cancelBackgroundTasks` still applies). The pending `invoke`/`stream` resolves with `stopReason: 'cancelled'`, or with its natural `stopReason` if it had already finished its turn and was only waiting for background tasks.
 
@@ -800,7 +800,7 @@ context.agent.cancel({ message: 'Task complete', afterCurrentTools: true })
 invoke(args, options?): Promise<AgentResult>;
 ```
 
-Defined in: [src/agent/agent.ts:1254](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1254)
+Defined in: [src/agent/agent.ts:1291](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1291)
 
 Invokes the agent and returns the final result.
 
@@ -839,7 +839,7 @@ console.log(result.lastMessage) // Agent's response
 shutdown(): Promise<void>;
 ```
 
-Defined in: [src/agent/agent.ts:1277](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1277)
+Defined in: [src/agent/agent.ts:1314](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1314)
 
 Runs the agent’s shutdown procedures at end of life. Safe to call more than once, and a no-op when there is nothing to release.
 
@@ -865,7 +865,7 @@ await agent.invoke('summarize the repo')
 [asyncDispose](): Promise<void>;
 ```
 
-Defined in: [src/agent/agent.ts:1285](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1285)
+Defined in: [src/agent/agent.ts:1322](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1322)
 
 Runs [Agent.shutdown](#shutdown) when the agent leaves an `await using` scope, on normal exit and on throw, so its shutdown procedures run without a manual `finally`.
 
@@ -881,7 +881,7 @@ Runs [Agent.shutdown](#shutdown) when the agent leaves an `await using` scope, o
 stream(args, options?): AsyncGenerator<AgentStreamEvent, AgentResult, undefined>;
 ```
 
-Defined in: [src/agent/agent.ts:1319](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1319)
+Defined in: [src/agent/agent.ts:1356](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1356)
 
 Streams the agent execution, yielding events and returning the final result.
 
@@ -931,7 +931,7 @@ for await (const event of agent.stream('Hello')) {
 asTool(options?): Tool;
 ```
 
-Defined in: [src/agent/agent.ts:1662](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1662)
+Defined in: [src/agent/agent.ts:1702](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1702)
 
 Returns a [Tool](/docs/api/typescript/Tool/index.md) that wraps this agent, allowing it to be used as a tool by another agent.
 
@@ -971,7 +971,7 @@ const writer = new Agent({ tools: [researcher] })
 takeSnapshot(options): Snapshot;
 ```
 
-Defined in: [src/agent/agent.ts:1696](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1696)
+Defined in: [src/agent/agent.ts:1736](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1736)
 
 Captures a point-in-time snapshot of the agent’s current state.
 
@@ -1027,7 +1027,7 @@ const withMeta = agent.takeSnapshot({ preset: 'session', appData: { userId: 'u-1
 loadSnapshot(snapshot): void;
 ```
 
-Defined in: [src/agent/agent.ts:1725](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1725)
+Defined in: [src/agent/agent.ts:1765](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/agent/agent.ts#L1765)
 
 Restores agent state from a previously captured snapshot.
 

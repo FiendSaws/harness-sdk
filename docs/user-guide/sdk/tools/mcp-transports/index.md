@@ -41,6 +41,9 @@ with stdio_mcp_client:
 
 (( tab "TypeScript" ))
 ```typescript
+import { Agent, McpClient } from '@strands-agents/sdk'
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
+
 const stdioClient = new McpClient({
   transport: new StdioClientTransport({
     command: 'uvx',
@@ -123,10 +126,13 @@ oauth_mcp_client = MCPClient(
     auth={
         "client_id": os.environ["OAUTH_CLIENT_ID"],
         "client_secret": os.environ["OAUTH_CLIENT_SECRET"],
+        "issuer": "https://auth.example.com",  # recommended
         "scopes": ["mcp:tools"],  # optional
     },
 )
 ```
+
+Set `issuer` to the issuer URL of the authorization server that issued the credentials. The client then requests tokens only through that authorization server and stops if the MCP server points anywhere else. Without `issuer`, the credentials go to whichever authorization server the MCP server advertises, and `MCPClient` emits a warning. `issuer` requires `mcp` 1.30.0 or later on the 1.x line, or 2.2.0 or later; on an older version, `MCPClient` raises a `ValueError` instead of ignoring it.
 
 `scopes` is joined with spaces and is advisory only: if the server advertises its own scopes (via the `WWW-Authenticate` header or its protected-resource or authorization-server metadata), those scopes are used instead and this value is ignored. Token acquisition and refresh happen automatically. Combine `headers` with `auth` when the server also expects custom headers.
 
@@ -150,7 +156,8 @@ oauth_mcp_client = MCPClient(
       "url": "https://api.example.com/mcp/",
       "auth": {
         "client_id": "${OAUTH_CLIENT_ID}",
-        "client_secret": "${OAUTH_CLIENT_SECRET}"
+        "client_secret": "${OAUTH_CLIENT_SECRET}",
+        "issuer": "https://auth.example.com"
       }
     }
   }
@@ -183,10 +190,11 @@ mcp_client = MCPClient(lambda: aws_iam_streamablehttp_client(
 
 (( tab "TypeScript" ))
 ```typescript
+import { Agent, McpClient } from '@strands-agents/sdk'
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
+
 const httpClient = new McpClient({
-  transport: new StreamableHTTPClientTransport(
-    new URL('http://localhost:8000/mcp')
-  ) as Transport,
+  transport: new StreamableHTTPClientTransport(new URL('http://localhost:8000/mcp')),
 })
 
 const agentHttp = new Agent({
@@ -204,9 +212,37 @@ const githubMcpClient = new McpClient({
         },
       },
     }
-  ) as Transport,
+  ),
 })
 ```
+
+**OAuth authentication**
+
+For servers protected by OAuth, pass the server `url` with an `auth` credential. `McpClient` authenticates with the OAuth client\_credentials grant:
+
+```typescript
+const clientId = process.env.OAUTH_CLIENT_ID
+const clientSecret = process.env.OAUTH_CLIENT_SECRET
+
+if (!clientId || !clientSecret) {
+  throw new Error('Set OAUTH_CLIENT_ID and OAUTH_CLIENT_SECRET')
+}
+
+const oauthMcpClient = new McpClient({
+  url: 'https://api.example.com/mcp/',
+  auth: {
+    clientId,
+    clientSecret,
+    issuer: 'https://auth.example.com',
+    scopes: ['mcp:tools'],
+  },
+  headers: { 'X-Client-Name': 'support-agent' },
+})
+
+const agent = new Agent({ tools: [oauthMcpClient] })
+```
+
+Set `issuer` to the issuer URL of the authorization server that issued the credentials. The client then requests tokens only through that authorization server and stops if the MCP server points anywhere else. Without `issuer`, the credentials go to whichever authorization server the MCP server advertises, and `McpClient` logs a warning.
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
@@ -258,7 +294,8 @@ with sse_mcp_client:
 
 (( tab "TypeScript" ))
 ```typescript
-import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js'
+import { Agent, McpClient } from '@strands-agents/sdk'
+import { SSEClientTransport } from '@modelcontextprotocol/client'
 
 const sseClient = new McpClient({
   transport: new SSEClientTransport(new URL('http://localhost:8000/sse')),

@@ -86,6 +86,127 @@ agent = Agent(model=ollama_model)
 agent("Tell me about Strands agents.") # Prints model output to stdout by default
 ```
 
+## Switch between hosted OpenAI and local Ollama
+
+Run the same Python agent against hosted OpenAI and an Ollama model on your machine. Only the model configuration changes. For either provider, the prompt asks “Has order A-104 shipped?” and directs the model to call `lookup_order`. The script checks the tool execution and the `OrderStatus` Pydantic object against a fictional order. It prints a label as each text or tool-input event arrives and writes OpenTelemetry spans to standard error.
+
+Install the SDK with both provider extras in a Python 3.10 or newer environment.
+
+```bash
+python -m pip install 'strands-agents[openai,ollama]'
+```
+
+The hosted run uses `gpt-4o-mini` by default and reads `OPENAI_API_KEY` from your environment. For the local run, start Ollama with `ollama serve` in another terminal if it isn’t already running. Then pull the example model.
+
+```bash
+ollama pull gemma4:e2b-it-bf16
+```
+
+Save the following script as `hosted_to_local.py`.
+
+```python
+import argparse
+import asyncio
+import os
+import sys
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
+from strands import Agent, tool
+from strands.models.ollama import OllamaModel
+from strands.models.openai import OpenAIModel
+from strands.telemetry import StrandsTelemetry
+
+PROMPT = (
+    "Has order A-104 shipped? Call lookup_order with the order ID, "
+    "then use the tool result to answer with OrderStatus."
+)
+
+
+class OrderStatus(BaseModel):
+    """The order ID and shipping status returned by the lookup."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    order_id: str
+    status: Literal["processing", "shipped"]
+
+
+@tool
+def lookup_order(order_id: str) -> str:
+    """Look up a fictional order's shipping status.
+
+    Args:
+        order_id: The order ID to look up.
+    """
+    if order_id != "A-104":
+        raise ValueError("Unknown order ID")
+    return "shipped"
+
+
+async def main(provider: str) -> None:
+    if provider == "openai":
+        model = OpenAIModel(model_id=os.environ.get("OPENAI_MODEL_ID", "gpt-4o-mini"))
+    else:
+        model = OllamaModel(
+            host=os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434"),
+            model_id=os.environ.get("OLLAMA_MODEL_ID", "gemma4:e2b-it-bf16"),
+        )
+
+    StrandsTelemetry().setup_console_exporter(out=sys.stderr)
+    agent = Agent(model=model, tools=[lookup_order], callback_handler=None)
+    result = None
+    deltas = 0
+    async for event in agent.stream_async(
+        PROMPT, structured_output_model=OrderStatus, limits={"turns": 6}
+    ):
+        if event.get("data"):
+            print("Streamed text", flush=True)
+            deltas += 1
+        elif event.get("type") == "tool_use_stream":
+            print("Streamed tool input", flush=True)
+            deltas += 1
+        elif "result" in event:
+            result = event["result"]
+
+    if result is None or not deltas:
+        raise RuntimeError("Expected a final result and a streamed text or tool event.")
+    calls = result.metrics.tool_metrics.get("lookup_order")
+    if calls is None or calls.success_count == 0:
+        raise RuntimeError("The model did not successfully call lookup_order.")
+    order = result.structured_output
+    expected = OrderStatus(order_id="A-104", status="shipped")
+    if not isinstance(order, OrderStatus) or order != expected:
+        raise RuntimeError("The structured output did not match the example order.")
+    print(order.model_dump_json())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Check a fictional order's status.")
+    parser.add_argument("provider", choices=["openai", "ollama"])
+    asyncio.run(main(parser.parse_args().provider))
+```
+
+Run each provider from the directory containing the script.
+
+```bash
+python hosted_to_local.py openai 2>openai-trace.log
+python hosted_to_local.py ollama 2>ollama-trace.log
+```
+
+With Python 3.13.14, `strands-agents` 1.69.0, and Ollama 0.40.6 running `gemma4:e2b-it-bf16`, the local run printed the following output.
+
+```text
+Streamed tool input
+Streamed tool input
+{"order_id":"A-104","status":"shipped"}
+```
+
+The script checks that `lookup_order` succeeded and that the validated object matches the order. In `ollama-trace.log`, `invoke_agent Strands Agents` was the root span. The `chat`, `execute_tool lookup_order`, and `execute_tool OrderStatus` spans shared its `trace_id`.
+
+To check the hosted model, run the `openai` command with your API key. Check for a zero exit status, the expected order JSON, and a lookup span in `openai-trace.log`. The number and order of stream events can differ by model.
+
+Set `OPENAI_MODEL_ID` or `OLLAMA_MODEL_ID` to try another model. Set `OLLAMA_HOST` if your Ollama server uses a different address or port. The default is `http://127.0.0.1:11434`. Pull the corresponding model tag on that server. Choose a model that supports tool calling. The Ollama provider cannot force a tool call, so a local model may skip the lookup or fail to return the requested schema. The script reports a failure in either case.
+
 ## Configuration Options
 
 The [`OllamaModel`](/docs/api/python/strands.models.ollama) supports various [configuration parameters](/docs/api/python/strands.models.ollama#OllamaModel.OllamaConfig):

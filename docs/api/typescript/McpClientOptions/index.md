@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:254](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L254)
+Defined in: [src/mcp/client.ts:257](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L257)
 
 Behavioral options shared by all MCP client configurations.
 
@@ -14,7 +14,7 @@ Behavioral options shared by all MCP client configurations.
 applicationName?: string;
 ```
 
-Defined in: [src/mcp/client.ts:64](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L64)
+Defined in: [src/mcp/client.ts:65](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L65)
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: [src/mcp/client.ts:64](https://github.com/strands-agents/harness-sdk
 applicationVersion?: string;
 ```
 
-Defined in: [src/mcp/client.ts:65](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L65)
+Defined in: [src/mcp/client.ts:66](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L66)
 
 #### Inherited from
 
@@ -42,7 +42,7 @@ Defined in: [src/mcp/client.ts:65](https://github.com/strands-agents/harness-sdk
 disableMcpInstrumentation?: boolean;
 ```
 
-Defined in: [src/mcp/client.ts:256](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L256)
+Defined in: [src/mcp/client.ts:259](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L259)
 
 Disable OpenTelemetry MCP instrumentation.
 
@@ -54,7 +54,7 @@ Disable OpenTelemetry MCP instrumentation.
 prefix?: string;
 ```
 
-Defined in: [src/mcp/client.ts:259](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L259)
+Defined in: [src/mcp/client.ts:262](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L262)
 
 Prefix for agent-facing tool names, applied as `<prefix>_<toolName>`.
 
@@ -66,7 +66,7 @@ Prefix for agent-facing tool names, applied as `<prefix>_<toolName>`.
 toolFilters?: McpToolFilters;
 ```
 
-Defined in: [src/mcp/client.ts:262](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L262)
+Defined in: [src/mcp/client.ts:265](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L265)
 
 Filters controlling which tools this client exposes.
 
@@ -78,7 +78,7 @@ Filters controlling which tools this client exposes.
 tasksConfig?: TasksConfig;
 ```
 
-Defined in: [src/mcp/client.ts:265](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L265)
+Defined in: [src/mcp/client.ts:268](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L268)
 
 Enables automatic execution for legacy task tools. Experimental: subject to change.
 
@@ -90,7 +90,7 @@ Enables automatic execution for legacy task tools. Experimental: subject to chan
 listMaxPages?: number;
 ```
 
-Defined in: [src/mcp/client.ts:268](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L268)
+Defined in: [src/mcp/client.ts:271](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L271)
 
 Page cap for the no-token list methods, which aggregate every page. 0 disables the cap. Defaults to the MCP client’s 64.
 
@@ -102,7 +102,7 @@ Page cap for the no-token list methods, which aggregate every page. 0 disables t
 progressCallback?: McpProgressCallback;
 ```
 
-Defined in: [src/mcp/client.ts:276](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L276)
+Defined in: [src/mcp/client.ts:279](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L279)
 
 Callback for progress notifications during tool calls, including calls an agent makes. Not delivered for calls the server runs as a task (`tasksConfig` with a task-capable server). The `total` and `message` fields may be absent when the server does not provide them. A per-call `progressCallback` takes precedence.
 
@@ -114,7 +114,7 @@ Callback for progress notifications during tool calls, including calls an agent 
 elicitationCallback?: ElicitationCallback;
 ```
 
-Defined in: [src/mcp/client.ts:283](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L283)
+Defined in: [src/mcp/client.ts:286](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L286)
 
 Callback to handle server-initiated elicitation requests. When provided, the client advertises elicitation support (form + url modes) and routes incoming elicitation requests to this callback.
 
@@ -126,7 +126,7 @@ Callback to handle server-initiated elicitation requests. When provided, the cli
 continueOnError?: boolean;
 ```
 
-Defined in: [src/mcp/client.ts:286](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L286)
+Defined in: [src/mcp/client.ts:289](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L289)
 
 When true, connection failures and overlong prefixed names during tool listing are skipped with warnings.
 
@@ -138,7 +138,7 @@ When true, connection failures and overlong prefixed names during tool listing a
 logHandler?: (params) => void;
 ```
 
-Defined in: [src/mcp/client.ts:289](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L289)
+Defined in: [src/mcp/client.ts:292](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L292)
 
 Called when the server emits a log message. Defaults to routing through the Strands logger.
 

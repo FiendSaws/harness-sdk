@@ -99,7 +99,7 @@ To reuse a client you built yourself, such as an `openai.AsyncOpenAI` pointed at
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
-The `clientConfig` configures the underlying OpenAI client. For a complete list of available options, refer to the [OpenAI TypeScript SDK](https://github.com/openai/openai-node).
+The `clientConfig` configures the underlying OpenAI client. For a complete list of available options, refer to the [OpenAI TypeScript SDK](https://github.com/openai/openai-node). To reuse a client you built yourself, pass it as `client` instead; combining it with `apiKey` or `clientConfig` throws an error.
 (( /tab "TypeScript" ))
 
 (( tab "Rust" ))
@@ -710,6 +710,20 @@ Native token counting is not implemented. The provider uses a character-based he
 The provider uses the character-based heuristic: characters divided by four for text and by two for JSON. It does not call OpenAI’s native token counting API.
 (( /tab "Rust" ))
 
+### Image detail
+
+(( tab "Python" ))
+Set `detail` (`low`, `high`, or `auto`) on an image block to choose the resolution the model processes the image at. When `detail` is not set, the provider sends no detail and OpenAI uses its default. See [Image detail](/docs/user-guide/sdk/model-providers/openai/index.md#image-detail) for an example.
+(( /tab "Python" ))
+
+(( tab "TypeScript" ))
+Set `detail` (`low`, `high`, or `auto`) on an `ImageBlock` to choose the resolution the model processes the image at. When `detail` is not set, the provider sends no detail and OpenAI uses its default. See [Image detail](/docs/user-guide/sdk/model-providers/openai/index.md#image-detail) for an example.
+(( /tab "TypeScript" ))
+
+(( tab "Rust" ))
+Set `detail` (`ImageDetail::Low`, `High`, or `Auto`) on an image block with `ImageBlock::with_detail` to choose the resolution the model processes the image at. When `detail` is not set, the provider sends no detail and OpenAI uses its default. See [Image detail](/docs/user-guide/sdk/model-providers/openai/index.md#image-detail) for an example.
+(( /tab "Rust" ))
+
 ## References
 
 -   [Migrate from OpenAI to Strands](/docs/user-guide/migrate/openai/index.md) — move a hand-written OpenAI loop or an OpenAI Agents SDK app to Strands
@@ -723,8 +737,9 @@ The provider uses the character-based heuristic: characters divided by four for 
 - [Add tools to your agent](/docs/user-guide/sdk/tools/index.md) (1 shared tag)
 - [Connect your agent to MCP tools](/docs/user-guide/sdk/tools/mcp-tools/index.md) (1 shared tag)
 - [MCP Transports](/docs/user-guide/sdk/tools/mcp-transports/index.md) (1 shared tag)
-- [Persist state across sessions](/docs/user-guide/sdk/agents/session-management/index.md) (1 shared tag)
 - [State Management](/docs/user-guide/sdk/agents/state/index.md) (1 shared tag)
+- [Migrate repository-based sessions](/docs/user-guide/sdk/agents/migrate-repository-sessions/index.md) (1 shared tag)
+- [Persist state across sessions](/docs/user-guide/sdk/agents/session-management/index.md) (1 shared tag)
 
 
 ## Implementation

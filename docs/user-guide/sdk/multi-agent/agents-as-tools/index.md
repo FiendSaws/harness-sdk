@@ -273,6 +273,10 @@ strands::Agent::builder()
 
 This setting also decides where a sub-agent’s [interrupt](/docs/user-guide/sdk/interrupts/index.md) waits to be resumed. With `preserve_context=False``preserveContext: false``AgentAsToolOptions::builder().preserve_context(false).build()` the orchestrator stores the interrupted turn, so it can be resumed after a restart. With `preserve_context=True``preserveContext: true``AgentAsToolOptions::builder().preserve_context(true).build()` the sub-agent keeps its own state, so give it its own session manager for that.
 
+#### Invocation state
+
+The sub-agent receives the orchestrator’s [invocation state](/docs/user-guide/sdk/agents/state/index.md#invocation-state), so its hooks and tools can read values such as auth tokens or request ids. In TypeScript and Rust it shares the orchestrator’s state, so values the sub-agent writes are visible to the orchestrator. In Python it gets a copy without the SDK’s own keys (`agent`, `request_state`, `event_loop_*` and the like), so its top-level writes stay in the sub-agent.
+
 ### Creating custom agent tools
 
 For more control over how the agent is invoked, such as custom pre/post-processing, error handling, or passing multiple parameters, create a custom tool that wraps an agent:

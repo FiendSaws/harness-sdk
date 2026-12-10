@@ -1,8 +1,8 @@
-Defined in: [src/models/bedrock.ts:526](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L526)
+Defined in: [src/models/bedrock.ts:595](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L595)
 
 AWS Bedrock model provider implementation.
 
-Implements the Model interface for AWS Bedrock using the Converse Stream API. Supports streaming responses, tool use, prompt caching, and comprehensive error handling.
+Implements the Model interface for AWS Bedrock using the Converse Stream API. Supports streaming responses, tool use, prompt caching, and comprehensive error handling. JSON and XML document attachments are sent with the Bedrock `txt` format.
 
 ## Example
 
@@ -41,7 +41,7 @@ for await (const event of provider.stream(messages)) {
 new BedrockModel(options?): BedrockModel;
 ```
 
-Defined in: [src/models/bedrock.ts:573](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L573)
+Defined in: [src/models/bedrock.ts:642](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L642)
 
 Creates a new BedrockModel instance.
 
@@ -95,7 +95,7 @@ const provider = new BedrockModel({
 get modelInfo(): ModelInfo;
 ```
 
-Defined in: [src/models/bedrock.ts:625](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L625)
+Defined in: [src/models/bedrock.ts:695](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L695)
 
 Turns `serverSideSummary` off, reports how Converse caches the model where that differs from the shared model info, and turns deferred tool loading off under `strictTools`; a `modelInfo` override still wins over all three. Strict mode needs each tool’s full input schema, so it can’t take a deferred tool as a stub.
 
@@ -117,7 +117,7 @@ Turns `serverSideSummary` off, reports how Converse caches the model where that 
 get modelId(): string;
 ```
 
-Defined in: [src/models/model.ts:415](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L415)
+Defined in: [src/models/model.ts:494](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L494)
 
 The model ID from the current configuration, if configured.
 
@@ -139,7 +139,7 @@ The model ID from the current configuration, if configured.
 get stateful(): boolean;
 ```
 
-Defined in: [src/models/model.ts:431](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L431)
+Defined in: [src/models/model.ts:510](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L510)
 
 Whether this model manages conversation state server-side.
 
@@ -165,7 +165,7 @@ Reads `modelInfo.capabilities.stateful`, so a provider that keeps state server-s
 updateConfig(modelConfig): void;
 ```
 
-Defined in: [src/models/bedrock.ts:857](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L857)
+Defined in: [src/models/bedrock.ts:924](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L924)
 
 Updates the model configuration. Merges the provided configuration with existing settings.
 
@@ -201,7 +201,7 @@ provider.updateConfig({
 getConfig(): BedrockModelConfig;
 ```
 
-Defined in: [src/models/bedrock.ts:872](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L872)
+Defined in: [src/models/bedrock.ts:940](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L940)
 
 Retrieves the current model configuration.
 
@@ -230,7 +230,7 @@ console.log(config.modelId)
 countTokens(messages, options?): Promise<number>;
 ```
 
-Defined in: [src/models/bedrock.ts:889](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L889)
+Defined in: [src/models/bedrock.ts:957](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L957)
 
 Count tokens using Bedrock’s native CountTokens API.
 
@@ -261,7 +261,7 @@ Total input token count
 stream(messages, options?): AsyncIterable<ModelStreamEvent>;
 ```
 
-Defined in: [src/models/bedrock.ts:970](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L970)
+Defined in: [src/models/bedrock.ts:1039](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L1039)
 
 Streams a conversation with the Bedrock model. Returns an async iterable that yields streaming events as they occur.
 
@@ -285,6 +285,10 @@ Async iterable of streaming events
 #### Throws
 
 {ModelThrottledError} When Bedrock service throttles requests
+
+#### Throws
+
+{ModelNetworkError} When the network connection to Bedrock fails
 
 #### Example
 
@@ -317,7 +321,7 @@ for await (const event of provider.stream(messages, options)) {
 summarize(messages, options?): Promise<SummarizeResult>;
 ```
 
-Defined in: [src/models/model.ts:511](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L511)
+Defined in: [src/models/model.ts:590](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L590)
 
 Summarizes `messages`.
 
@@ -350,7 +354,7 @@ The summary and the token usage of the calls made for it
 estimateUtilization(inputTokens): number;
 ```
 
-Defined in: [src/models/model.ts:524](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L524)
+Defined in: [src/models/model.ts:603](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L603)
 
 Estimate the fraction of the model’s context window consumed by the given input token count.
 
@@ -382,7 +386,7 @@ streamAggregated(messages, options?): AsyncGenerator<
 | ModelStreamEvent, StreamAggregatedResult, undefined>;
 ```
 
-Defined in: [src/models/model.ts:591](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L591)
+Defined in: [src/models/model.ts:670](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L670)
 
 Streams a conversation with aggregated content blocks and messages. Returns an async generator that yields streaming events and content blocks, and returns the final message with stop reason and optional metadata.
 

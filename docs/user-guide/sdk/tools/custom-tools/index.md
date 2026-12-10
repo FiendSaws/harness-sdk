@@ -360,6 +360,47 @@ async fn fetch_data(
 
 For the full structure, see [Tool result format](/docs/user-guide/sdk/tools/tool-results/index.md).
 
+### Typed Input
+
+(( tab "Python" ))
+By default, the decorator validates each argument against its type hint and then passes Pydantic models and dataclasses to your function as plain dicts, including ones nested in lists or optional types. Pass `typed_input=True` to receive them as instances of the annotated type instead:
+
+```python
+from pydantic import BaseModel
+from strands import tool
+
+class Payload(BaseModel):
+    name: str
+    count: int
+
+# Default: payload is a dict
+@tool
+def greet(payload: Payload) -> str:
+    """Greet by name."""
+    return f"Hello, {payload['name']}"
+
+# Opt in: payload is a Payload
+@tool(typed_input=True)
+def greet_typed(payload: Payload) -> str:
+    """Greet by name."""
+    return f"Hello, {payload.name}"
+```
+
+`typed_input` is keyword-only. With it on, the tool gets its own copy of each dict, list, model, or dataclass argument, so changes inside the tool don’t modify the original tool input.
+(( /tab "Python" ))
+
+(( tab "TypeScript" ))
+```ts
+// Not applicable: Zod schemas already return typed values
+```
+(( /tab "TypeScript" ))
+
+(( tab "Rust" ))
+```rust
+// Not applicable: #[tool] already deserializes each parameter into its declared type
+```
+(( /tab "Rust" ))
+
 ### Async Invocation
 
 Function tools can also be async. The default executor runs tool calls from the same model turn concurrently.

@@ -6,7 +6,7 @@ type ContextManagerStrategy =
   | false;
 ```
 
-Defined in: [src/context-manager/context-manager.ts:72](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L72)
+Defined in: [src/context-manager/context-manager.ts:74](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/context-manager/context-manager.ts#L74)
 
 Supported values for the `contextManager` parameter.
 

@@ -1,4 +1,4 @@
-Defined in: [src/conversation-manager/conversation-manager.ts:111](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L111)
+Defined in: [src/conversation-manager/conversation-manager.ts:123](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L123)
 
 Abstract base class for conversation history management strategies.
 
@@ -20,6 +20,10 @@ class Last10MessagesManager extends ConversationManager {
 }
 ```
 
+## Deprecated
+
+Removed in v2.0.0. Implement a context strategy and pass it to the Agent’s `contextManager` parameter instead. See [the migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/#migrating-to-the-strategy-api).
+
 ## Extended by
 
 -   [`NullConversationManager`](/docs/api/typescript/NullConversationManager/index.md)
@@ -38,7 +42,7 @@ class Last10MessagesManager extends ConversationManager {
 new ConversationManager(options?): ConversationManager;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:122](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L122)
+Defined in: [src/conversation-manager/conversation-manager.ts:134](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L134)
 
 #### Parameters
 
@@ -52,13 +56,13 @@ Defined in: [src/conversation-manager/conversation-manager.ts:122](https://githu
 
 ## Properties
 
-### name
+### ~name~
 
 ```ts
 abstract readonly name: string;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:115](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L115)
+Defined in: [src/conversation-manager/conversation-manager.ts:127](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L127)
 
 A stable string identifier for this conversation manager.
 
@@ -68,23 +72,23 @@ A stable string identifier for this conversation manager.
 
 ---
 
-### \_compressionThreshold
+### ~\_compressionThreshold~
 
 ```ts
 protected readonly _compressionThreshold: number;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:117](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L117)
+Defined in: [src/conversation-manager/conversation-manager.ts:129](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L129)
 
 ## Methods
 
-### reduce()
+### ~reduce()~
 
 ```ts
 abstract reduce(options): boolean | Promise<boolean>;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:154](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L154)
+Defined in: [src/conversation-manager/conversation-manager.ts:166](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L166)
 
 Reduce the conversation history.
 
@@ -109,13 +113,13 @@ Implementations should mutate `agent.messages` in place and return `true` if any
 
 ---
 
-### initAgent()
+### ~initAgent()~
 
 ```ts
 initAgent(agent): void;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:171](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L171)
+Defined in: [src/conversation-manager/conversation-manager.ts:183](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L183)
 
 Initialize the conversation manager with the agent instance.
 

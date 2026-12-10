@@ -20,7 +20,7 @@ The largest v1 checkpoint. A mixture of experts: 26B total parameters with ~4B a
 | GPU memory (bf16) | ~51 GB |
 | Latency, H100 (median) | 245 ms |
 
-Full per-skill numbers (including 12 code sub-tasks ranging 0.562–0.989) are on the [Hugging Face card](https://huggingface.co/StrandsAgents/strands-decider-26B-A4B-gemma4-v1-2610#results) and in [evaluation/results.md](https://github.com/strands-labs/strands-decider/blob/3890a80ce2bb631f7ac0f7be75409f1029aeacc1/evaluation/results.md).
+Full per-skill numbers (including 12 code sub-tasks ranging 0.562–0.989) are on the [Hugging Face card](https://huggingface.co/StrandsAgents/strands-decider-26B-A4B-gemma4-v1-2610#results) and in [evaluation/results.md](https://github.com/strands-labs/strands-decider/blob/29e2fc3a576b1857b71127ec99c4acf48a6929f4/evaluation/results.md).
 
 ## Run it
 

@@ -8,7 +8,7 @@ The :class:`ExtractionCoordinator` buffers every message the agent produces and,
 class ExtractionCoordinator()
 ```
 
-Defined in: [src/strands/memory/extraction/coordinator.py:59](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L59)
+Defined in: [src/strands/memory/extraction/coordinator.py:60](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L60)
 
 Saves conversation messages to memory stores in the background.
 
@@ -20,7 +20,7 @@ Buffers every recorded message and, per store, tracks a high-water mark of the l
 def __init__(bindings: list[_ExtractionBinding], default_model: Model) -> None
 ```
 
-Defined in: [src/strands/memory/extraction/coordinator.py:69](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L69)
+Defined in: [src/strands/memory/extraction/coordinator.py:70](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L70)
 
 Initialize the coordinator.
 
@@ -35,7 +35,7 @@ Initialize the coordinator.
 def record(message: Message) -> None
 ```
 
-Defined in: [src/strands/memory/extraction/coordinator.py:99](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L99)
+Defined in: [src/strands/memory/extraction/coordinator.py:100](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L100)
 
 Add a message to the buffer.
 
@@ -46,7 +46,7 @@ def schedule(store: MemoryStore,
              invocation_context: InvocationContext | None = None) -> None
 ```
 
-Defined in: [src/strands/memory/extraction/coordinator.py:104](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L104)
+Defined in: [src/strands/memory/extraction/coordinator.py:105](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L105)
 
 Save this store’s unsaved messages in the background, non-blocking.
 
@@ -62,7 +62,7 @@ def process(
 ) -> asyncio.Task | None
 ```
 
-Defined in: [src/strands/memory/extraction/coordinator.py:128](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L128)
+Defined in: [src/strands/memory/extraction/coordinator.py:129](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L129)
 
 Queue a save for this store behind its previous save.
 
@@ -74,7 +74,7 @@ Returns the task running the save, or `None` when the store is backed off and th
 async def flush() -> None
 ```
 
-Defined in: [src/strands/memory/extraction/coordinator.py:189](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L189)
+Defined in: [src/strands/memory/extraction/coordinator.py:194](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/memory/extraction/coordinator.py#L194)
 
 Save every store’s remaining buffered messages and wait for completion.
 

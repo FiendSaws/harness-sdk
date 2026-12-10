@@ -33,7 +33,7 @@ await memoryManager.search('user preferences')
 new MemoryManager(config): MemoryManager;
 ```
 
-Defined in: [src/memory/memory-manager.ts:110](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L110)
+Defined in: [src/memory/memory-manager.ts:112](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L112)
 
 #### Parameters
 
@@ -71,7 +71,7 @@ For strands-vended plugins, names should be prefixed with `strands:`.
 initAgent(agent): Promise<void>;
 ```
 
-Defined in: [src/memory/memory-manager.ts:220](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L220)
+Defined in: [src/memory/memory-manager.ts:222](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L222)
 
 Initializes the plugin with the agent.
 
@@ -102,9 +102,9 @@ Wires up two independent behaviors:
 flush(): Promise<void>;
 ```
 
-Defined in: [src/memory/memory-manager.ts:346](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L346)
+Defined in: [src/memory/memory-manager.ts:349](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L349)
 
-Saves every store’s remaining messages and waits for all saves to finish. No-op when no store has extraction configured.
+Saves every store’s remaining messages and waits for all writes to finish. Waits for automatic extraction and for `add_memory` fire-and-forget writes, including writes started while waiting. A no-op when nothing is pending.
 
 Extraction normally runs in the background, so the most recent turn may not be saved yet when the agent responds. Call this once at a boundary you control - typically your app’s shutdown handler - so nothing is lost. A process killed before then (crash, hard timeout) may still lose the last unsaved turn; a more frequent trigger narrows that window.
 
@@ -122,7 +122,7 @@ Do not call this after every turn alongside a periodic trigger: it forces a save
 getTools(): Tool[];
 ```
 
-Defined in: [src/memory/memory-manager.ts:415](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L415)
+Defined in: [src/memory/memory-manager.ts:422](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L422)
 
 Returns tools registered by this plugin.
 
@@ -146,7 +146,7 @@ Array of tools to register with the agent
 search(query, options?): Promise<MemoryEntry[]>;
 ```
 
-Defined in: [src/memory/memory-manager.ts:451](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L451)
+Defined in: [src/memory/memory-manager.ts:458](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/memory/memory-manager.ts#L458)
 
 Search stores for entries matching the query. If `stores` is provided, only searches to those named stores.
 

@@ -157,7 +157,7 @@ Composable — calling `.namespace()` on the result nests prefixes. Uses :func:`
 async def write(key: str, data: bytes) -> None
 ```
 
-Defined in: [src/strands/storage/storage.py:217](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L217)
+Defined in: [src/strands/storage/storage.py:223](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L223)
 
 Store data under the prefixed key.
 
@@ -167,7 +167,7 @@ Store data under the prefixed key.
 async def read(key: str) -> bytes | None
 ```
 
-Defined in: [src/strands/storage/storage.py:221](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L221)
+Defined in: [src/strands/storage/storage.py:227](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L227)
 
 Read from the prefixed key.
 
@@ -177,7 +177,7 @@ Read from the prefixed key.
 async def delete(key: str) -> None
 ```
 
-Defined in: [src/strands/storage/storage.py:225](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L225)
+Defined in: [src/strands/storage/storage.py:231](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L231)
 
 Delete the prefixed key.
 
@@ -187,7 +187,7 @@ Delete the prefixed key.
 async def list(query: str = "") -> builtins.list[str]
 ```
 
-Defined in: [src/strands/storage/storage.py:229](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L229)
+Defined in: [src/strands/storage/storage.py:235](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L235)
 
 List keys under the prefix, stripping it from results.
 
@@ -197,7 +197,7 @@ List keys under the prefix, stripping it from results.
 async def search(query: str) -> builtins.list[StorageSearchResult]
 ```
 
-Defined in: [src/strands/storage/storage.py:234](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L234)
+Defined in: [src/strands/storage/storage.py:240](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L240)
 
 Search within this namespace, filtering results to the prefix.
 
@@ -207,7 +207,7 @@ Search within this namespace, filtering results to the prefix.
 def namespace(prefix: str) -> _NamespacedStorage
 ```
 
-Defined in: [src/strands/storage/storage.py:249](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L249)
+Defined in: [src/strands/storage/storage.py:255](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L255)
 
 Return a further-scoped view by nesting prefixes.
 
@@ -217,6 +217,6 @@ Return a further-scoped view by nesting prefixes.
 def for_sandbox(sandbox: object) -> _NamespacedStorage
 ```
 
-Defined in: [src/strands/storage/storage.py:253](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L253)
+Defined in: [src/strands/storage/storage.py:259](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/storage/storage.py#L259)
 
 Delegate sandbox binding to the underlying storage and re-wrap.

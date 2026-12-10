@@ -1,4 +1,4 @@
-Defined in: [src/errors.ts:264](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L264)
+Defined in: [src/errors.ts:266](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L266)
 
 Error thrown when a tool cannot be found by name.
 
@@ -16,7 +16,7 @@ Thrown by ToolRegistry.resolve when the requested tool name doesn’t match any 
 new ToolNotFoundError(toolName): ToolNotFoundError;
 ```
 
-Defined in: [src/errors.ts:273](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L273)
+Defined in: [src/errors.ts:275](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L275)
 
 Creates a new ToolNotFoundError.
 
@@ -42,6 +42,6 @@ Creates a new ToolNotFoundError.
 readonly toolName: string;
 ```
 
-Defined in: [src/errors.ts:266](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L266)
+Defined in: [src/errors.ts:268](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/errors.ts#L268)
 
 The tool name that was requested but not found.

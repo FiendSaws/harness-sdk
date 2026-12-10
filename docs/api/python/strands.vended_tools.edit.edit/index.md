@@ -14,7 +14,7 @@ def make_edit(
         description: str = DEFAULT_EDIT_DESCRIPTION) -> DecoratedFunctionTool
 ```
 
-Defined in: [src/strands/vended\_tools/edit/edit.py:29](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_tools/edit/edit.py#L29)
+Defined in: [src/strands/vended\_tools/edit/edit.py:41](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/vended_tools/edit/edit.py#L41)
 
 Create a sandbox-routed edit tool.
 

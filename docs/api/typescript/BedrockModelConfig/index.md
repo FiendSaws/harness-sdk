@@ -1,4 +1,4 @@
-Defined in: [src/models/bedrock.ts:280](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L280)
+Defined in: [src/models/bedrock.ts:347](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L347)
 
 Configuration interface for AWS Bedrock model provider.
 
@@ -31,7 +31,7 @@ const config: BedrockModelConfig = {
 maxTokens?: number;
 ```
 
-Defined in: [src/models/bedrock.ts:288](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L288)
+Defined in: [src/models/bedrock.ts:355](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L355)
 
 Maximum number of tokens to generate in the response.
 
@@ -55,7 +55,7 @@ the model’s `maxOutputTokens` from the model info when known; otherwise `maxTo
 temperature?: number;
 ```
 
-Defined in: [src/models/bedrock.ts:295](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L295)
+Defined in: [src/models/bedrock.ts:362](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L362)
 
 Controls randomness in generation.
 
@@ -75,7 +75,7 @@ Controls randomness in generation.
 topP?: number;
 ```
 
-Defined in: [src/models/bedrock.ts:302](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L302)
+Defined in: [src/models/bedrock.ts:369](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L369)
 
 Controls diversity via nucleus sampling.
 
@@ -95,7 +95,7 @@ Controls diversity via nucleus sampling.
 stopSequences?: string[];
 ```
 
-Defined in: [src/models/bedrock.ts:307](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L307)
+Defined in: [src/models/bedrock.ts:374](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L374)
 
 Array of sequences that will stop generation when encountered.
 
@@ -107,7 +107,7 @@ Array of sequences that will stop generation when encountered.
 cacheConfig?: CacheConfig;
 ```
 
-Defined in: [src/models/bedrock.ts:314](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L314)
+Defined in: [src/models/bedrock.ts:381](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L381)
 
 Configuration for prompt caching.
 
@@ -123,7 +123,7 @@ Configuration for prompt caching.
 additionalRequestFields?: JSONValue;
 ```
 
-Defined in: [src/models/bedrock.ts:319](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L319)
+Defined in: [src/models/bedrock.ts:386](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L386)
 
 Additional fields to include in the Bedrock request.
 
@@ -135,7 +135,7 @@ Additional fields to include in the Bedrock request.
 additionalResponseFieldPaths?: string[];
 ```
 
-Defined in: [src/models/bedrock.ts:324](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L324)
+Defined in: [src/models/bedrock.ts:391](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L391)
 
 Additional response field paths to extract from the Bedrock response.
 
@@ -147,9 +147,9 @@ Additional response field paths to extract from the Bedrock response.
 additionalArgs?: JSONValue;
 ```
 
-Defined in: [src/models/bedrock.ts:330](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L330)
+Defined in: [src/models/bedrock.ts:398](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L398)
 
-Additional arguments to pass through to the Bedrock Converse API.
+Additional arguments to pass through to the Bedrock Converse API. Spread over the built request; an `inferenceConfig` here is merged per key over the one built from the typed options, so the caller’s keys win.
 
 #### See
 
@@ -163,7 +163,7 @@ Additional arguments to pass through to the Bedrock Converse API.
 stream?: boolean;
 ```
 
-Defined in: [src/models/bedrock.ts:340](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L340)
+Defined in: [src/models/bedrock.ts:408](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L408)
 
 Whether or not to stream responses from the model.
 
@@ -182,7 +182,7 @@ This will use the ConverseStream API instead of the Converse API.
 includeToolResultStatus?: boolean | "auto";
 ```
 
-Defined in: [src/models/bedrock.ts:348](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L348)
+Defined in: [src/models/bedrock.ts:416](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L416)
 
 Flag to include status field in tool results.
 
@@ -198,7 +198,7 @@ Flag to include status field in tool results.
 guardrailConfig?: BedrockGuardrailConfig;
 ```
 
-Defined in: [src/models/bedrock.ts:354](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L354)
+Defined in: [src/models/bedrock.ts:422](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L422)
 
 Guardrail configuration for content filtering and safety controls.
 
@@ -214,7 +214,7 @@ Guardrail configuration for content filtering and safety controls.
 useNativeTokenCount?: boolean;
 ```
 
-Defined in: [src/models/bedrock.ts:365](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L365)
+Defined in: [src/models/bedrock.ts:433](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L433)
 
 Whether to use the native Bedrock CountTokens API.
 
@@ -234,7 +234,7 @@ false
 strictTools?: boolean;
 ```
 
-Defined in: [src/models/bedrock.ts:385](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L385)
+Defined in: [src/models/bedrock.ts:453](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L453)
 
 Constrain the model to emit tool names and inputs that conform to each tool’s schema.
 
@@ -259,7 +259,7 @@ false
 modelId?: string;
 ```
 
-Defined in: [src/models/model.ts:206](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L206)
+Defined in: [src/models/model.ts:285](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L285)
 
 The model identifier. This typically specifies which model to use from the provider’s catalog.
 
@@ -275,7 +275,7 @@ The model identifier. This typically specifies which model to use from the provi
 contextWindowLimit?: number;
 ```
 
-Defined in: [src/models/model.ts:237](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L237)
+Defined in: [src/models/model.ts:316](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L316)
 
 Maximum context window size in tokens for the model.
 
@@ -293,7 +293,7 @@ The same fact as `modelInfo.limits.contextWindow`; setting it here is shorthand 
 modelInfo?: ModelInfo;
 ```
 
-Defined in: [src/models/model.ts:245](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L245)
+Defined in: [src/models/model.ts:324](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L324)
 
 Overrides for what the SDK knows about the model. Fields set here win over the shared model info and the provider; `capabilities.stateful` changes how the agent loop sends history, so set it only for a provider that keeps state server-side. `updateConfig({ modelInfo })` replaces the previous override entirely, it does not merge into it.
 

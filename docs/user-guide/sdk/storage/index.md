@@ -151,7 +151,7 @@ Storage resolves in this order for each subsystem:
 3.  **Fallback**: `InMemoryStorage` for Context Offloader. Session storage uses `LocalFileStorage``an explicit-storage requirement``an explicit-storage requirement`.
 
 (( tab "Python" ))
-`SessionManager` is deprecated and does not use the provided `Storage` parameter. Use `SnapshotSessionManager` for agent-level storage.
+Python’s repository-based managers (`RepositorySessionManager`, `FileSessionManager`, `S3SessionManager`) are deprecated and do not use the provided `Storage` parameter. Use `SnapshotSessionManager` for agent-level storage.
 (( /tab "Python" ))
 
 (( tab "TypeScript" ))
@@ -201,6 +201,8 @@ async fn store() -> strands::Result<()> {
 
 Each key becomes a file under a base directory. Writes are atomic (temp file + rename).
 
+In TypeScript, on the host filesystem, the directories it creates from the base directory down and the files it writes are accessible to the owner only (`0o700` and `0o600`). Reading or writing a key whose file is a symbolic link throws a `StorageError`, and so does reading, writing or deleting through a directory between the base directory and the file that is one; the base directory itself may be a link. A key that is not a regular file, such as a named pipe, is not read. The directory checks run before the file is opened, so they do not stop a process that can write inside the base directory and swaps in a link at that moment. An existing directory keeps its permissions, and an existing file becomes `0o600` when it is next written. In Python, directories and files get the default permissions, a read follows a symbolic link, and a write replaces the link without touching its target. When bound to a sandbox, permissions and symbolic links are handled by the sandbox.
+
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `base_dir``baseDir``base_dir` | `"./.strands/"``"./.strands/"``required` | Root directory |
@@ -248,6 +250,7 @@ Stores data as objects in an S3 bucket. The AWS SDK loads lazily, so application
 | `prefix` | `""` | Key prefix within the bucket |
 | `region_name` | `None` | AWS region override |
 | `boto_session` | `None` | Preconfigured client |
+| `put_object_kwargs` | `None` | Extra boto3 `put_object` parameters for every write, such as `{"ServerSideEncryption": "aws:kms", "SSEKMSKeyId": "..."}`. `Bucket`, `Key`, `Body`, `ContentType` and SSE-C parameters are rejected |
 
 ```python
 from strands.storage import S3Storage
@@ -287,6 +290,8 @@ The credentials used by `S3Storage` need these permissions:
 -   `s3:GetObject` to retrieve data
 -   `s3:DeleteObject` to delete data
 -   `s3:ListBucket` to list keys under the configured prefix
+
+With SSE-KMS, the credentials also need `kms:GenerateDataKey` to write and `kms:Decrypt` to read.
 
 This policy grants the required permissions for one bucket:
 
@@ -376,6 +381,7 @@ impl Storage for MapStorage {
 - [Search Strategies](/docs/user-guide/sdk/storage/search-strategies/index.md) (1 shared tag)
 - [Conversation Management](/docs/user-guide/sdk/agents/conversation-management/index.md) (1 shared tag)
 - [Session Management](/docs/user-guide/sdk/bidi/session-management/index.md) (1 shared tag)
+- [Migrate repository-based sessions](/docs/user-guide/sdk/agents/migrate-repository-sessions/index.md) (1 shared tag)
 - [Persist state across sessions](/docs/user-guide/sdk/agents/session-management/index.md) (1 shared tag)
 - [State Management](/docs/user-guide/sdk/agents/state/index.md) (1 shared tag)
 

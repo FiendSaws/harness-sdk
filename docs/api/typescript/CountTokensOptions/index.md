@@ -1,4 +1,4 @@
-Defined in: [src/models/model.ts:308](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L308)
+Defined in: [src/models/model.ts:387](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L387)
 
 Options for counting tokens in a set of messages.
 
@@ -10,7 +10,7 @@ Options for counting tokens in a set of messages.
 systemPrompt?: SystemPrompt;
 ```
 
-Defined in: [src/models/model.ts:313](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L313)
+Defined in: [src/models/model.ts:392](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L392)
 
 System prompt to guide the model’s behavior. Can be a simple string or an array of content blocks for advanced caching.
 
@@ -22,6 +22,6 @@ System prompt to guide the model’s behavior. Can be a simple string or an arra
 toolSpecs?: ToolSpec[];
 ```
 
-Defined in: [src/models/model.ts:318](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L318)
+Defined in: [src/models/model.ts:397](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/model.ts#L397)
 
 Array of tool specifications to include in the count.

@@ -6,7 +6,7 @@ Abstract interface for conversation history management.
 class ProactiveCompressionConfig(TypedDict)
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:20](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L20)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:40](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L40)
 
 Configuration for proactive compression when passed as an object.
 
@@ -17,12 +17,23 @@ Configuration for proactive compression when passed as an object.
 ## ConversationManager
 
 ```python
+@deprecated(
+    _deprecation_message(
+        "ConversationManager",
+        "Implement a context strategy and pass it to the Agent's context_manager parameter instead.",
+    ),
+    # Subclasses are still constructed internally for the default and no-op paths; the runtime notice is
+    # raised from the Agent instead, where an explicitly supplied manager can be told apart from a default.
+    category=None,
+)
 class ConversationManager(ABC, HookProvider)
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:32](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L32)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:61](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L61)
 
 Abstract base class for managing conversation history.
+
+Deprecated: This class will be removed in v2.0.0. Implement a context strategy and pass it through the Agent’s `context_manager` parameter instead. See the [migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/%60migrating%60-to-the-strategy-api) for migration steps.
 
 This class provides an interface for implementing conversation management strategies to control the size of message arrays/conversation histories, helping to:
 
@@ -56,7 +67,7 @@ def __init__(
 ) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:67](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L67)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:101](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L101)
 
 Initialize the ConversationManager.
 
@@ -81,7 +92,7 @@ Initialize the ConversationManager.
 def register_hooks(registry: HookRegistry, **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:98](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L98)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:132](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L132)
 
 Register hooks for agent lifecycle events.
 
@@ -100,7 +111,7 @@ Derived classes that override this method must call the base implementation to e
 def restore_from_session(state: dict[str, Any]) -> list[Message] | None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:153](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L153)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:187](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L187)
 
 Restore the Conversation Manager’s state from a session.
 
@@ -118,7 +129,7 @@ Optional list of messages to prepend to the agents messages. By default returns 
 def get_state() -> dict[str, Any]
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:166](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L166)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:200](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L200)
 
 Get the current state of a Conversation Manager as a Json serializable dictionary.
 
@@ -129,7 +140,7 @@ Get the current state of a Conversation Manager as a Json serializable dictionar
 def apply_management(agent: "Agent", **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:174](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L174)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:208](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L208)
 
 Applies management strategy to the provided agent.
 
@@ -150,7 +161,7 @@ def reduce_context(agent: "Agent",
                    **kwargs: Any) -> None
 ```
 
-Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:191](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L191)
+Defined in: [src/strands/agent/conversation\_manager/conversation\_manager.py:225](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/agent/conversation_manager/conversation_manager.py#L225)
 
 Reduce the conversation history.
 

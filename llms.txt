@@ -8,8 +8,13 @@
 
 ## Product landing pages
 
+- [Strands harness](https://strandsagents.com/harness/index.md): Run with benchmarked defaults. Tune tools, context, and memory.
+- [Strands Harness SDK](https://strandsagents.com/harness-sdk/index.md): Start with the agent loop. Choose the model, tools, memory, and context management your application needs.
 - [Strands Box](https://strandsagents.com/box/index.md): Strands Box runs AI agents in a sandbox that limits the files, programs, websites, and credentials they can access locally or in supported cloud deployments.
 - [Strands Decider](https://strandsagents.com/decider/index.md): Strands Decider routes, classifies, and scores known outcomes with a decision model that returns typed answers and probability signals without generating text.
+- [Strands Evals](https://strandsagents.com/evals/index.md): Score agent behavior, simulate users and tools, and trace failures to the steps that caused them.
+- [Strands Shell](https://strandsagents.com/shell/index.md): Run commands inside your app. Choose which files, URLs, and credentials the shell can use.
+- [Strands Stash](https://strandsagents.com/stash/index.md): Mount memory, knowledge bases, and tool results in one workspace. Agents read the files they need as they work.
 
 ## Harness
 
@@ -61,6 +66,7 @@
     - [Run tools in the background](https://strandsagents.com/docs/user-guide/sdk/tools/background-tasks/index.md): Run slow tools in the background while your Strands agent keeps working: choose which tools qualify, receive their results, cancel tasks, and handle interrupts.
   - Sessions
     - [Persist state across sessions](https://strandsagents.com/docs/user-guide/sdk/agents/session-management/index.md): Persist agent conversations across sessions. Save and restore chat history, tool state, and context for long-running AI workflows.
+    - [Migrate repository-based sessions](https://strandsagents.com/docs/user-guide/sdk/agents/migrate-repository-sessions/index.md): Migrate Python sessions from RepositorySessionManager, FileSessionManager, or S3SessionManager to SnapshotSessionManager before v2.0.0.
   - Memory
     - [Overview](https://strandsagents.com/docs/user-guide/sdk/memory/overview/index.md): Give agents long-term memory across sessions: store facts to configurable backends, recall them via tools or injection, and extract them automatically.
     - [Control what the agent remembers](https://strandsagents.com/docs/user-guide/sdk/memory/managing-memory/index.md): Configure a Strands memory manager: recall through a tool, automatic prompt injection, extraction from the conversation, programmatic reads and writes, and custom stores.
@@ -78,6 +84,7 @@
       - [deploy_to_bedrock_agentcore](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/index.md): Deploy Strands agents to Amazon Bedrock AgentCore Runtime: a serverless, session-isolated platform that scales agents without managing servers.
       - [python](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/python/index.md): Deploy a Python Strands agent to Amazon Bedrock AgentCore Runtime using the SDK integration wrapper or a custom FastAPI implementation.
       - [typescript](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/typescript/index.md): Deploy a TypeScript Strands agent to Amazon Bedrock AgentCore Runtime: build an Express server, containerize it with Docker, and push to ECR.
+      - [rust](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/rust/index.md): Deploy a Rust Strands agent to Amazon Bedrock AgentCore Runtime: serve it with the bedrock-agentcore crate, containerize it with Docker, and push to ECR.
     - [deploy_to_aws_lambda](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_aws_lambda/index.md): Deploy Strands agents to AWS Lambda with the AWS CDK: package a Python agent handler and run it serverless, paying only for compute you use.
     - [deploy_to_aws_fargate](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_aws_fargate/index.md): Deploy Strands agents to AWS Fargate: run a containerized FastAPI agent with streaming responses on serverless Amazon ECS infrastructure.
     - [deploy_to_aws_apprunner](https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_aws_apprunner/index.md): Deploy Strands agents to AWS App Runner: containerize a FastAPI agent and get a fully managed HTTPS endpoint with auto scaling built in.
@@ -356,6 +363,37 @@
   - [Configuration reference](https://strandsagents.com/docs/user-guide/stash/reference/configuration/index.md): Every key of a Stash config file: the mount point, the cache, harnesses, each kind of source, write-back, note requests, telemetry, and template variables.
   - [Plugin protocol](https://strandsagents.com/docs/user-guide/stash/reference/plugin-protocol/index.md): The JSON-RPC protocol over stdio that a Stash plugin serves: initialize, list, get, search, plan, and ingest, with the record shape and the error codes.
 
+## Strands Decider
+
+- Get started
+  - [Overview](https://strandsagents.com/docs/labs/strands-decider/overview/index.md): Strands Decider is a top-performing System One decision model from the Strands Agents team and AWS.
+  - [Quickstart](https://strandsagents.com/docs/labs/strands-decider/quickstart/index.md): Install Strands Decider, serve it, and use it as a model router inside a Strands agent.
+  - [Introduction](https://strandsagents.com/docs/labs/strands-decider/introduction/index.md): Understand System One models and the three question types Strands Decider supports.
+- Models
+  - [Inference server](https://strandsagents.com/docs/labs/strands-decider/inference/index.md): Serve Strands Decider over HTTP: install, endpoints, devices, and request shapes.
+  - [Models](https://strandsagents.com/docs/labs/strands-decider/models/index.md): Compare the Strands Decider v2 and v1 models and pick the right one.
+  - V2 Models
+    - [E2B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/e2b-gemma4-v2/index.md): The v2 model on Gemma 4 E2B.
+    - [E4B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/e4b-gemma4-v2/index.md): The v2 model on Gemma 4 E4B.
+    - [12B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/12b-gemma4-v2/index.md): The v2 model on Gemma 4 12B.
+    - [26B-A4B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/26b-a4b-gemma4-v2/index.md): The v2 model on Gemma 4 26B-A4B.
+    - [31B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/31b-gemma4-v2/index.md): The v2 model on Gemma 4 31B.
+  - V1 Models
+    - [2B-qwen3.5](https://strandsagents.com/docs/labs/strands-decider/models/2b-qwen3-5/index.md): The Qwen3.5-2B-based v1 checkpoint, the only v1 model with image support.
+    - [E2B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/e2b-gemma4/index.md): The smallest Gemma 4 v1 checkpoint.
+    - [E4B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/e4b-gemma4/index.md): The mid-size Gemma 4 v1 checkpoint.
+    - [12B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/12b-gemma4/index.md): The dense Gemma 4 12B v1 checkpoint.
+    - [26B-A4B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/26b-a4b-gemma4/index.md): The mixture-of-experts Gemma 4 v1 checkpoint; highest JevBench.
+- Deployment
+  - [Local](https://strandsagents.com/docs/labs/strands-decider/deployment/local/index.md): Run Strands Decider on your own machine or an on-prem box.
+  - [SageMaker](https://strandsagents.com/docs/labs/strands-decider/deployment/sagemaker/index.md): Host Strands Decider behind a SageMaker model endpoint.
+  - [Lambda](https://strandsagents.com/docs/labs/strands-decider/deployment/lambda/index.md): Deploy Strands Decider behind an AWS Lambda function.
+  - [Terraform](https://strandsagents.com/docs/labs/strands-decider/deployment/terraform/index.md): Deploy Strands Decider with Terraform (AWS, GCP, Azure, bare metal).
+- Training
+  - [Understanding Strands Decider](https://strandsagents.com/docs/labs/strands-decider/understanding/index.md): The shape of Decider: three question types, the v2 token readout and the v1 pointer head, calibration, and what the models train on.
+  - [Train a model](https://strandsagents.com/docs/labs/strands-decider/training/index.md): Train a v2 model in three steps: convert your rows, train one config, and export the result.
+  - [Data card](https://strandsagents.com/docs/labs/strands-decider/data-card/index.md): The v2 training data: how many rows, how they were made, what they are about, and sample rows.
+
 ## Evals SDK
 
 - Get started
@@ -435,7 +473,7 @@
     - [tunables](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/tunables/index.md): Mark prompts, files, skills, tool descriptions, numbers, and components as tunable, including context strategies, component swaps, and multi-agent factories.
     - [entry_routes](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/entry_routes/index.md): Optimize an agent from a Python factory, your own task function, a Strands harness config file, or an exported agent file, and see what each route can't tune.
     - [objectives](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/objectives/index.md): Tell the optimizer what "better" means with objectives and constraints over evaluator scores and token usage, and size the rollout budget for a run.
-    - [search](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/search/index.md): Choose which proposer changes which part of an agent, opt in to Thompson sampling for choices, and change the model that rewrites text during an optimization run.
+    - [search](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/search/index.md): Choose which proposer changes which part of an agent, opt in to Thompson sampling for choices, change the model that rewrites text during an optimization run, and set its output limit and retries to fit your Bedrock quota.
     - [results](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/results/index.md): Read an optimization run's summary, diff, effects, validation pick, and test report, apply the champion, and resume a run that was stopped.
   - [chaos_testing](https://strandsagents.com/docs/user-guide/evals-sdk/chaos_testing/index.md): Test agent resilience by injecting controlled tool failures with ChaosPlugin: simulate timeouts, network errors, and corrupted responses safely.
 - CLI
@@ -458,36 +496,7 @@
 ## Community
 
 - Labs
-  - [labs](https://strandsagents.com/docs/labs/index.md): Explore Strands Labs, the experimental arm of Strands Agents: open source projects covering robotics, world models, agentic benchmarks, harness optimization, audio processing, and decision models.
-  - Strands Decider
-    - Get started
-      - [Overview](https://strandsagents.com/docs/labs/strands-decider/overview/index.md): Strands Decider is a top-performing System One decision model from the Strands Agents team and AWS.
-      - [Quickstart](https://strandsagents.com/docs/labs/strands-decider/quickstart/index.md): Install Strands Decider, serve it, and use it as a model router inside a Strands agent.
-      - [Introduction](https://strandsagents.com/docs/labs/strands-decider/introduction/index.md): Understand System One models and the three question types Strands Decider supports.
-    - Models
-      - [Inference server](https://strandsagents.com/docs/labs/strands-decider/inference/index.md): Serve Strands Decider over HTTP: install, endpoints, devices, and request shapes.
-      - [Models](https://strandsagents.com/docs/labs/strands-decider/models/index.md): Compare the Strands Decider v2 and v1 models and pick the right one.
-      - V2 Models
-        - [E2B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/e2b-gemma4-v2/index.md): The v2 model on Gemma 4 E2B.
-        - [E4B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/e4b-gemma4-v2/index.md): The v2 model on Gemma 4 E4B.
-        - [12B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/12b-gemma4-v2/index.md): The v2 model on Gemma 4 12B.
-        - [26B-A4B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/26b-a4b-gemma4-v2/index.md): The v2 model on Gemma 4 26B-A4B.
-        - [31B-gemma4 v2](https://strandsagents.com/docs/labs/strands-decider/models/31b-gemma4-v2/index.md): The v2 model on Gemma 4 31B.
-      - V1 Models
-        - [2B-qwen3.5](https://strandsagents.com/docs/labs/strands-decider/models/2b-qwen3-5/index.md): The Qwen3.5-2B-based v1 checkpoint, the only v1 model with image support.
-        - [E2B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/e2b-gemma4/index.md): The smallest Gemma 4 v1 checkpoint.
-        - [E4B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/e4b-gemma4/index.md): The mid-size Gemma 4 v1 checkpoint.
-        - [12B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/12b-gemma4/index.md): The dense Gemma 4 12B v1 checkpoint.
-        - [26B-A4B-gemma4](https://strandsagents.com/docs/labs/strands-decider/models/26b-a4b-gemma4/index.md): The mixture-of-experts Gemma 4 v1 checkpoint; highest JevBench.
-    - Deployment
-      - [Local](https://strandsagents.com/docs/labs/strands-decider/deployment/local/index.md): Run Strands Decider on your own machine or an on-prem box.
-      - [SageMaker](https://strandsagents.com/docs/labs/strands-decider/deployment/sagemaker/index.md): Host Strands Decider behind a SageMaker model endpoint.
-      - [Lambda](https://strandsagents.com/docs/labs/strands-decider/deployment/lambda/index.md): Deploy Strands Decider behind an AWS Lambda function.
-      - [Terraform](https://strandsagents.com/docs/labs/strands-decider/deployment/terraform/index.md): Deploy Strands Decider with Terraform (AWS, GCP, Azure, bare metal).
-    - Training
-      - [Understanding Strands Decider](https://strandsagents.com/docs/labs/strands-decider/understanding/index.md): The shape of Decider: three question types, the v2 token readout and the v1 pointer head, calibration, and what the models train on.
-      - [Train a model](https://strandsagents.com/docs/labs/strands-decider/training/index.md): Train a v2 model in three steps: convert your rows, train one config, and export the result.
-      - [Data card](https://strandsagents.com/docs/labs/strands-decider/data-card/index.md): The v2 training data: how many rows, how they were made, what they are about, and sample rows.
+  - [labs](https://strandsagents.com/docs/labs/index.md): Explore projects in robotics, world models, agentic benchmarks, harness optimization, and audio from Strands Labs, the experimental arm of Strands Agents.
 - Learning
   - [Lesson 1: How agents really work](https://strandsagents.com/docs/learning/how-agents-really-work/index.md): A ground-up look at the agent loop: how a model, a set of tools, and a running context combine to let an agent reason, act, and observe until a task is done.
   - [Lesson 2: Switching model providers](https://strandsagents.com/docs/learning/switching-model-providers/index.md): This covers model providers: how Strands abstracts the underlying LLM so your agent logic stays the same regardless of which model you're calling.
@@ -523,6 +532,7 @@
 - [strands.bidi.io](https://strandsagents.com/docs/api/python/strands.bidi.io/index.md)
 - [strands.bidi.models](https://strandsagents.com/docs/api/python/strands.bidi.models/index.md)
 - [strands.bidi.types](https://strandsagents.com/docs/api/python/strands.bidi.types/index.md)
+- [strands.context_manager](https://strandsagents.com/docs/api/python/strands.context_manager/index.md)
 - [strands.decisions](https://strandsagents.com/docs/api/python/strands.decisions/index.md)
 - [strands.decisions.decision_model](https://strandsagents.com/docs/api/python/strands.decisions.decision_model/index.md)
 - [strands.decisions.decisions_api_decision_model](https://strandsagents.com/docs/api/python/strands.decisions.decisions_api_decision_model/index.md)
@@ -580,6 +590,9 @@
 - [strands.plugins.multiagent_registry](https://strandsagents.com/docs/api/python/strands.plugins.multiagent_registry/index.md)
 - [strands.plugins.plugin](https://strandsagents.com/docs/api/python/strands.plugins.plugin/index.md)
 - [strands.plugins.registry](https://strandsagents.com/docs/api/python/strands.plugins.registry/index.md)
+- [strands.retry.backoff_strategy](https://strandsagents.com/docs/api/python/strands.retry.backoff_strategy/index.md)
+- [strands.retry.model_retry_strategy](https://strandsagents.com/docs/api/python/strands.retry.model_retry_strategy/index.md)
+- [strands.retry.retry_strategy](https://strandsagents.com/docs/api/python/strands.retry.retry_strategy/index.md)
 - [strands.sandbox.base](https://strandsagents.com/docs/api/python/strands.sandbox.base/index.md)
 - [strands.sandbox.constants](https://strandsagents.com/docs/api/python/strands.sandbox.constants/index.md)
 - [strands.sandbox.docker](https://strandsagents.com/docs/api/python/strands.sandbox.docker/index.md)
@@ -617,7 +630,6 @@
 - [strands.tools.mcp.mcp_tasks](https://strandsagents.com/docs/api/python/strands.tools.mcp.mcp_tasks/index.md)
 - [strands.tools.mcp.mcp_types](https://strandsagents.com/docs/api/python/strands.tools.mcp.mcp_types/index.md)
 - [strands.tools.registry](https://strandsagents.com/docs/api/python/strands.tools.registry/index.md)
-- [strands.tools.structured_output.structured_output_tool](https://strandsagents.com/docs/api/python/strands.tools.structured_output.structured_output_tool/index.md)
 - [strands.tools.structured_output.structured_output_utils](https://strandsagents.com/docs/api/python/strands.tools.structured_output.structured_output_utils/index.md)
 - [strands.tools.tool_provider](https://strandsagents.com/docs/api/python/strands.tools.tool_provider/index.md)
 - [strands.tools.tools](https://strandsagents.com/docs/api/python/strands.tools.tools/index.md)
@@ -676,6 +688,7 @@
 - [strands.vended_tools.mcp_router.types](https://strandsagents.com/docs/api/python/strands.vended_tools.mcp_router.types/index.md)
 - [strands.vended_tools.notebook.notebook](https://strandsagents.com/docs/api/python/strands.vended_tools.notebook.notebook/index.md)
 - [strands.vended_tools.notebook.types](https://strandsagents.com/docs/api/python/strands.vended_tools.notebook.types/index.md)
+- [strands.vended_tools.programmatic_tool_caller.programmatic_tool_caller](https://strandsagents.com/docs/api/python/strands.vended_tools.programmatic_tool_caller.programmatic_tool_caller/index.md)
 - [strands.vended_tools.python_repl.python_repl](https://strandsagents.com/docs/api/python/strands.vended_tools.python_repl.python_repl/index.md)
 - [strands.vended_tools.python_repl.types](https://strandsagents.com/docs/api/python/strands.vended_tools.python_repl.types/index.md)
 - [strands.vended_tools.read.read](https://strandsagents.com/docs/api/python/strands.vended_tools.read.read/index.md)
@@ -824,6 +837,7 @@
 - [HookRegistry](https://strandsagents.com/docs/api/typescript/HookRegistry/index.md)
 - [ImageBlock](https://strandsagents.com/docs/api/typescript/ImageBlock/index.md)
 - [ImageBlockData](https://strandsagents.com/docs/api/typescript/ImageBlockData/index.md)
+- [ImageDetail](https://strandsagents.com/docs/api/typescript/ImageDetail/index.md)
 - [ImageFormat](https://strandsagents.com/docs/api/typescript/ImageFormat/index.md)
 - [ImageSource](https://strandsagents.com/docs/api/typescript/ImageSource/index.md)
 - [ImageSourceData](https://strandsagents.com/docs/api/typescript/ImageSourceData/index.md)
@@ -1140,20 +1154,88 @@
 
 ## Examples
 
-- [Self-Improving Agent Workshop (Python)](https://strandsagents.com/examples/python/self-improving-agents/index.md): Build a self-extending, self-modifying, autonomous agent and deploy it (6 steps, AIM308)
-- [Streaming Express Chatbot with MCP (TypeScript)](https://strandsagents.com/examples/typescript/express-chatbot/index.md): Express chatbot with SSE streaming, Zod tools and MCP
-- [A2A Shopping Assistant on AgentCore (Python)](https://strandsagents.com/examples/python/agentcore-multi-agent/a2a-orchestration/index.md): This tutorial demonstrates how to use the Strands Agents SDK to build and deploy a multi-agent system on Amazon Bedrock AgentCore. You will create three specialized agents, each running in its own managed runtime, that discover and…
-- [Next.js Chat App with Vercel AI SDK (TypeScript)](https://strandsagents.com/examples/typescript/nextjs-vercel-adapter/index.md): Next.js chat app: Vercel AI SDK client + Strands server via the VercelModel adapter
-- [AWS Lambda Failure Analysis Agent (Python)](https://strandsagents.com/examples/python/software-engineering/lambda-error-analysis-agent/index.md): Event-driven Lambda error diagnostics using CDK, EventBridge, and Bedrock Knowledge Base RAG for root cause analysis with confidence scoring
-- [Production Agent API with FastAPI (Python)](https://strandsagents.com/examples/python/fastapi-strands-production-starter/index.md): A single runnable Python service, in the shape of a benchmark chatbot repo (FastAPI, three tools, one model call), rebuilt on Strands Agents. It wires the production concerns you actually ship with: an OpenAI or Bedrock provider, max…
-- [Book Renewal Agent: Control Strategies (Python)](https://strandsagents.com/examples/python/steering/library-book-renewal-agent/index.md): Demonstrates different approaches to controlling AI agent behavior with a librarian agent. Users can chat with the agent, ask questions, and request to renew a book.
-- [Red-Team a Refund Agent (Python)](https://strandsagents.com/examples/python/red-teaming/index.md): This sample red-teams a small returns-desk agent for a made-up shop, Tidewater Outfitters, built on Strands Agents. The attacks come from the red-teaming feature in Strands Evals 1.7.0. The point of the sample: an eval's score and the…
-- [Human-in-the-Loop Order Approval (Python)](https://strandsagents.com/examples/python/human-in-the-loop-approval-agent/index.md): An order approval system that demonstrates human-in-the-loop workflows using Strands Agents' interrupt/resume pattern. A multi-agent graph evaluates incoming orders — assessing risk factors like customer history, order value, and…
-- [Agent-Generated Workout Tracker UI (Python)](https://strandsagents.com/examples/python/dynamic-ui/index.md): An agent that answers with UI, not just text. You ask a question, the agent picks components from a catalog the app defines (stats, charts, tables, forms, buttons), and the browser renders them. When someone submits a form or clicks a…
-- [Agent-Generated Workout Tracker UI (TypeScript)](https://strandsagents.com/examples/typescript/dynamic-ui/index.md): An agent that chooses which UI components to render and reacts to form and button interactions
+- [Build a Support Agent, End to End (Python)](https://strandsagents.com/examples/python/agent-application/index.md): Build Riley's support agent across 25 progressive lessons, from its first prompt and trusted tools to a typed application you can deploy, operate, and extend.
+- [Create your first agent (Python)](https://strandsagents.com/examples/python/agent-application/first-agent/index.md): Configure a model, add a system prompt, and invoke a minimal agent.
+- [Add a tool (Python)](https://strandsagents.com/examples/python/agent-application/add-a-tool/index.md): Give the agent a deterministic order-status capability.
+- [Return structured output (Python)](https://strandsagents.com/examples/python/agent-application/structured-output/index.md): Validate the support result against a typed schema.
+- [Stream responses (Python)](https://strandsagents.com/examples/python/agent-application/stream-responses/index.md): Handle incremental model output as it arrives.
+- [Test deterministic behavior (Python)](https://strandsagents.com/examples/python/agent-application/test-your-agent/index.md): Separate model-dependent behavior from deterministic support logic and run offline checks.
+- [Define a typed UI contract (Python)](https://strandsagents.com/examples/python/agent-application/define-ui-contract/index.md): Describe the exact status cards, forms, buttons, and text the agent may render.
+- [Render agent-generated UI (Python)](https://strandsagents.com/examples/python/agent-application/render-agent-ui/index.md): Add a validated render tool and return the components chosen for the current support turn.
+- [Serve a chat application (Python)](https://strandsagents.com/examples/python/agent-application/serve-chat-api/index.md): Expose the agent through a small HTTP endpoint and render its components in the browser.
+- [Handle forms and button actions (Python)](https://strandsagents.com/examples/python/agent-application/handle-ui-actions/index.md): Turn browser interactions into validated messages the agent can safely act on.
+- [Persist conversations across restarts (Python)](https://strandsagents.com/examples/python/agent-application/persist-conversations/index.md): Give each browser chat a durable session and restore its agent history after a server restart.
+- [Package the application with Docker (Python)](https://strandsagents.com/examples/python/agent-application/package-for-deployment/index.md): Build a portable Docker image for the support application.
+- [Configure the runtime (Python)](https://strandsagents.com/examples/python/agent-application/configure-runtime/index.md): Validate runtime settings and keep secrets outside the application image.
+- [Add health and readiness checks (Python)](https://strandsagents.com/examples/python/agent-application/health-and-readiness/index.md): Expose deployment probes and shut the service down cleanly.
+- [Run a deployment smoke test (Python)](https://strandsagents.com/examples/python/agent-application/deployment-smoke-test/index.md): Verify a deployed service with bounded, contract-focused checks.
+- [Define rollback and cleanup (Python)](https://strandsagents.com/examples/python/agent-application/release-safety/index.md): Make promotion, rollback, and cleanup decisions explicit.
+- [Observe the agent lifecycle (Python)](https://strandsagents.com/examples/python/agent-application/observe-lifecycle/index.md): Use hooks to follow invocations, model calls, and tool calling.
+- [Emit operational metrics (Python)](https://strandsagents.com/examples/python/agent-application/emit-metrics/index.md): Turn lifecycle observations into counters and latency measurements.
+- [Handle retries and failures (Python)](https://strandsagents.com/examples/python/agent-application/handle-failures/index.md): Retry transient failures without repeating unsafe work.
+- [Require human approval (Python)](https://strandsagents.com/examples/python/agent-application/require-approval/index.md): Pause sensitive work and resume it with an explicit decision.
+- [Enforce authorization boundaries (Python)](https://strandsagents.com/examples/python/agent-application/authorize-tools/index.md): Limit tool access with an explicit actor and policy contract.
+- [Connect MCP tools (Python)](https://strandsagents.com/examples/python/agent-application/connect-mcp/index.md): Discover and use tools from an MCP server.
+- [Add long-term memory (Python)](https://strandsagents.com/examples/python/agent-application/long-term-memory/index.md): Remember durable customer preferences across independent sessions.
+- [Manage long conversations (Python)](https://strandsagents.com/examples/python/agent-application/manage-context/index.md): Bound the active conversation while preserving support-critical context.
+- [Route requests across models (Python)](https://strandsagents.com/examples/python/agent-application/route-models/index.md): Configure named model candidates with bounded failover.
+- [Balance cost, latency, and quality (Python)](https://strandsagents.com/examples/python/agent-application/optimize-tradeoffs/index.md): Evaluate model routes against an explicit operating objective.
+- [Build a Support Agent, End to End (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/index.md): Build Riley's support agent across 25 progressive lessons, from its first prompt and trusted tools to a typed application you can deploy, operate, and extend.
+- [Create your first agent (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/first-agent/index.md): Configure a model, add a system prompt, and invoke a minimal agent.
+- [Add a tool (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/add-a-tool/index.md): Give the agent a deterministic order-status capability.
+- [Return structured output (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/structured-output/index.md): Validate the support result against a typed schema.
+- [Stream responses (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/stream-responses/index.md): Handle incremental model output as it arrives.
+- [Test deterministic behavior (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/test-your-agent/index.md): Separate model-dependent behavior from deterministic support logic and run offline checks.
+- [Define a typed UI contract (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/define-ui-contract/index.md): Describe the exact status cards, forms, buttons, and text the agent may render.
+- [Render agent-generated UI (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/render-agent-ui/index.md): Add a validated render tool and return the components chosen for the current support turn.
+- [Serve a chat application (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/serve-chat-api/index.md): Expose the agent through a small HTTP endpoint and render its components in the browser.
+- [Handle forms and button actions (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/handle-ui-actions/index.md): Turn browser interactions into validated messages the agent can safely act on.
+- [Persist conversations across restarts (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/persist-conversations/index.md): Give each browser chat a durable session and restore its agent history after a server restart.
+- [Package the application with Docker (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/package-for-deployment/index.md): Build a portable Docker image for the support application.
+- [Configure the runtime (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/configure-runtime/index.md): Validate runtime settings and keep secrets outside the application image.
+- [Add health and readiness checks (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/health-and-readiness/index.md): Expose deployment probes and shut the service down cleanly.
+- [Run a deployment smoke test (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/deployment-smoke-test/index.md): Verify a deployed service with bounded, contract-focused checks.
+- [Define rollback and cleanup (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/release-safety/index.md): Make promotion, rollback, and cleanup decisions explicit.
+- [Observe the agent lifecycle (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/observe-lifecycle/index.md): Use hooks to follow invocations, model calls, and tool calling.
+- [Emit operational metrics (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/emit-metrics/index.md): Turn lifecycle observations into counters and latency measurements.
+- [Handle retries and failures (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/handle-failures/index.md): Retry transient failures without repeating unsafe work.
+- [Require human approval (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/require-approval/index.md): Pause sensitive work and resume it with an explicit decision.
+- [Enforce authorization boundaries (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/authorize-tools/index.md): Limit tool access with an explicit actor and policy contract.
+- [Connect MCP tools (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/connect-mcp/index.md): Discover and use tools from an MCP server.
+- [Add long-term memory (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/long-term-memory/index.md): Remember durable customer preferences across independent sessions.
+- [Manage long conversations (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/manage-context/index.md): Bound the active conversation while preserving support-critical context.
+- [Route requests across models (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/route-models/index.md): Configure named model candidates with bounded failover.
+- [Balance cost, latency, and quality (TypeScript)](https://strandsagents.com/examples/typescript/agent-application/optimize-tradeoffs/index.md): Evaluate model routes against an explicit operating objective.
+- [Build a Support Agent, End to End (Rust)](https://strandsagents.com/examples/rust/agent-application/index.md): Build Riley's support agent across 25 progressive lessons, from its first prompt and trusted tools to a typed application you can deploy, operate, and extend.
+- [Create your first agent (Rust)](https://strandsagents.com/examples/rust/agent-application/first-agent/index.md): Configure a model, add a system prompt, and invoke a minimal agent.
+- [Add a tool (Rust)](https://strandsagents.com/examples/rust/agent-application/add-a-tool/index.md): Give the agent a deterministic order-status capability.
+- [Return structured output (Rust)](https://strandsagents.com/examples/rust/agent-application/structured-output/index.md): Validate the support result against a typed schema.
+- [Stream responses (Rust)](https://strandsagents.com/examples/rust/agent-application/stream-responses/index.md): Handle incremental model output as it arrives.
+- [Test deterministic behavior (Rust)](https://strandsagents.com/examples/rust/agent-application/test-your-agent/index.md): Separate model-dependent behavior from deterministic support logic and run offline checks.
+- [Define a typed UI contract (Rust)](https://strandsagents.com/examples/rust/agent-application/define-ui-contract/index.md): Describe the exact status cards, forms, buttons, and text the agent may render.
+- [Render agent-generated UI (Rust)](https://strandsagents.com/examples/rust/agent-application/render-agent-ui/index.md): Add a validated render tool and return the components chosen for the current support turn.
+- [Serve a chat application (Rust)](https://strandsagents.com/examples/rust/agent-application/serve-chat-api/index.md): Expose the agent through a small HTTP endpoint and render its components in the browser.
+- [Handle forms and button actions (Rust)](https://strandsagents.com/examples/rust/agent-application/handle-ui-actions/index.md): Turn browser interactions into validated messages the agent can safely act on.
+- [Persist conversations across restarts (Rust)](https://strandsagents.com/examples/rust/agent-application/persist-conversations/index.md): Give each browser chat a durable session and restore its agent history after a server restart.
+- [Package the application with Docker (Rust)](https://strandsagents.com/examples/rust/agent-application/package-for-deployment/index.md): Build a portable Docker image for the support application.
+- [Configure the runtime (Rust)](https://strandsagents.com/examples/rust/agent-application/configure-runtime/index.md): Validate runtime settings and keep secrets outside the application image.
+- [Add health and readiness checks (Rust)](https://strandsagents.com/examples/rust/agent-application/health-and-readiness/index.md): Expose deployment probes and shut the service down cleanly.
+- [Run a deployment smoke test (Rust)](https://strandsagents.com/examples/rust/agent-application/deployment-smoke-test/index.md): Verify a deployed service with bounded, contract-focused checks.
+- [Define rollback and cleanup (Rust)](https://strandsagents.com/examples/rust/agent-application/release-safety/index.md): Make promotion, rollback, and cleanup decisions explicit.
+- [Observe the agent lifecycle (Rust)](https://strandsagents.com/examples/rust/agent-application/observe-lifecycle/index.md): Use hooks to follow invocations, model calls, and tool calling.
+- [Emit operational metrics (Rust)](https://strandsagents.com/examples/rust/agent-application/emit-metrics/index.md): Turn lifecycle observations into counters and latency measurements.
+- [Handle retries and failures (Rust)](https://strandsagents.com/examples/rust/agent-application/handle-failures/index.md): Retry transient failures without repeating unsafe work.
+- [Require human approval (Rust)](https://strandsagents.com/examples/rust/agent-application/require-approval/index.md): Pause sensitive work and resume it with an explicit decision.
+- [Enforce authorization boundaries (Rust)](https://strandsagents.com/examples/rust/agent-application/authorize-tools/index.md): Limit tool access with an explicit actor and policy contract.
+- [Connect MCP tools (Rust)](https://strandsagents.com/examples/rust/agent-application/connect-mcp/index.md): Discover and use tools from an MCP server.
+- [Add long-term memory (Rust)](https://strandsagents.com/examples/rust/agent-application/long-term-memory/index.md): Remember durable customer preferences across independent sessions.
+- [Manage long conversations (Rust)](https://strandsagents.com/examples/rust/agent-application/manage-context/index.md): Bound the active conversation while preserving support-critical context.
+- [Route requests across models (Rust)](https://strandsagents.com/examples/rust/agent-application/route-models/index.md): Configure named model candidates with bounded failover.
+- [Balance cost, latency, and quality (Rust)](https://strandsagents.com/examples/rust/agent-application/optimize-tradeoffs/index.md): Evaluate model routes against an explicit operating objective.
 
 ## Blog
 
+- [Dropped, never forgotten: the context engine behind the Strands harness](https://strandsagents.com/blog/jit-context-retrieval/index.md): The Strands harness reports 34% lower cost than other harnesses. Context management is a large part of why. Here is the tiered approach behind it.
 - [Introducing Strands Stash: a workspace for your agent's context](https://strandsagents.com/blog/introducing-strands-stash/index.md): Strands Stash gives agents a stateful workspace for tool results, memory, and connected sources, so each model request uses only the context it needs.
 - [The Strands Harness and Harness SDK now support Rust](https://strandsagents.com/blog/strands-agents-rust-harness-sdk/index.md): The Strands Harness and Harness SDK are now available in Rust as a v0.1.0 developer preview. We built them with Strands Factory, which we're also open sourcing this week.
 - [Strands Factory: how we build software with autonomous agents](https://strandsagents.com/blog/introducing-strands-factory/index.md): Strands Factory is an open source software factory built on Strands. It triages and reproduces issues, turns them into tested pull requests, reviews changes and keeps a codebase healthy on a schedule, working on its own for hours at a time. You can reach it from GitHub, Slack, its web app on desktop or phone, your terminal and your editor. The Strands team uses it for much of its day-to-day engineering. It built the Strands Harness and Harness SDK in Rust.
@@ -1171,7 +1253,7 @@
 - [Strands Box: The Big Picture](https://strandsagents.com/blog/strands-box-the-big-picture/index.md): Strands Box, now in developer preview, is an open source local sandbox for AI agents that pairs operating-system isolation with Dogwood semantic policy. Here's why semantic policy matters, and how Box's design follows from it.
 - [Bidi Agents now GA](https://strandsagents.com/blog/bidi-agents-now-ga/index.md): The easiest way to create voice agents with direct support for Amazon Nova Sonic, OpenAI, and Gemini models.
 - [Introducing Strands Decider 2B: a small, open source, decision model](https://strandsagents.com/blog/introducing-strands-decider/index.md): Strands Decider 2B is a small, open source, decision model optimized for fast experimentation, local development, and innovation.
-- [Introducing Strands harness: frontier performance with 28% lower token cost](https://strandsagents.com/blog/introducing-strands-harness/index.md): Strands harness is a fully assembled, customizable, state-of-the-art agent you run locally or deploy anywhere.
+- [Introducing Strands harness: frontier performance with 32% lower cost on average](https://strandsagents.com/blog/introducing-strands-harness/index.md): Strands harness is a fully assembled, customizable, state-of-the-art agent you run locally or deploy anywhere.
 - [Framework-agnostic evaluation with Strands Evals](https://strandsagents.com/blog/framework-agnostic-evaluation-strands-evals/index.md): Strands Evals supports agents built with Claude Agents SDK, OpenAI Agents, Google ADK, and more. Learn how it achieves compatibility with other frameworks and how you can begin writing cross-framework experiments.
 - [Strands Team AI Usage Reflection](https://strandsagents.com/blog/ai-usage-reflection/index.md): A reflection on the impact that AI has had on the strands agents team, our thoughts about it, and how we intend to address the issues we are facing.
 - [Our production SDK hit 99.95% on ARC-AGI-3](https://strandsagents.com/blog/our-production-sdk-hit-99-95-on-arc-agi-3/index.md): Strands Agents scored 99.95% on ARC-AGI-3 using the same minimal harness that developers ship to production every day
@@ -1202,6 +1284,20 @@
 ## Changelog
 
 - [Changelog](https://strandsagents.com/changelog/index.md): All releases across the SDK, Harness, Harness CLI, Evals, and Box
+- Box
+  - [v0.4.1](https://strandsagents.com/changelog/box/v0.4.1/index.md): Box v0.4.1 (2026-12-10)
+  - [v0.4.0](https://strandsagents.com/changelog/box/v0.4.0/index.md): Box v0.4.0 (2026-12-04)
+  - [v0.3.3](https://strandsagents.com/changelog/box/v0.3.3/index.md): Box v0.3.3 (2026-11-27)
+  - [v0.3.2](https://strandsagents.com/changelog/box/v0.3.2/index.md): Box v0.3.2 (2026-11-25)
+  - [v0.3.1](https://strandsagents.com/changelog/box/v0.3.1/index.md): Box v0.3.1 (2026-11-24)
+  - [v0.3.0](https://strandsagents.com/changelog/box/v0.3.0/index.md): Box v0.3.0 (2026-11-23)
+  - [v0.3.0-preview.1](https://strandsagents.com/changelog/box/v0.3.0-preview.1/index.md): Box v0.3.0-preview.1 (2026-11-21)
+  - [v0.2.4](https://strandsagents.com/changelog/box/v0.2.4/index.md): Box v0.2.4 (2026-11-19)
+  - [v0.2.3](https://strandsagents.com/changelog/box/v0.2.3/index.md): Box v0.2.3 (2026-11-17)
+  - [v0.2.2](https://strandsagents.com/changelog/box/v0.2.2/index.md): Box v0.2.2 (2026-11-10)
+  - [v0.2.1](https://strandsagents.com/changelog/box/v0.2.1/index.md): Box v0.2.1 (2026-11-06)
+  - [v0.2.0](https://strandsagents.com/changelog/box/v0.2.0/index.md): Box v0.2.0 (2026-11-05)
+  - [v0.1.0](https://strandsagents.com/changelog/box/v0.1.0/index.md): Box v0.1.0 (2026-10-07)
 - Harness CLI
   - [v0.7.0](https://strandsagents.com/changelog/cli/v0.7.0/index.md): Harness CLI v0.7.0 (2026-12-04)
   - [v0.6.1](https://strandsagents.com/changelog/cli/v0.6.1/index.md): Harness CLI v0.6.1 (2026-11-30)
@@ -1219,19 +1315,6 @@
   - [v0.1.2](https://strandsagents.com/changelog/cli/v0.1.2/index.md): Harness CLI v0.1.2 (2026-09-23)
   - [v0.1.1](https://strandsagents.com/changelog/cli/v0.1.1/index.md): Harness CLI v0.1.1 (2026-09-22)
   - [v0.1.0](https://strandsagents.com/changelog/cli/v0.1.0/index.md): Harness CLI v0.1.0 (2026-09-21)
-- Box
-  - [v0.4.0](https://strandsagents.com/changelog/box/v0.4.0/index.md): Box v0.4.0 (2026-12-04)
-  - [v0.3.3](https://strandsagents.com/changelog/box/v0.3.3/index.md): Box v0.3.3 (2026-11-27)
-  - [v0.3.2](https://strandsagents.com/changelog/box/v0.3.2/index.md): Box v0.3.2 (2026-11-25)
-  - [v0.3.1](https://strandsagents.com/changelog/box/v0.3.1/index.md): Box v0.3.1 (2026-11-24)
-  - [v0.3.0](https://strandsagents.com/changelog/box/v0.3.0/index.md): Box v0.3.0 (2026-11-23)
-  - [v0.3.0-preview.1](https://strandsagents.com/changelog/box/v0.3.0-preview.1/index.md): Box v0.3.0-preview.1 (2026-11-21)
-  - [v0.2.4](https://strandsagents.com/changelog/box/v0.2.4/index.md): Box v0.2.4 (2026-11-19)
-  - [v0.2.3](https://strandsagents.com/changelog/box/v0.2.3/index.md): Box v0.2.3 (2026-11-17)
-  - [v0.2.2](https://strandsagents.com/changelog/box/v0.2.2/index.md): Box v0.2.2 (2026-11-10)
-  - [v0.2.1](https://strandsagents.com/changelog/box/v0.2.1/index.md): Box v0.2.1 (2026-11-06)
-  - [v0.2.0](https://strandsagents.com/changelog/box/v0.2.0/index.md): Box v0.2.0 (2026-11-05)
-  - [v0.1.0](https://strandsagents.com/changelog/box/v0.1.0/index.md): Box v0.1.0 (2026-10-07)
 - SDK Python
   - [v1.69.0](https://strandsagents.com/changelog/sdk/python-v1.69.0/index.md): SDK Python v1.69.0 (2026-12-03)
   - [v1.68.0](https://strandsagents.com/changelog/sdk/python-v1.68.0/index.md): SDK Python v1.68.0 (2026-11-27)

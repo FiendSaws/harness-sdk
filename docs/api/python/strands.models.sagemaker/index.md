@@ -7,7 +7,7 @@ Amazon SageMaker model provider.
 class UsageMetadata()
 ```
 
-Defined in: [src/strands/models/sagemaker.py:35](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L35)
+Defined in: [src/strands/models/sagemaker.py:36](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L36)
 
 Usage metadata for the model.
 
@@ -25,7 +25,7 @@ Usage metadata for the model.
 class FunctionCall()
 ```
 
-Defined in: [src/strands/models/sagemaker.py:52](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L52)
+Defined in: [src/strands/models/sagemaker.py:53](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L53)
 
 Function call for the model.
 
@@ -40,7 +40,7 @@ Function call for the model.
 def __init__(**kwargs: dict[str, str])
 ```
 
-Defined in: [src/strands/models/sagemaker.py:63](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L63)
+Defined in: [src/strands/models/sagemaker.py:64](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L64)
 
 Initialize function call.
 
@@ -55,7 +55,7 @@ Initialize function call.
 class ToolCall()
 ```
 
-Defined in: [src/strands/models/sagemaker.py:74](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L74)
+Defined in: [src/strands/models/sagemaker.py:75](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L75)
 
 Tool call for the model object.
 
@@ -71,7 +71,7 @@ Tool call for the model object.
 def __init__(**kwargs: dict)
 ```
 
-Defined in: [src/strands/models/sagemaker.py:87](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L87)
+Defined in: [src/strands/models/sagemaker.py:88](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L88)
 
 Initialize tool call object.
 
@@ -85,7 +85,7 @@ Initialize tool call object.
 class SageMakerAIModel(OpenAIModel)
 ```
 
-Defined in: [src/strands/models/sagemaker.py:190](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L190)
+Defined in: [src/strands/models/sagemaker.py:198](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L198)
 
 Amazon SageMaker model provider implementation.
 
@@ -99,7 +99,7 @@ type: ignore\[assignment\]
 class SageMakerAIPayloadSchema(TypedDict)
 ```
 
-Defined in: [src/strands/models/sagemaker.py:195](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L195)
+Defined in: [src/strands/models/sagemaker.py:203](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L203)
 
 Payload schema for the Amazon SageMaker AI model.
 
@@ -120,7 +120,7 @@ Payload schema for the Amazon SageMaker AI model.
 class SageMakerAIEndpointConfig(BaseModelConfig)
 ```
 
-Defined in: [src/strands/models/sagemaker.py:220](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L220)
+Defined in: [src/strands/models/sagemaker.py:228](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L228)
 
 Configuration options for SageMaker models.
 
@@ -144,7 +144,7 @@ def __init__(endpoint_config: SageMakerAIEndpointConfig,
              boto_client_config: BotocoreConfig | None = None)
 ```
 
-Defined in: [src/strands/models/sagemaker.py:239](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L239)
+Defined in: [src/strands/models/sagemaker.py:247](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L247)
 
 Initialize provider instance.
 
@@ -163,7 +163,7 @@ def update_config(**endpoint_config: Unpack[SageMakerAIEndpointConfig]
                   ) -> None
 ```
 
-Defined in: [src/strands/models/sagemaker.py:284](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L284)
+Defined in: [src/strands/models/sagemaker.py:292](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L292)
 
 Update the Amazon SageMaker model configuration with the provided arguments.
 
@@ -178,7 +178,7 @@ Update the Amazon SageMaker model configuration with the provided arguments.
 def get_config() -> "SageMakerAIModel.SageMakerAIEndpointConfig"
 ```
 
-Defined in: [src/strands/models/sagemaker.py:294](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L294)
+Defined in: [src/strands/models/sagemaker.py:302](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L302)
 
 Get the Amazon SageMaker model configuration.
 
@@ -197,7 +197,7 @@ def format_request(messages: Messages,
                    **kwargs: Any) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/sagemaker.py:303](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L303)
+Defined in: [src/strands/models/sagemaker.py:311](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L311)
 
 Format an Amazon SageMaker chat streaming request.
 
@@ -225,7 +225,7 @@ async def stream(messages: Messages,
                  **kwargs: Any) -> AsyncGenerator[StreamEvent, None]
 ```
 
-Defined in: [src/strands/models/sagemaker.py:434](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L434)
+Defined in: [src/strands/models/sagemaker.py:442](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L442)
 
 Stream conversation with the SageMaker model.
 
@@ -254,7 +254,7 @@ def format_request_tool_message(cls, tool_result: ToolResult,
                                 **kwargs: Any) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/sagemaker.py:649](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L649)
+Defined in: [src/strands/models/sagemaker.py:657](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L657)
 
 Format a SageMaker compatible tool message.
 
@@ -276,7 +276,7 @@ def format_request_message_content(cls, content: ContentBlock,
                                    **kwargs: Any) -> dict[str, Any]
 ```
 
-Defined in: [src/strands/models/sagemaker.py:680](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L680)
+Defined in: [src/strands/models/sagemaker.py:688](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L688)
 
 Format a content block.
 
@@ -304,7 +304,7 @@ async def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/sagemaker.py:717](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L717)
+Defined in: [src/strands/models/sagemaker.py:725](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/sagemaker.py#L725)
 
 Get structured output from the model.
 

@@ -33,11 +33,21 @@ Providers consume only the fields they support.
 -   `strategy` - Caching strategy to use.
     -   “auto”: Automatically detect model support and inject cachePoint to maximize cache coverage
     -   “anthropic”: Inject cachePoint in Anthropic-compatible format without model support check. `LiteLLMModel` places them only where the backend can be Claude-style: a Claude model on any provider, `anthropic/`, or a gateway id that doesn’t name its backend.
--   `ttl` - Optional TTL duration for cache entries (e.g. “5m”, “1h”). When specified, auto-injected cache points will include this TTL value. Bedrock requires checkpoint TTLs to be non-increasing across toolConfig, system and messages, and rejects a longer TTL that follows a shorter one. This TTL also fills in for a cache point that carries none of its own.
+-   `ttl` - Optional TTL duration for cache entries (e.g. “5m”, “1h”). When specified, auto-injected cache points will include this TTL value. Anthropic and Bedrock read checkpoints in the order tools, system prompt, messages, and reject a longer TTL that follows a shorter one. A section that inherits this TTL (or the provider default) therefore bends to fit the TTLs set on other sections, with a warning: `messages_ttl="1h"` sends “1h” on the tools and system prompt checkpoints too, and `ttl="1h", tools_ttl="5m"` sends “5m” on every checkpoint. TTLs set on two sections that put a longer one after a shorter one, such as `tools_ttl="5m", messages_ttl="1h"`, raise `ValueError`. The system prompt section’s TTL also fills in for a cache point that carries none of its own.
 -   `system_prompt_ttl` - Cache the system prompt, auto-injecting a cache point at its end so repeated calls with the same static system prefix hit the cache. A TTL string (e.g. “1h”) sets this section’s own duration and is honored as written; True derives the duration from `ttl`; False disables it. A hand-placed system cache point is honored rather than doubled.
 -   `messages_ttl` - Cache the conversation prefix, placing a cache point on durable user content. A TTL string sets this section’s own duration; True or None derives it from `ttl`; False disables the message cache point. Mirrors the TypeScript `messagesTTL`. Read by `BedrockModel`, `AnthropicModel` and, on models that take cache points, `LiteLLMModel` and `OpenAIResponsesModel`, which accepts only the OpenAI lifetimes `"30m"` and `"12h"`.
 -   `cache_key` - Stable identity a prompt-cache-routing provider (OpenAI, LiteLLM, Mistral) uses as its cache key. Left unset, it is derived per request as `strands-<session_id>` if the agent has a session manager, so repeat runs of a session share a cache prefix with no key management. Set it to a string to pin your own key, or `False` to opt out of routing entirely. The resolved key (whether set or derived from the session id) is transmitted to the provider. `LiteLLMModel` sends it only to models LiteLLM accepts `prompt_cache_key` for.
 -   `tools_ttl` - Cache the tool definitions, auto-injecting a cache point on the tool block so repeated calls with the same tools hit the cache. A TTL string (e.g. “1h”) sets this section’s own duration and is honored as written; True derives the duration from `ttl`; False disables it. None (the default) leaves it unset, deferring to the deprecated model-level `cache_tools`; any explicit value — including False — takes precedence over `cache_tools`.
+
+#### \_\_post\_init\_\_
+
+```python
+def __post_init__() -> None
+```
+
+Defined in: [src/strands/models/model.py:221](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L221)
+
+Reject TTLs set on two sections that no provider accepts in that order.
 
 ## CacheToolsConfig
 
@@ -46,7 +56,7 @@ Providers consume only the fields they support.
 class CacheToolsConfig()
 ```
 
-Defined in: [src/strands/models/model.py:226](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L226)
+Defined in: [src/strands/models/model.py:227](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L227)
 
 Configuration for the toolConfig cache point.
 
@@ -61,7 +71,7 @@ Configuration for the toolConfig cache point.
 class Model(abc.ABC)
 ```
 
-Defined in: [src/strands/models/model.py:238](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L238)
+Defined in: [src/strands/models/model.py:239](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L239)
 
 Abstract base class for Agent model providers.
 
@@ -74,7 +84,7 @@ This class defines the interface for all model implementations in the Strands Ag
 def stateful() -> bool
 ```
 
-Defined in: [src/strands/models/model.py:250](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L250)
+Defined in: [src/strands/models/model.py:251](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L251)
 
 Whether the model manages conversation state server-side.
 
@@ -91,7 +101,7 @@ False when unknown.
 def model_info() -> ModelInfo
 ```
 
-Defined in: [src/strands/models/model.py:262](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L262)
+Defined in: [src/strands/models/model.py:263](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L263)
 
 Everything the SDK knows about the configured model, resolved on each read.
 
@@ -116,7 +126,7 @@ What the SDK knows about the model; empty when it knows nothing.
 def context_window_limit() -> int | None
 ```
 
-Defined in: [src/strands/models/model.py:307](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L307)
+Defined in: [src/strands/models/model.py:308](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L308)
 
 Maximum context window size in tokens, or None if not known.
 
@@ -127,7 +137,7 @@ Maximum context window size in tokens, or None if not known.
 def update_config(**model_config: Any) -> None
 ```
 
-Defined in: [src/strands/models/model.py:313](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L313)
+Defined in: [src/strands/models/model.py:314](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L314)
 
 Update the model configuration with the provided arguments.
 
@@ -142,7 +152,7 @@ Update the model configuration with the provided arguments.
 def get_config() -> Any
 ```
 
-Defined in: [src/strands/models/model.py:323](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L323)
+Defined in: [src/strands/models/model.py:324](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L324)
 
 Return the model configuration.
 
@@ -161,7 +171,7 @@ def structured_output(
         **kwargs: Any) -> AsyncGenerator[dict[str, T | Any], None]
 ```
 
-Defined in: [src/strands/models/model.py:333](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L333)
+Defined in: [src/strands/models/model.py:334](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L334)
 
 Get structured output from the model.
 
@@ -199,7 +209,7 @@ def stream(messages: Messages,
            **kwargs: Any) -> AsyncIterable[StreamEvent]
 ```
 
-Defined in: [src/strands/models/model.py:354](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L354)
+Defined in: [src/strands/models/model.py:355](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L355)
 
 Stream conversation with the model.
 
@@ -242,7 +252,7 @@ async def count_tokens(
         system_prompt_content: list[SystemContentBlock] | None = None) -> int
 ```
 
-Defined in: [src/strands/models/model.py:409](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L409)
+Defined in: [src/strands/models/model.py:410](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L410)
 
 Estimate token count for the given input before sending to the model.
 
@@ -276,7 +286,7 @@ async def summarize(messages: Messages,
                     **kwargs: Any) -> SummarizeResult
 ```
 
-Defined in: [src/strands/models/model.py:438](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L438)
+Defined in: [src/strands/models/model.py:439](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L439)
 
 Summarize `messages`.
 
@@ -305,7 +315,7 @@ The summary and the token usage of the calls made for it.
 def estimate_utilization(input_tokens: int) -> float
 ```
 
-Defined in: [src/strands/models/model.py:492](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L492)
+Defined in: [src/strands/models/model.py:493](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L493)
 
 Estimate the fraction of the model’s context window consumed by the given input token count.
 
@@ -325,7 +335,7 @@ Token usage ratio (0–1+; above 1.0 means overflow).
 class _ModelPlugin(Plugin)
 ```
 
-Defined in: [src/strands/models/model.py:518](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L518)
+Defined in: [src/strands/models/model.py:519](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L519)
 
 Plugin that manages model-related lifecycle hooks.
 
@@ -336,7 +346,7 @@ Plugin that manages model-related lifecycle hooks.
 def name() -> str
 ```
 
-Defined in: [src/strands/models/model.py:522](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L522)
+Defined in: [src/strands/models/model.py:523](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L523)
 
 A stable string identifier for this plugin.
 
@@ -346,7 +356,7 @@ A stable string identifier for this plugin.
 def init_agent(agent: "Agent") -> None
 ```
 
-Defined in: [src/strands/models/model.py:540](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L540)
+Defined in: [src/strands/models/model.py:541](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/models/model.py#L541)
 
 Register model lifecycle hooks with the agent.
 

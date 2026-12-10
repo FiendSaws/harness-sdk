@@ -19,6 +19,7 @@
     -   [Io](/docs/api/python/strands.bidi.io)
     -   [Models](/docs/api/python/strands.bidi.models)
     -   [Types](/docs/api/python/strands.bidi.types)
+-   [Context Manager](/docs/api/python/strands.context_manager)
 -   **Decisions**
     -   [Overview](/docs/api/python/strands.decisions)
     -   [Decision Model](/docs/api/python/strands.decisions.decision_model)
@@ -87,6 +88,10 @@
     -   [Multiagent Registry](/docs/api/python/strands.plugins.multiagent_registry)
     -   [Plugin](/docs/api/python/strands.plugins.plugin)
     -   [Registry](/docs/api/python/strands.plugins.registry)
+-   **Retry**
+    -   [Backoff Strategy](/docs/api/python/strands.retry.backoff_strategy)
+    -   [Model Retry Strategy](/docs/api/python/strands.retry.model_retry_strategy)
+    -   [Retry Strategy](/docs/api/python/strands.retry.retry_strategy)
 -   **Sandbox**
     -   [Base](/docs/api/python/strands.sandbox.base)
     -   [Constants](/docs/api/python/strands.sandbox.constants)
@@ -134,7 +139,6 @@
         -   [Mcp Types](/docs/api/python/strands.tools.mcp.mcp_types)
     -   [Registry](/docs/api/python/strands.tools.registry)
     -   **Structured Output**
-        -   [Structured Output Tool](/docs/api/python/strands.tools.structured_output.structured_output_tool)
         -   [Structured Output Utils](/docs/api/python/strands.tools.structured_output.structured_output_utils)
     -   [Tool Provider](/docs/api/python/strands.tools.tool_provider)
     -   [Tools](/docs/api/python/strands.tools.tools)
@@ -223,6 +227,8 @@
     -   **Notebook**
         -   [Notebook](/docs/api/python/strands.vended_tools.notebook.notebook)
         -   [Types](/docs/api/python/strands.vended_tools.notebook.types)
+    -   **Programmatic Tool Caller**
+        -   [Programmatic Tool Caller](/docs/api/python/strands.vended_tools.programmatic_tool_caller.programmatic_tool_caller)
     -   **Python Repl**
         -   [Python Repl](/docs/api/python/strands.vended_tools.python_repl.python_repl)
         -   [Types](/docs/api/python/strands.vended_tools.python_repl.types)

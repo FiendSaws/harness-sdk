@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:319](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L319)
+Defined in: [src/mcp/client.ts:322](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L322)
 
 MCP client using SDK v2, including legacy task execution.
 
@@ -17,7 +17,7 @@ const agent = new Agent({ tools: [client] })
 new McpClient(args): McpClient;
 ```
 
-Defined in: [src/mcp/client.ts:401](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L401)
+Defined in: [src/mcp/client.ts:404](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L404)
 
 #### Parameters
 
@@ -37,7 +37,7 @@ Defined in: [src/mcp/client.ts:401](https://github.com/strands-agents/harness-sd
 readonly static DEFAULT_TTL: 60000 = 60000;
 ```
 
-Defined in: [src/mcp/client.ts:325](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L325)
+Defined in: [src/mcp/client.ts:328](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L328)
 
 Default task lifecycle request timeout in milliseconds.
 
@@ -53,7 +53,7 @@ Use [McpClient.DEFAULT\_REQUEST\_TIMEOUT](#default_request_timeout).
 readonly static DEFAULT_POLL_TIMEOUT: 300000 = 300000;
 ```
 
-Defined in: [src/mcp/client.ts:328](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L328)
+Defined in: [src/mcp/client.ts:331](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L331)
 
 Default overall task operation deadline in milliseconds.
 
@@ -65,7 +65,7 @@ Default overall task operation deadline in milliseconds.
 readonly static DEFAULT_REQUEST_TIMEOUT: 60000 = 60000;
 ```
 
-Defined in: [src/mcp/client.ts:331](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L331)
+Defined in: [src/mcp/client.ts:334](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L334)
 
 Default task lifecycle request timeout in milliseconds.
 
@@ -77,7 +77,7 @@ Default task lifecycle request timeout in milliseconds.
 readonly static DEFAULT_POLL_INTERVAL_MS: 1000 = 1000;
 ```
 
-Defined in: [src/mcp/client.ts:334](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L334)
+Defined in: [src/mcp/client.ts:337](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L337)
 
 Default polling interval when a legacy task response omits `pollInterval`.
 
@@ -91,7 +91,7 @@ Default polling interval when a legacy task response omits `pollInterval`.
 get client(): Client;
 ```
 
-Defined in: [src/mcp/client.ts:511](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L511)
+Defined in: [src/mcp/client.ts:525](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L525)
 
 ##### Returns
 
@@ -107,7 +107,7 @@ Defined in: [src/mcp/client.ts:511](https://github.com/strands-agents/harness-sd
 get serverCapabilities(): any;
 ```
 
-Defined in: [src/mcp/client.ts:515](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L515)
+Defined in: [src/mcp/client.ts:529](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L529)
 
 ##### Returns
 
@@ -123,7 +123,7 @@ Defined in: [src/mcp/client.ts:515](https://github.com/strands-agents/harness-sd
 get serverVersion(): any;
 ```
 
-Defined in: [src/mcp/client.ts:519](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L519)
+Defined in: [src/mcp/client.ts:533](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L533)
 
 ##### Returns
 
@@ -139,7 +139,7 @@ Defined in: [src/mcp/client.ts:519](https://github.com/strands-agents/harness-sd
 get serverInstructions(): string;
 ```
 
-Defined in: [src/mcp/client.ts:523](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L523)
+Defined in: [src/mcp/client.ts:537](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L537)
 
 ##### Returns
 
@@ -155,7 +155,7 @@ Defined in: [src/mcp/client.ts:523](https://github.com/strands-agents/harness-sd
 get connectionState(): McpConnectionState;
 ```
 
-Defined in: [src/mcp/client.ts:527](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L527)
+Defined in: [src/mcp/client.ts:541](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L541)
 
 ##### Returns
 
@@ -171,7 +171,7 @@ Defined in: [src/mcp/client.ts:527](https://github.com/strands-agents/harness-sd
 get clientName(): string;
 ```
 
-Defined in: [src/mcp/client.ts:531](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L531)
+Defined in: [src/mcp/client.ts:545](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L545)
 
 ##### Returns
 
@@ -187,7 +187,7 @@ Defined in: [src/mcp/client.ts:531](https://github.com/strands-agents/harness-sd
 get continueOnError(): boolean;
 ```
 
-Defined in: [src/mcp/client.ts:535](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L535)
+Defined in: [src/mcp/client.ts:549](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L549)
 
 ##### Returns
 
@@ -203,7 +203,7 @@ Defined in: [src/mcp/client.ts:535](https://github.com/strands-agents/harness-sd
 set onToolsChanged(callback): void;
 ```
 
-Defined in: [src/mcp/client.ts:751](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L751)
+Defined in: [src/mcp/client.ts:765](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L765)
 
 Sets a callback invoked when the MCP server’s tool list changes at runtime.
 
@@ -229,7 +229,7 @@ static loadServers(
 ): Promise<McpClient[]>;
 ```
 
-Defined in: [src/mcp/client.ts:344](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L344)
+Defined in: [src/mcp/client.ts:347](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L347)
 
 Parses an MCP servers config (file path or object) and returns McpClient instances.
 
@@ -255,7 +255,7 @@ An array of McpClient instances ready to be passed to an Agent.
 connect(reconnect?, options?): Promise<void>;
 ```
 
-Defined in: [src/mcp/client.ts:569](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L569)
+Defined in: [src/mcp/client.ts:583](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L583)
 
 Connects the MCP client to the server.
 
@@ -285,7 +285,7 @@ A promise that resolves when the connection is established.
 disconnect(): Promise<void>;
 ```
 
-Defined in: [src/mcp/client.ts:650](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L650)
+Defined in: [src/mcp/client.ts:664](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L664)
 
 Disconnects the MCP client from the server and cleans up resources.
 
@@ -303,7 +303,7 @@ A promise that resolves when the disconnection is complete.
 [asyncDispose](): Promise<void>;
 ```
 
-Defined in: [src/mcp/client.ts:667](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L667)
+Defined in: [src/mcp/client.ts:681](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L681)
 
 Enables the `await using` pattern for automatic resource cleanup. Delegates to [McpClient.disconnect](#disconnect).
 
@@ -319,7 +319,7 @@ Enables the `await using` pattern for automatic resource cleanup. Delegates to [
 listTools(options?): Promise<McpTool[]>;
 ```
 
-Defined in: [src/mcp/client.ts:683](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L683)
+Defined in: [src/mcp/client.ts:697](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L697)
 
 Lists the tools available on the server and returns them as executable McpTool instances.
 
@@ -349,7 +349,7 @@ ToolValidationError When a prefixed name exceeds the registry limit and `continu
 listPrompts(options?): Promise<ListPromptsResult>;
 ```
 
-Defined in: [src/mcp/client.ts:789](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L789)
+Defined in: [src/mcp/client.ts:803](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L803)
 
 Lists the prompts available on the server.
 
@@ -379,7 +379,7 @@ Error when an earlier connect attempt failed with `continueOnError` set. Call `c
 getPrompt(promptId, args?): Promise<GetPromptResult>;
 ```
 
-Defined in: [src/mcp/client.ts:802](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L802)
+Defined in: [src/mcp/client.ts:816](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L816)
 
 Retrieves a prompt from the server by name.
 
@@ -408,7 +408,7 @@ Error when an earlier connect attempt failed with `continueOnError` set. Call `c
 listResources(options?): Promise<ListResourcesResult>;
 ```
 
-Defined in: [src/mcp/client.ts:819](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L819)
+Defined in: [src/mcp/client.ts:833](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L833)
 
 Lists the resources available on the server.
 
@@ -438,7 +438,7 @@ Error when an earlier connect attempt failed with `continueOnError` set. Call `c
 readResource(uri): Promise<ReadResourceResult>;
 ```
 
-Defined in: [src/mcp/client.ts:831](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L831)
+Defined in: [src/mcp/client.ts:845](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L845)
 
 Reads a resource from the server.
 
@@ -466,7 +466,7 @@ Error when an earlier connect attempt failed with `continueOnError` set. Call `c
 listResourceTemplates(options?): Promise<ListResourceTemplatesResult>;
 ```
 
-Defined in: [src/mcp/client.ts:848](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L848)
+Defined in: [src/mcp/client.ts:862](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L862)
 
 Lists the resource templates available on the server.
 
@@ -500,7 +500,7 @@ callTool(
 ): Promise<JSONValue>;
 ```
 
-Defined in: [src/mcp/client.ts:867](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L867)
+Defined in: [src/mcp/client.ts:881](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L881)
 
 Invoke a tool on the connected MCP server using an McpTool instance.
 
@@ -540,7 +540,7 @@ submitTool(
 ): Promise<any>;
 ```
 
-Defined in: [src/mcp/client.ts:910](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L910)
+Defined in: [src/mcp/client.ts:924](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L924)
 
 Invokes a tool once and returns either its direct result or a server-created task handle.
 
@@ -568,7 +568,7 @@ The direct tool result or task handle returned by the server.
 getTask(taskId, options?): Promise<McpGetTaskResult>;
 ```
 
-Defined in: [src/mcp/client.ts:960](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L960)
+Defined in: [src/mcp/client.ts:974](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L974)
 
 Retrieves the current state of a SEP-2663 task.
 
@@ -597,7 +597,7 @@ updateTask(
 ): Promise<McpUpdateTaskResult>;
 ```
 
-Defined in: [src/mcp/client.ts:982](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L982)
+Defined in: [src/mcp/client.ts:996](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L996)
 
 Supplies one or more responses to outstanding task input requests.
 
@@ -625,7 +625,7 @@ The server’s validated acknowledgement.
 cancelTask(taskId, options?): Promise<McpCancelTaskResult>;
 ```
 
-Defined in: [src/mcp/client.ts:1012](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L1012)
+Defined in: [src/mcp/client.ts:1026](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L1026)
 
 Requests cooperative cancellation of a SEP-2663 task.
 

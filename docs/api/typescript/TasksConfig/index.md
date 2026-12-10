@@ -1,4 +1,4 @@
-Defined in: [src/mcp/client.ts:162](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L162)
+Defined in: [src/mcp/client.ts:165](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L165)
 
 Configuration for MCP task execution.
 
@@ -16,7 +16,7 @@ Field names and defaults match the Python SDK’s `TasksConfig` (milliseconds in
 pollTimeout?: number;
 ```
 
-Defined in: [src/mcp/client.ts:164](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L164)
+Defined in: [src/mcp/client.ts:167](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L167)
 
 Overall deadline in milliseconds for an automatic task operation. Defaults to 300000.
 
@@ -28,7 +28,7 @@ Overall deadline in milliseconds for an automatic task operation. Defaults to 30
 requestTimeout?: number;
 ```
 
-Defined in: [src/mcp/client.ts:167](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L167)
+Defined in: [src/mcp/client.ts:170](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L170)
 
 Timeout in milliseconds for each task lifecycle request; progress resets it. Defaults to 60000.
 
@@ -40,7 +40,7 @@ Timeout in milliseconds for each task lifecycle request; progress resets it. Def
 pollInterval?: number;
 ```
 
-Defined in: [src/mcp/client.ts:170](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L170)
+Defined in: [src/mcp/client.ts:173](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L173)
 
 Polling delay in milliseconds when a legacy (2025-11-25) server omits its interval; SEP-2663 servers supply the cadence. Defaults to 1000.
 
@@ -52,7 +52,7 @@ Polling delay in milliseconds when a legacy (2025-11-25) server omits its interv
 ttl?: number;
 ```
 
-Defined in: [src/mcp/client.ts:177](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L177)
+Defined in: [src/mcp/client.ts:180](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/mcp/client.ts#L180)
 
 Timeout in milliseconds for each task lifecycle request.
 

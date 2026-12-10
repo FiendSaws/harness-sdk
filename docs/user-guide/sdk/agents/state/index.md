@@ -624,6 +624,7 @@ For automatic persistence of agent state and conversation history across applica
 
 ## Related pages
 
+- [Migrate repository-based sessions](/docs/user-guide/sdk/agents/migrate-repository-sessions/index.md) (3 shared tags)
 - [Persist state across sessions](/docs/user-guide/sdk/agents/session-management/index.md) (3 shared tags)
 - [Session Management](/docs/user-guide/sdk/bidi/session-management/index.md) (2 shared tags)
 - [Search Strategies](/docs/user-guide/sdk/storage/search-strategies/index.md) (1 shared tag)

@@ -1,4 +1,4 @@
-Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:129](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L129)
+Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:133](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L133)
 
 Implements a sliding window strategy for managing conversation history.
 
@@ -9,6 +9,10 @@ Registers hooks for:
 -   AfterInvocationEvent: Applies sliding window management after each invocation
 -   AfterModelCallEvent: Reduces context on overflow errors and requests retry (via super)
 -   BeforeModelCallEvent: Proactive compression when threshold is exceeded (via super)
+
+## Deprecated
+
+Removed in v2.0.0. Pass `contextManager: { strategies: ['overflowProtection'] }` to the Agent, or a `ContextManager` built from `Offload.drop` strategies. See [the migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/#migrating-to-the-strategy-api).
 
 ## Extends
 
@@ -22,7 +26,7 @@ Registers hooks for:
 new SlidingWindowConversationManager(config?): SlidingWindowConversationManager;
 ```
 
-Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:145](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L145)
+Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:149](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L149)
 
 Initialize the sliding window conversation manager.
 
@@ -42,13 +46,13 @@ Initialize the sliding window conversation manager.
 
 ## Properties
 
-### \_compressionThreshold
+### ~\_compressionThreshold~
 
 ```ts
 protected readonly _compressionThreshold: number;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:117](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L117)
+Defined in: [src/conversation-manager/conversation-manager.ts:129](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L129)
 
 #### Inherited from
 
@@ -56,13 +60,13 @@ Defined in: [src/conversation-manager/conversation-manager.ts:117](https://githu
 
 ---
 
-### name
+### ~name~
 
 ```ts
 readonly name: "strands:sliding-window-conversation-manager" = 'strands:sliding-window-conversation-manager';
 ```
 
-Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:138](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L138)
+Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:142](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L142)
 
 Unique identifier for this conversation manager.
 
@@ -72,13 +76,13 @@ Unique identifier for this conversation manager.
 
 ## Methods
 
-### initAgent()
+### ~initAgent()~
 
 ```ts
 initAgent(agent): void;
 ```
 
-Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:162](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L162)
+Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:166](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L166)
 
 Initialize the plugin by registering hooks with the agent.
 
@@ -104,13 +108,13 @@ Registers:
 
 ---
 
-### reduce()
+### ~reduce()~
 
 ```ts
 reduce(options): boolean;
 ```
 
-Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:182](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L182)
+Defined in: [src/conversation-manager/sliding-window-conversation-manager.ts:186](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/sliding-window-conversation-manager.ts#L186)
 
 Reduce the conversation history.
 

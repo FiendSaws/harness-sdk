@@ -140,7 +140,7 @@ If multiple callbacks set `selectedTool`, the last callback to run wins. Callbac
 interrupt<T>(params): T;
 ```
 
-Defined in: [src/hooks/events.ts:322](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L322)
+Defined in: [src/hooks/events.ts:331](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L331)
 
 Raises an interrupt for human-in-the-loop workflows. If a response is available (from a previous resume), returns it immediately. Otherwise, throws an InterruptError to halt agent execution.
 
@@ -174,7 +174,7 @@ The user’s response when resuming from an interrupt
 toJSON(): Pick<BeforeToolCallEvent, "type" | "toolUse">;
 ```
 
-Defined in: [src/hooks/events.ts:336](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L336)
+Defined in: [src/hooks/events.ts:345](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L345)
 
 Serializes for wire transport, excluding the agent reference, tool instance, invocationState, and mutable cancel / selectedTool fields. Called automatically by JSON.stringify().
 

@@ -2,13 +2,13 @@
 type BedrockCacheTTL = CacheTTL;
 ```
 
-Defined in: [src/models/bedrock.ts:192](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L192)
+Defined in: [src/models/bedrock.ts:259](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/models/bedrock.ts#L259)
 
 TTL durations accepted by Bedrock for prompt-cache checkpoints.
 
 Bedrock accepts `'5m'` (default) and `'1h'`, and validates the value server-side, rejecting unsupported values with `ValidationException`.
 
-Bedrock also requires checkpoint TTLs to be **non-increasing** across `toolConfig` → system → messages — setting a longer TTL on a later checkpoint than an earlier one will be rejected by the service.
+Bedrock also requires checkpoint TTLs to be **non-increasing** across `toolConfig` → system → messages. See [CacheConfig.ttl](/docs/api/typescript/CacheConfig/index.md#ttl) for how the cache sections are kept in that order.
 
 ## See
 

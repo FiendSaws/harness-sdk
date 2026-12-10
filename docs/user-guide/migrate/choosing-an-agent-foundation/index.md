@@ -98,6 +98,8 @@ Reach for Strands (or another framework) when your loop has grown to need severa
 
 What Strands deliberately does not add is a platform. It runs in your own process as a library, with no hosted control plane, scheduler, or database to stand up first. The same agent code runs against Amazon Bedrock, Anthropic, OpenAI, Google, Ollama, or [other providers](/docs/user-guide/sdk/model-providers/index.md), so model portability does not cost you a rewrite.
 
+To test that portability with your own models, [run the same Python agent on hosted OpenAI and local Ollama](/docs/user-guide/sdk/model-providers/ollama/index.md#switch-between-hosted-openai-and-local-ollama). The example checks that a tool ran, validates a typed result, and shows the stream events and OpenTelemetry spans for each run.
+
 Choose the migration path that matches your current foundation. For a new agent, start with the [Python quickstart](/docs/user-guide/sdk/quickstart/python/index.md) or the [TypeScript quickstart](/docs/user-guide/sdk/quickstart/typescript/index.md), then add the jobs above as you need them, not before.
 
 ## Related pages

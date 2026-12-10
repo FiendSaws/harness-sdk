@@ -1,4 +1,4 @@
-Defined in: [src/hooks/events.ts:830](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L830)
+Defined in: [src/hooks/events.ts:839](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L839)
 
 Event triggered after all tools complete execution. Fired after tool results are collected and ready to be added to conversation. Uses reverse callback ordering for proper cleanup semantics.
 
@@ -14,7 +14,7 @@ Event triggered after all tools complete execution. Fired after tool results are
 new AfterToolsEvent(data): AfterToolsEvent;
 ```
 
-Defined in: [src/hooks/events.ts:851](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L851)
+Defined in: [src/hooks/events.ts:860](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L860)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ The request this event belongs to (`undefined` outside one); pass it to [InvokeO
 readonly type: "afterToolsEvent";
 ```
 
-Defined in: [src/hooks/events.ts:831](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L831)
+Defined in: [src/hooks/events.ts:840](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L840)
 
 ---
 
@@ -64,7 +64,7 @@ Defined in: [src/hooks/events.ts:831](https://github.com/strands-agents/harness-
 readonly agent: LocalAgent;
 ```
 
-Defined in: [src/hooks/events.ts:832](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L832)
+Defined in: [src/hooks/events.ts:841](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L841)
 
 ---
 
@@ -74,7 +74,7 @@ Defined in: [src/hooks/events.ts:832](https://github.com/strands-agents/harness-
 readonly message: Message;
 ```
 
-Defined in: [src/hooks/events.ts:833](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L833)
+Defined in: [src/hooks/events.ts:842](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L842)
 
 ---
 
@@ -84,7 +84,7 @@ Defined in: [src/hooks/events.ts:833](https://github.com/strands-agents/harness-
 readonly invocationState: InvocationState;
 ```
 
-Defined in: [src/hooks/events.ts:834](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L834)
+Defined in: [src/hooks/events.ts:843](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L843)
 
 ---
 
@@ -94,7 +94,7 @@ Defined in: [src/hooks/events.ts:834](https://github.com/strands-agents/harness-
 endTurn: string | boolean | ContentBlock[] = false;
 ```
 
-Defined in: [src/hooks/events.ts:849](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L849)
+Defined in: [src/hooks/events.ts:858](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L858)
 
 When set to `true`, the agent loop halts after this tool batch completes without calling the model again and a default message (`"Turn ended early by hook after tool execution"`) is appended as the final assistant message. When set to a string, that string is used instead of the default — the string becomes literal assistant content (a `TextBlock`), not a reason or label. When set to a `ContentBlock[]`, those blocks become the final assistant message content directly (shallow-copied). Contrast with [cancel](/docs/api/typescript/BeforeToolCallEvent/index.md#cancel) fields on other events, where the string is a cancellation reason.
 
@@ -108,7 +108,7 @@ In all cases `stopReason` on the returned `AgentResult` is `'endTurn'`.
 toJSON(): Pick<AfterToolsEvent, "type" | "message">;
 ```
 
-Defined in: [src/hooks/events.ts:867](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L867)
+Defined in: [src/hooks/events.ts:876](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/hooks/events.ts#L876)
 
 Serializes for wire transport, excluding the agent reference, invocationState, and mutable endTurn field. Called automatically by JSON.stringify().
 

@@ -1,8 +1,12 @@
-Defined in: [src/conversation-manager/null-conversation-manager.ts:17](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/null-conversation-manager.ts#L17)
+Defined in: [src/conversation-manager/null-conversation-manager.ts:20](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/null-conversation-manager.ts#L20)
 
 A no-op conversation manager that does not modify the conversation history.
 
 Does not register any proactive hooks. Overflow errors will not be retried since `reduce` always returns `false`.
+
+## Deprecated
+
+Removed in v2.0.0. Pass `contextManager: false` to the Agent instead. See [the migration guide](https://strandsagents.com/docs/user-guide/sdk/context-management/#migrating-to-the-strategy-api).
 
 ## Extends
 
@@ -16,7 +20,7 @@ Does not register any proactive hooks. Overflow errors will not be retried since
 new NullConversationManager(options?): NullConversationManager;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:122](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L122)
+Defined in: [src/conversation-manager/conversation-manager.ts:134](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L134)
 
 #### Parameters
 
@@ -34,13 +38,13 @@ Defined in: [src/conversation-manager/conversation-manager.ts:122](https://githu
 
 ## Properties
 
-### \_compressionThreshold
+### ~\_compressionThreshold~
 
 ```ts
 protected readonly _compressionThreshold: number;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:117](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L117)
+Defined in: [src/conversation-manager/conversation-manager.ts:129](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L129)
 
 #### Inherited from
 
@@ -48,13 +52,13 @@ Defined in: [src/conversation-manager/conversation-manager.ts:117](https://githu
 
 ---
 
-### name
+### ~name~
 
 ```ts
 readonly name: "strands:null-conversation-manager" = 'strands:null-conversation-manager';
 ```
 
-Defined in: [src/conversation-manager/null-conversation-manager.ts:21](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/null-conversation-manager.ts#L21)
+Defined in: [src/conversation-manager/null-conversation-manager.ts:24](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/null-conversation-manager.ts#L24)
 
 Unique identifier for this conversation manager.
 
@@ -64,13 +68,13 @@ Unique identifier for this conversation manager.
 
 ## Methods
 
-### initAgent()
+### ~initAgent()~
 
 ```ts
 initAgent(agent): void;
 ```
 
-Defined in: [src/conversation-manager/conversation-manager.ts:171](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L171)
+Defined in: [src/conversation-manager/conversation-manager.ts:183](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/conversation-manager.ts#L183)
 
 Initialize the conversation manager with the agent instance.
 
@@ -97,13 +101,13 @@ Subclasses that override `initAgent` MUST call `super.initAgent(agent)` to prese
 
 ---
 
-### reduce()
+### ~reduce()~
 
 ```ts
 reduce(_args): boolean;
 ```
 
-Defined in: [src/conversation-manager/null-conversation-manager.ts:28](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/null-conversation-manager.ts#L28)
+Defined in: [src/conversation-manager/null-conversation-manager.ts:31](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/src/conversation-manager/null-conversation-manager.ts#L31)
 
 No-op reduction — never modifies the conversation history.
 
